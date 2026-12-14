@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+/* ==========================================
+   THEME — Elightened
+========================================== */
+
+@theme inline {
+  /* Brand Colors */
+
+  --color-primary: #021c30;
+  --color-primary-dark: #011321;
+  --color-primary-light: #163b52;
+
+  --color-secondary: #dda520;
+  --color-secondary-dark: #b88112;
+  --color-secondary-light: #f8df79;
+
+  --color-accent: #fbf4e2;
+  --color-accent-light: #fdfaf2;
+
+  /* Neutral Colors */
+
+  --color-background: #ffffff;
+  --color-surface: #faf9f6;
+  --color-text: #021c30;
+  --color-muted: #64717d;
+  --color-silver: #a3adb5;
+  --color-border: #e2e6e9;
+
+  /* Dark Colors */
+
+  --color-dark: #011321;
+  --color-dark-surface: #08263b;
+  --color-dark-border: #1d3b50;
+
+  /* Typography */
+
+  --font-heading: var(--font-manrope);
+  --font-sans: var(--font-dm-sans);
+}
+
+/* ==========================================
+   BASE STYLES
+========================================== */
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-text font-sans antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-heading;
+  }
+
+  button,
+  a {
+    @apply transition-colors duration-300;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  ::selection {
+    background: var(--color-primary);
+    color: #ffffff;
+  }
+}
+
+/* ==========================================
+   REUSABLE COMPONENTS
+========================================== */
+
+@layer components {
+  .section-heading {
+    @apply font-heading text-text font-bold;
+
+    font-size: clamp(2rem, 4.5vw, 3.625rem);
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+  }
+}
