@@ -7,11 +7,11 @@ import NewsletterPopup from "@/components/NewsletterPopup";
 import ResearcherGate from "@/components/ResearcherGate";
 import "@/styles/globals.css";
 
-const siteUrl = "https://your-actual-domain.com";
-const ogImage = "/assets-e/og-image.png";
+const siteUrl = "https://elightened.vercel.app";
+const ogImage = new URL("/assets-e/og-preview-v1.jpg", siteUrl).href;
 
 export const metadata = {
-  ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
+  metadataBase: new URL(siteUrl),
 
   title: {
     default: "Elightened | Premium Research Peptides",
@@ -41,7 +41,7 @@ export const metadata = {
     title: "Elightened | Premium Research Peptides",
     description:
       "Precision that advances research. Explore our collection of research peptides and laboratory compounds.",
-    ...(siteUrl ? { url: siteUrl } : {}),
+    url: siteUrl,
     siteName: "Elightened",
     locale: "en_US",
     type: "website",
@@ -50,7 +50,7 @@ export const metadata = {
         url: ogImage,
         width: 1200,
         height: 630,
-        type: "image/png",
+        type: "image/jpeg",
         alt: "Elightened — Premium Research Peptides",
       },
     ],
@@ -92,8 +92,8 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400..700&family=Manrope:wght@400;500;600;700;800&display=swap"
         />
       </head>
+
       <body className="antialiased">
-        {/* Always mounted — including on Researcher Gate */}
         <ButtonHoverEffect />
 
         <ResearcherGate>
@@ -101,9 +101,7 @@ export default function RootLayout({
             <NewsletterPopup />
             <FloatingCart />
             <Header />
-
             {children}
-
             <Footer />
           </CartShell>
         </ResearcherGate>
