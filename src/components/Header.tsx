@@ -26,9 +26,9 @@ const navLinks = [
 
 function AnnouncementBar() {
   const discounts = [
-    { quantity: "Buy 2–4", discount: "5% OFF" },
-    { quantity: "Buy 5–9", discount: "9% OFF" },
-    { quantity: "Buy 10+", discount: "15% OFF" },
+    { quantity: "2–4", discount: "5%" },
+    { quantity: "5–9", discount: "9%" },
+    { quantity: "10+", discount: "15%" },
   ];
 
   const particles = Array.from({ length: 42 }, (_, index) => ({
@@ -39,46 +39,12 @@ function AnnouncementBar() {
     delay: -((index * 1.7) % 9),
   }));
 
-  function AnnouncementContent({ duplicate = false }: { duplicate?: boolean }) {
-    return (
-      <div
-        aria-hidden={duplicate || undefined}
-        className="flex shrink-0 items-center gap-4 whitespace-nowrap px-3 lg:gap-6"
-      >
-        <div className="flex shrink-0 items-center gap-2">
-          <span className="flex size-3.5 items-center justify-center rounded-full border border-secondary-light/70">
-            <span className="size-2 rounded-full bg-secondary-light shadow-[0_0_8px_rgba(248,223,121,0.5)]" />
-          </span>
-
-          <span className="font-heading text-xs font-extrabold tracking-wide text-secondary-light sm:text-sm">
-            BUY MORE, SAVE MORE
-          </span>
-        </div>
-
-        {discounts.map((item) => (
-          <div
-            key={item.quantity}
-            className="flex shrink-0 items-center gap-2 rounded-full border border-white/15 bg-white/8 py-0.5 pr-0.5 pl-3"
-          >
-            <span className="text-sm font-semibold text-white">
-              {item.quantity}
-            </span>
-
-            <span className="rounded-full bg-linear-to-r from-secondary via-secondary-light to-secondary px-3 py-0.5 font-heading text-sm font-extrabold tracking-wide text-primary-dark">
-              {item.discount}
-            </span>
-          </div>
-        ))}
-      </div>
-    );
-  }
-
   return (
     <aside
       aria-label="Volume discount promotion"
-      className="relative isolate w-full overflow-hidden border-b border-secondary/25 bg-linear-to-r from-primary-dark via-primary-light to-primary-dark py-1.5"
+      className="relative isolate w-full overflow-hidden border-b border-secondary/30 bg-linear-to-r from-primary-dark via-primary-light to-primary-dark"
     >
-      {/* Animated Background Gradient */}
+      {/* Animated Background */}
       <div
         aria-hidden="true"
         className="announcement-gradient pointer-events-none absolute -inset-[50%] -z-20"
@@ -90,7 +56,7 @@ function AnnouncementBar() {
         className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,var(--color-secondary)_0%,transparent_80%)] opacity-[0.12]"
       />
 
-      {/* Golden Glowing Particles */}
+      {/* Golden Particles */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
@@ -110,21 +76,83 @@ function AnnouncementBar() {
         ))}
       </div>
 
-      {/* Desktop */}
-      <div className="relative mx-auto hidden max-w-7xl items-center justify-center lg:flex">
-        <AnnouncementContent />
-      </div>
+      {/* Announcement Content */}
+      <div className="relative mx-auto flex min-h-10 max-w-7xl items-stretch justify-center px-2 sm:min-h-11 sm:px-5">
+        {/* Main Heading */}
+        <div className="mr-8 hidden items-center gap-4 lg:flex">
+          <span className="h-px w-10 bg-linear-to-r from-transparent to-secondary" />
 
-      {/* Mobile & Tablet */}
-      <div className="announcement-viewport relative overflow-hidden lg:hidden">
-        <div className="announcement-track flex w-max items-center">
-          <AnnouncementContent />
-          <AnnouncementContent duplicate />
+          <span className="font-heading text-[12px] font-bold uppercase tracking-[0.2em] text-secondary-light">
+            Volume Savings
+          </span>
+
+          <span className="h-px w-10 bg-linear-to-r from-secondary to-transparent" />
+        </div>
+
+        {/* Discount Offers */}
+        <div className="grid w-full grid-cols-3 items-stretch sm:flex sm:w-auto sm:items-stretch">
+          {discounts.map((item, index) => {
+            const featured = index === discounts.length - 1;
+
+            return (
+              <div
+                key={item.quantity}
+                className={`group relative isolate flex min-w-0 items-center justify-center gap-1.5 whitespace-nowrap sm:gap-3 ${
+                  featured ? "sm:ml-4 sm:px-7 lg:px-9" : "sm:px-6 lg:px-8"
+                }`}
+              >
+                {/* Featured Golden Ribbon */}
+                {featured && (
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-y-0 inset-x-0.5 -z-10 -skew-x-[12deg] overflow-hidden bg-linear-to-r from-secondary via-secondary-light to-secondary sm:inset-x-0"
+                  >
+                    {/* Light Sweep */}
+                    <span className="announcement-shine absolute inset-y-0 left-0 w-16 bg-linear-to-r from-transparent via-white/45 to-transparent" />
+                  </div>
+                )}
+
+                {/* Discount Percentage */}
+                <strong
+                  className={`flex items-baseline gap-1 font-heading text-[clamp(0.8rem,3.6vw,1.15rem)] font-extrabold leading-none tracking-tight sm:text-lg ${
+                    featured ? "text-primary-dark" : "text-secondary-light"
+                  }`}
+                >
+                  {item.discount}
+
+                  <span className="text-[8px] font-bold tracking-wide uppercase sm:text-[10px]">
+                    Off
+                  </span>
+                </strong>
+
+                {/* Quantity */}
+                <span
+                  className={`font-sans text-[10px] font-semibold sm:text-[13px] ${
+                    featured ? "text-primary-dark" : "text-white/90"
+                  }`}
+                >
+                  <span className="hidden sm:inline">Buy </span>
+
+                  {item.quantity}
+
+                  <span className="hidden md:inline"> Vials</span>
+                </span>
+
+                {/* Elegant Separator */}
+                {index === 0 && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute top-1/2 right-0 h-5 w-px -translate-y-1/2 bg-linear-to-b from-transparent via-secondary-light/60 to-transparent"
+                  />
+                )}
+              </div>
+            );
+          })}
         </div>
       </div>
 
       <style jsx global>{`
-        /* Animated Gradient */
+        /* Animated Background Gradient */
 
         .announcement-gradient {
           background:
@@ -189,29 +217,37 @@ function AnnouncementBar() {
           }
 
           100% {
-            transform: translate3d(25px, 55px, 0) scale(0.8);
+            transform: translate3d(25px, 60px, 0) scale(0.8);
             opacity: 0;
           }
         }
 
-        /* Scrolling Announcement */
+        /* Premium Golden Ribbon Shine */
 
-        .announcement-track {
-          animation: announcement-scroll 24s linear infinite;
+        .announcement-shine {
+          animation: announcement-shine 5s ease-in-out infinite;
         }
 
-        @keyframes announcement-scroll {
-          from {
-            transform: translate3d(0, 0, 0);
+        @keyframes announcement-shine {
+          0%,
+          65% {
+            transform: translateX(-150%) skewX(-20deg);
+            opacity: 0;
           }
 
-          to {
-            transform: translate3d(-50%, 0, 0);
+          70% {
+            opacity: 1;
           }
-        }
 
-        .announcement-viewport:hover .announcement-track {
-          animation-play-state: paused;
+          95% {
+            transform: translateX(450%) skewX(-20deg);
+            opacity: 0.8;
+          }
+
+          100% {
+            transform: translateX(450%) skewX(-20deg);
+            opacity: 0;
+          }
         }
 
         /* Mobile Optimization */
@@ -226,19 +262,12 @@ function AnnouncementBar() {
 
         @media (prefers-reduced-motion: reduce) {
           .announcement-gradient,
-          .announcement-track {
+          .announcement-shine {
             animation: none;
           }
 
-          .announcement-gold-particle {
-            display: none;
-          }
-
-          .announcement-viewport {
-            overflow-x: auto;
-          }
-
-          .announcement-track > [aria-hidden="true"] {
+          .announcement-gold-particle,
+          .announcement-shine {
             display: none;
           }
         }
