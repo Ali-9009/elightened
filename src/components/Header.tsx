@@ -31,6 +31,14 @@ function AnnouncementBar() {
     { quantity: "Buy 10+", discount: "15% OFF" },
   ];
 
+  const particles = Array.from({ length: 42 }, (_, index) => ({
+    id: index,
+    left: (index * 37.7) % 100,
+    size: 2 + (index % 3),
+    duration: 4 + (index % 5),
+    delay: -((index * 1.7) % 9),
+  }));
+
   function AnnouncementContent({ duplicate = false }: { duplicate?: boolean }) {
     return (
       <div
@@ -52,11 +60,11 @@ function AnnouncementBar() {
             key={item.quantity}
             className="flex shrink-0 items-center gap-2 rounded-full border border-white/15 bg-white/8 py-0.5 pr-0.5 pl-3"
           >
-            <span className="text-xs font-semibold text-white">
+            <span className="text-sm font-semibold text-white">
               {item.quantity}
             </span>
 
-            <span className="rounded-full bg-linear-to-r from-secondary via-secondary-light to-secondary px-3 py-0.5 font-heading text-[11px] font-extrabold tracking-wide text-primary-dark">
+            <span className="rounded-full bg-linear-to-r from-secondary via-secondary-light to-secondary px-3 py-0.5 font-heading text-sm font-extrabold tracking-wide text-primary-dark">
               {item.discount}
             </span>
           </div>
@@ -68,15 +76,47 @@ function AnnouncementBar() {
   return (
     <aside
       aria-label="Volume discount promotion"
-      className="relative w-full overflow-hidden border-b border-secondary/25 bg-linear-to-r from-primary-dark via-primary-light to-primary-dark py-1.5"
+      className="relative isolate w-full overflow-hidden border-b border-secondary/25 bg-linear-to-r from-primary-dark via-primary-light to-primary-dark py-1.5"
     >
+      {/* Animated Background Gradient */}
+      <div
+        aria-hidden="true"
+        className="announcement-gradient pointer-events-none absolute -inset-[50%] -z-20"
+      />
+
+      {/* Golden Ambient Glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,var(--color-secondary)_0%,transparent_80%)] opacity-[0.12]"
+      />
+
+      {/* Golden Glowing Particles */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+      >
+        {particles.map((particle) => (
+          <span
+            key={particle.id}
+            className="announcement-gold-particle absolute -top-2 rounded-full bg-secondary-light"
+            style={{
+              left: `${particle.left}%`,
+              width: particle.size,
+              height: particle.size,
+              animationDuration: `${particle.duration}s`,
+              animationDelay: `${particle.delay}s`,
+            }}
+          />
+        ))}
+      </div>
+
       {/* Desktop */}
-      <div className="mx-auto hidden max-w-7xl items-center justify-center lg:flex">
+      <div className="relative mx-auto hidden max-w-7xl items-center justify-center lg:flex">
         <AnnouncementContent />
       </div>
 
       {/* Mobile & Tablet */}
-      <div className="announcement-viewport overflow-hidden lg:hidden">
+      <div className="announcement-viewport relative overflow-hidden lg:hidden">
         <div className="announcement-track flex w-max items-center">
           <AnnouncementContent />
           <AnnouncementContent duplicate />
@@ -84,17 +124,89 @@ function AnnouncementBar() {
       </div>
 
       <style jsx global>{`
+        /* Animated Gradient */
+
+        .announcement-gradient {
+          background:
+            radial-gradient(
+              ellipse at 30% 50%,
+              var(--color-primary-light) 0%,
+              transparent 55%
+            ),
+            radial-gradient(
+              ellipse at 70% 50%,
+              var(--color-secondary) 0%,
+              transparent 65%
+            );
+
+          animation: announcement-gradient-flow 10s ease-in-out infinite
+            alternate;
+        }
+
+        @keyframes announcement-gradient-flow {
+          0% {
+            transform: translate3d(-10%, 0, 0);
+            opacity: 0.15;
+          }
+
+          100% {
+            transform: translate3d(10%, 0, 0);
+            opacity: 0.35;
+          }
+        }
+
+        /* Golden Glowing Particles */
+
+        .announcement-gold-particle {
+          opacity: 0;
+
+          box-shadow:
+            0 0 4px var(--color-secondary-light),
+            0 0 8px var(--color-secondary),
+            0 0 14px var(--color-secondary);
+
+          animation-name: announcement-gold-fall;
+          animation-timing-function: linear;
+          animation-iteration-count: infinite;
+        }
+
+        @keyframes announcement-gold-fall {
+          0% {
+            transform: translate3d(-15px, -10px, 0) scale(0.6);
+            opacity: 0;
+          }
+
+          20% {
+            opacity: 0.65;
+          }
+
+          50% {
+            opacity: 0.9;
+          }
+
+          80% {
+            opacity: 0.5;
+          }
+
+          100% {
+            transform: translate3d(25px, 55px, 0) scale(0.8);
+            opacity: 0;
+          }
+        }
+
+        /* Scrolling Announcement */
+
         .announcement-track {
           animation: announcement-scroll 24s linear infinite;
         }
 
         @keyframes announcement-scroll {
           from {
-            transform: translateX(0);
+            transform: translate3d(0, 0, 0);
           }
 
           to {
-            transform: translateX(-50%);
+            transform: translate3d(-50%, 0, 0);
           }
         }
 
@@ -102,9 +214,24 @@ function AnnouncementBar() {
           animation-play-state: paused;
         }
 
+        /* Mobile Optimization */
+
+        @media (max-width: 640px) {
+          .announcement-gold-particle:nth-child(n + 21) {
+            display: none;
+          }
+        }
+
+        /* Reduced Motion */
+
         @media (prefers-reduced-motion: reduce) {
+          .announcement-gradient,
           .announcement-track {
             animation: none;
+          }
+
+          .announcement-gold-particle {
+            display: none;
           }
 
           .announcement-viewport {

@@ -32,23 +32,35 @@ const subjects = [
 ];
 
 const inputClass =
-  "h-12 w-full rounded-xl border border-border bg-white px-4 font-sans text-sm text-secondary outline-none transition-all duration-300 placeholder:text-muted/70 focus:border-primary focus:ring-2 focus:ring-primary/10";
+  "h-13 w-full rounded-xl border border-primary/20 bg-surface px-4 font-sans text-sm font-medium text-primary-dark outline-none transition-all duration-300 placeholder:text-muted focus:border-secondary focus:bg-white focus:ring-2 focus:ring-secondary/15";
 
-const labelClass = "mb-2 block font-sans text-sm font-medium text-secondary";
+const labelClass = "mb-2 block font-sans text-sm font-semibold text-primary";
 
-function ContactMethod({ icon: Icon, title, description, href, external }: { icon: LucideIcon; title: string; description: string; href?: string; external?: boolean }) {
+function ContactMethod({
+  icon: Icon,
+  title,
+  description,
+  href,
+  external,
+}: {
+  icon: LucideIcon;
+  title: string;
+  description: string;
+  href?: string;
+  external?: boolean;
+}) {
   const content = (
     <>
-      <span className="flex size-12 shrink-0 items-center justify-center rounded-xl border border-primary/10 bg-white/80 text-primary transition-colors duration-300 group-hover:bg-accent">
-        <Icon size={23} strokeWidth={1.6} />
+      <span className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-secondary/25 bg-secondary/10 text-secondary-light transition-colors duration-300 group-hover:border-secondary/60 group-hover:bg-secondary/20 sm:size-12">
+        <Icon size={22} strokeWidth={1.7} />
       </span>
 
       <div className="min-w-0 flex-1">
-        <h3 className="font-heading text-base font-semibold text-secondary">
+        <h3 className="font-heading text-sm font-bold text-white sm:text-base">
           {title}
         </h3>
 
-        <p className="mt-1 font-sans text-xs leading-relaxed text-muted wrap-break-word sm:text-sm">
+        <p className="mt-1 wrap-break-word text-xs leading-relaxed text-white/65 sm:text-sm">
           {description}
         </p>
       </div>
@@ -57,14 +69,14 @@ function ContactMethod({ icon: Icon, title, description, href, external }: { ico
         <ArrowUpRight
           size={18}
           strokeWidth={1.7}
-          className="shrink-0 text-primary transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          className="shrink-0 text-secondary-light transition-transform duration-300 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
         />
       )}
     </>
   );
 
   const className =
-    "group flex min-w-0 items-center gap-3 rounded-2xl border border-primary/10 bg-white/60 p-4 transition-all duration-300 hover:border-primary/25 hover:bg-white";
+    "group flex min-w-0 items-center gap-3 rounded-xl border border-white/12 bg-white/5 p-3.5 transition-all duration-300 hover:border-secondary/40 hover:bg-white/10 sm:p-4";
 
   if (!href) {
     return <div className={className}>{content}</div>;
@@ -124,7 +136,7 @@ export default function ContactPage() {
       return;
     }
 
-    const subject = `[Pursuit Biolabs] ${form.subject}`;
+    const subject = `[Elightened] ${form.subject}`;
 
     const body = `Name: ${form.name}
 Email: ${form.email}
@@ -139,40 +151,188 @@ ${form.message}`;
     setNotice("Your email draft is ready. Send it to complete your inquiry.");
   };
 
-const mapLocation = contactLocation || "Los Angeles, California, USA";
+  const mapLocation = contactLocation || "Los Angeles, California, USA";
 
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-surface">
       <PageHero
         breadcrumb="Contact"
-        title="We're Here to"
-        highlight="Help."
-        description="Get in touch for product inquiries, orders, and support."
+        title="Get in"
+        highlight="Touch."
+        description="We're here to help with your inquiries."
       />
 
-      <section className="px-4 py-10 sm:px-6 lg:px-8 lg:py-14">
-        <div className="mx-auto grid max-w-7xl items-stretch gap-5 lg:grid-cols-[0.85fr_1.15fr] lg:gap-8">
-          {/* Contact Information */}
-          <aside className="relative isolate order-2 min-w-0 overflow-hidden rounded-3xl border border-primary/15 bg-linear-to-br from-accent-light via-accent-light to-accent p-5 sm:p-8 lg:order-1 lg:p-9">
-            {/* Background Grid */}
+      <section className="px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
+        {/* Main Contact Panel */}
+        <div className="relative mx-auto grid max-w-7xl items-stretch rounded-3xl border border-primary/15 bg-white shadow-[0_10px_45px_rgba(2,28,48,0.07)] lg:grid-cols-[0.85fr_1.15fr]">
+          {/* Contact Form — First on Mobile */}
+          <section
+            aria-labelledby="contact-form-heading"
+            className="order-1 min-w-0 px-5 py-7 sm:p-8 lg:order-2 lg:p-10 xl:p-12"
+          >
+            {/* Form Header */}
+            <header className="mb-7">
+              <h2
+                id="contact-form-heading"
+                className="font-heading text-2xl font-bold tracking-[-0.035em] text-primary sm:text-3xl"
+              >
+                Send Us a{" "}
+                <span className="bg-linear-to-r from-secondary-dark via-secondary to-secondary-dark bg-clip-text text-transparent">
+                  Message.
+                </span>
+              </h2>
+
+              <p className="mt-3 text-sm leading-relaxed text-muted">
+                Tell us how we can assist you.
+              </p>
+            </header>
+
+            <form onSubmit={submit} className="space-y-5">
+              {/* Name & Email */}
+              <div className="grid gap-5 sm:grid-cols-2 sm:gap-4">
+                <div>
+                  <label htmlFor="contact-name" className={labelClass}>
+                    Full Name <span className="text-secondary-dark">*</span>
+                  </label>
+
+                  <input
+                    id="contact-name"
+                    name="name"
+                    type="text"
+                    required
+                    autoComplete="name"
+                    value={form.name}
+                    onChange={update}
+                    placeholder="Enter your name"
+                    className={inputClass}
+                  />
+                </div>
+
+                <div>
+                  <label htmlFor="contact-email" className={labelClass}>
+                    Email Address <span className="text-secondary-dark">*</span>
+                  </label>
+
+                  <input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    required
+                    autoComplete="email"
+                    value={form.email}
+                    onChange={update}
+                    placeholder="Enter your email"
+                    className={inputClass}
+                  />
+                </div>
+              </div>
+
+              {/* Subject */}
+              <div>
+                <label htmlFor="contact-subject" className={labelClass}>
+                  Subject
+                </label>
+
+                <CustomSelect
+                  id="contact-subject"
+                  value={form.subject}
+                  onChange={(event) =>
+                    update({
+                      target: {
+                        name: "subject",
+                        value: event.target.value,
+                      },
+                    })
+                  }
+                  placeholder="Choose your subject"
+                  className="w-full"
+                  options={subjects.map((subject) => ({
+                    value: subject,
+                    label: subject,
+                  }))}
+                  triggerClassName="h-13! rounded-xl! bg-surface! font-medium! text-primary-dark!"
+                />
+              </div>
+
+              {/* Message */}
+              <div>
+                <label htmlFor="contact-message" className={labelClass}>
+                  Your Message <span className="text-secondary-dark">*</span>
+                </label>
+
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  required
+                  minLength={10}
+                  rows={6}
+                  value={form.message}
+                  onChange={update}
+                  placeholder="How can we help you?"
+                  className="min-h-40 w-full resize-y rounded-xl border border-primary/20 bg-surface px-4 py-4 font-sans text-sm leading-relaxed text-primary-dark outline-none transition-all duration-300 placeholder:text-muted focus:border-secondary focus:bg-white focus:ring-2 focus:ring-secondary/15"
+                />
+              </div>
+
+              {/* Submit */}
+              <div>
+                <button type="submit" className="btn-primary group w-full">
+                  Prepare Message
+                  <Send
+                    size={17}
+                    strokeWidth={1.7}
+                    className="transition-transform duration-300 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+                  />
+                </button>
+
+                {notice && (
+                  <div
+                    role="status"
+                    className={`mt-4 flex items-start gap-2 rounded-xl border p-3 text-xs leading-relaxed ${
+                      hasError
+                        ? "border-red-200 bg-red-50 text-red-700"
+                        : "border-primary/15 bg-accent-light text-primary-dark"
+                    }`}
+                  >
+                    {hasError ? (
+                      <Info size={17} className="shrink-0" />
+                    ) : (
+                      <CheckCircle2 size={17} className="shrink-0" />
+                    )}
+
+                    {notice}
+                  </div>
+                )}
+
+                <p className="mt-3 text-center text-xs leading-relaxed text-muted">
+                  Opens your email application to complete your inquiry.
+                </p>
+              </div>
+            </form>
+          </section>
+
+          {/* Contact Information — Second on Mobile */}
+          <aside className="relative isolate order-2 flex min-w-0 flex-col overflow-hidden rounded-b-3xl bg-linear-to-br from-primary-dark via-primary to-primary-light p-5 sm:p-8 lg:order-1 lg:rounded-s-3xl lg:rounded-br-none lg:p-10">
+            {/* Golden Ambient Gradient */}
             <div
               aria-hidden="true"
-              className="hero-background-grid pointer-events-none absolute inset-0 -z-10"
+              className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_bottom_right,var(--color-secondary)_0%,transparent_65%)] opacity-20"
             />
 
-            {/* Ambient Glow */}
+            {/* Soft Lighting */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -right-20 -bottom-20 -z-10 size-80 rounded-full bg-primary/10 blur-[90px]"
+              className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_left,rgba(255,255,255,0.08)_0%,transparent_60%)]"
             />
 
-            <h2 className="font-heading text-[clamp(1.8rem,3vw,2.5rem)] font-bold leading-tight tracking-[-0.04em] text-secondary">
-              Let's Start a <span className="text-primary">Conversation.</span>
+            <h2 className="font-heading text-[clamp(1.75rem,3vw,2.5rem)] font-bold leading-tight tracking-[-0.04em] text-white">
+              Let's Start a{" "}
+              <span className="bg-linear-to-r from-secondary-light via-secondary to-secondary-light bg-clip-text text-transparent">
+                Conversation.
+              </span>
             </h2>
 
-            <p className="mt-3 max-w-sm font-sans text-sm leading-[1.8] text-muted sm:text-base">
-              Whether you have a question about our compounds or need help with
-              an order, we're here to assist.
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/75 sm:text-base">
+              Product questions, order assistance, and research documentation.
             </p>
 
             {/* Contact Methods */}
@@ -210,216 +370,25 @@ const mapLocation = contactLocation || "Los Angeles, California, USA";
             </div>
 
             {/* Location */}
-            <div className="mt-7 flex items-center gap-3 border-t border-primary/15 pt-6">
-              <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-white text-primary">
-                <MapPin size={22} strokeWidth={1.7} />
-              </span>
+            <div className="mt-auto pt-7">
+              <div className="flex items-center gap-3 border-t border-secondary/25 pt-6">
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-secondary/30 bg-secondary/10 text-secondary-light">
+                  <MapPin size={22} strokeWidth={1.7} />
+                </span>
 
-              <div>
-                <h3 className="font-heading text-sm font-semibold text-secondary">
-                  {contactLocation ? "Our Location" : "Shipping Coverage"}
-                </h3>
+                <div className="min-w-0">
+                  <h3 className="font-heading text-sm font-bold text-white">
+                    {contactLocation ? "Our Location" : "Shipping Coverage"}
+                  </h3>
 
-                <p className="mt-1 text-sm text-muted">
-                  {contactLocation || "United States"}
-                </p>
+                  <p className="mt-1 text-sm text-white/70">
+                    {contactLocation || "United States"}
+                  </p>
+                </div>
               </div>
             </div>
           </aside>
-
-          {/* Contact Form */}
-          <section
-            aria-labelledby="contact-form-heading"
-            className="order-1 min-w-0 rounded-3xl border border-border bg-white p-5 sm:p-8 lg:order-2 lg:p-10"
-          >
-            {/* Form Header */}
-            <header className="mb-7">
-              <h2
-                id="contact-form-heading"
-                className="font-heading text-2xl font-bold tracking-tight text-secondary sm:text-3xl"
-              >
-                Send Us a Message.
-              </h2>
-
-              <p className="mt-2 font-sans text-sm leading-relaxed text-muted">
-                Share your inquiry and let us know how we can assist.
-              </p>
-            </header>
-
-            <form onSubmit={submit} className="space-y-5">
-              {/* Name & Email */}
-              <div className="grid gap-5 sm:grid-cols-2">
-                <div>
-                  <label htmlFor="contact-name" className={labelClass}>
-                    Full Name <span className="text-primary">*</span>
-                  </label>
-
-                  <input
-                    id="contact-name"
-                    name="name"
-                    type="text"
-                    required
-                    autoComplete="name"
-                    value={form.name}
-                    onChange={update}
-                    placeholder="Enter your name"
-                    className={inputClass}
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="contact-email" className={labelClass}>
-                    Email Address <span className="text-primary">*</span>
-                  </label>
-
-                  <input
-                    id="contact-email"
-                    name="email"
-                    type="email"
-                    required
-                    autoComplete="email"
-                    value={form.email}
-                    onChange={update}
-                    placeholder="Enter your email"
-                    className={inputClass}
-                  />
-                </div>
-              </div>
-
-              {/* Subject */}
-              <div>
-                <label htmlFor="contact-subject" className={labelClass}>
-                  What Can We Help With?
-                </label>
-
-                <CustomSelect
-                  id="contact-subject"
-                  value={form.subject}
-                  onChange={(event) =>
-                    update({
-                      target: {
-                        name: "subject",
-                        value: event.target.value,
-                      },
-                    })
-                  }
-                  placeholder="Choose your subject"
-                  className="w-full"
-                  options={subjects.map((subject) => ({
-                    value: subject,
-                    label: subject,
-                  }))}
-                  triggerClassName="h-12! rounded-xl! font-medium! text-secondary!"
-                />
-              </div>
-
-              {/* Message */}
-              <div>
-                <label htmlFor="contact-message" className={labelClass}>
-                  Your Message <span className="text-primary">*</span>
-                </label>
-
-                <textarea
-                  id="contact-message"
-                  name="message"
-                  required
-                  minLength={10}
-                  rows={6}
-                  value={form.message}
-                  onChange={update}
-                  placeholder="Tell us more about your inquiry..."
-                  className="min-h-[150px] w-full resize-y rounded-xl border border-border bg-white px-4 py-3.5 font-sans text-sm leading-relaxed text-secondary outline-none transition-all duration-300 placeholder:text-muted/70 focus:border-primary focus:ring-2 focus:ring-primary/10"
-                />
-              </div>
-
-              {/* Submit */}
-              <div>
-                <button type="submit" className="btn-primary group w-full">
-                  Prepare Message
-                  <Send
-                    size={17}
-                    strokeWidth={1.7}
-                    className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  />
-                </button>
-
-                {notice && (
-                  <div
-                    role="status"
-                    className={`mt-4 flex items-start gap-2 rounded-xl border p-3 text-xs leading-relaxed ${hasError ? "border-red-200 bg-red-50 text-red-700" : "border-primary/15 bg-accent-light text-primary-dark"}`}
-                  >
-                    {hasError ? (
-                      <Info size={17} className="shrink-0" />
-                    ) : (
-                      <CheckCircle2 size={17} className="shrink-0" />
-                    )}
-
-                    {notice}
-                  </div>
-                )}
-
-                <p className="mt-3 text-center font-sans text-xs text-muted">
-                  Opens your email application to complete your inquiry.
-                </p>
-              </div>
-            </form>
-          </section>
         </div>
-
-        {/* Location Map */}
-        <section
-          aria-labelledby="location-heading"
-          className="mx-auto mt-8 max-w-7xl overflow-hidden rounded-3xl border border-border bg-white"
-        >
-          {/* Map Header */}
-          <header className="flex flex-wrap items-center justify-between gap-4 border-b border-border p-4 sm:p-6">
-            <div className="flex items-center gap-3">
-              <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-accent text-primary">
-                <MapPin size={24} strokeWidth={1.7} />
-              </span>
-
-              <div>
-                <h2
-                  id="location-heading"
-                  className="font-heading text-lg font-semibold tracking-tight text-secondary sm:text-xl"
-                >
-                  {contactLocation ? "Our Location" : "Regional Map"}
-                </h2>
-
-                <p className="mt-1 text-xs text-muted sm:text-sm">
-                  {contactLocation ||
-                    "Los Angeles, California — illustrative location"}
-                </p>
-              </div>
-            </div>
-
-            <a
-              href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapLocation)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2 rounded-full border border-primary/15 bg-accent-light px-4 py-2.5 text-xs font-semibold text-primary transition-colors hover:bg-accent sm:text-sm"
-            >
-              Open in Maps
-              <ArrowUpRight
-                size={16}
-                strokeWidth={1.7}
-                className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              />
-            </a>
-          </header>
-
-          {/* Google Map */}
-          <div className="relative h-[280px] w-full overflow-hidden bg-accent-light sm:h-[350px] lg:h-[400px]">
-            <iframe
-              title={`Location map for ${mapLocation}`}
-              src={`https://maps.google.com/maps?q=${encodeURIComponent(mapLocation)}&t=&z=11&ie=UTF8&iwloc=&output=embed`}
-              className="block size-full border-0"
-              loading="lazy"
-              allowFullScreen
-              referrerPolicy="strict-origin-when-cross-origin"
-            />
-          </div>
-        </section>
       </section>
     </main>
   );

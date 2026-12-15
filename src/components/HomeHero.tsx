@@ -88,7 +88,7 @@ export default function HomeHero({ children }: HomeHeroProps) {
 
               <span className="text-left">
                 <span className="block font-heading text-xs font-extrabold uppercase tracking-[0.16em] text-primary sm:text-sm">
-                  Quality Testing
+                  Testing
                 </span>
 
                 <span className="mt-1 block text-sm font-medium text-muted">

@@ -3,7 +3,10 @@
 import { useEffect, useId, useRef, useState } from "react";
 import { Check, ChevronDown } from "lucide-react";
 
-interface SelectOption { value: string; label: string }
+interface SelectOption {
+  value: string;
+  label: string;
+}
 
 export default function CustomSelect({
   id,
@@ -17,7 +20,19 @@ export default function CustomSelect({
   triggerClassName = "",
   dropdownClassName = "",
   openUp = false,
-}: { id?: string; value?: string; onChange?: (event: { target: { value: string } }) => void; options?: SelectOption[]; placeholder?: string; className?: string; disabled?: boolean; compact?: boolean; triggerClassName?: string; dropdownClassName?: string; openUp?: boolean }) {
+}: {
+  id?: string;
+  value?: string;
+  onChange?: (event: { target: { value: string } }) => void;
+  options?: SelectOption[];
+  placeholder?: string;
+  className?: string;
+  disabled?: boolean;
+  compact?: boolean;
+  triggerClassName?: string;
+  dropdownClassName?: string;
+  openUp?: boolean;
+}) {
   const generatedId = useId();
   const selectId = id || generatedId;
 
@@ -70,15 +85,25 @@ export default function CustomSelect({
         aria-expanded={open}
         aria-controls={`${selectId}-options`}
         onClick={() => setOpen((previous) => !previous)}
-        className={`flex w-full items-center justify-between border text-left font-sans font-semibold text-primary transition-all duration-300 outline-none focus-visible:ring-2 focus-visible:ring-primary/20 disabled:cursor-not-allowed disabled:opacity-50 ${compact ? "gap-1 rounded-full bg-accent-light px-3 py-1.5 text-[11px]" : "h-11 gap-2 rounded-xl bg-white px-3 text-sm sm:px-4"} ${open ? "border-primary bg-accent-light" : "border-border hover:border-primary/40 hover:bg-accent-light"} ${triggerClassName}`}
+        className={`flex w-full items-center justify-between border bg-white text-left font-sans font-semibold text-primary-dark outline-none transition-all duration-300 focus-visible:ring-2 focus-visible:ring-secondary/40 disabled:cursor-not-allowed disabled:opacity-50 ${
+          compact
+            ? "min-h-8 gap-2 rounded-lg px-3 py-1.5 text-xs"
+            : "h-11 gap-3 rounded-xl px-3 text-sm sm:px-4"
+        } ${
+          open
+            ? "border-secondary ring-1 ring-secondary/30"
+            : "border-primary/30 hover:border-secondary"
+        } ${triggerClassName}`}
       >
         <span className="truncate">{selected?.label || placeholder}</span>
 
         <ChevronDown
-          size={compact ? 12 : 16}
-          strokeWidth={1.7}
+          size={compact ? 14 : 17}
+          strokeWidth={1.8}
           aria-hidden="true"
-          className={`shrink-0 transition-transform duration-300 ${open ? "rotate-180" : ""}`}
+          className={`shrink-0 transition-transform duration-300 ${
+            open ? "rotate-180 text-secondary-dark" : "text-primary"
+          }`}
         />
       </button>
 
@@ -88,7 +113,9 @@ export default function CustomSelect({
           id={`${selectId}-options`}
           role="listbox"
           aria-label={placeholder}
-          className={`absolute right-0 z-50 max-h-56 overflow-y-auto overscroll-contain rounded-2xl border border-primary/15 bg-white p-1.5 shadow-[0_12px_35px_rgba(100,82,161,0.12)] ${openUp ? "bottom-full mb-2" : "top-full mt-2"} ${compact ? "w-44" : "left-0"} ${dropdownClassName}`}
+          className={`absolute right-0 z-50 max-h-56 overflow-y-auto overscroll-contain rounded-xl border border-secondary/40 bg-white p-1.5 shadow-[0_10px_30px_rgba(2,28,48,0.16)] ${
+            openUp ? "bottom-full mb-2" : "top-full mt-2"
+          } ${compact ? "w-44" : "left-0"} ${dropdownClassName}`}
         >
           {options.map((option) => {
             const active = option.value === value;
@@ -100,18 +127,13 @@ export default function CustomSelect({
                 role="option"
                 aria-selected={active}
                 onClick={() => handleSelect(option)}
-                className={`flex w-full items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left font-sans text-[13px] transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-primary/20 focus-visible:outline-none focus-visible:ring-inset ${active ? "bg-accent font-semibold text-primary-dark" : "text-secondary hover:bg-accent-light hover:text-primary"}`}
+                className={`flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left font-sans text-[13px] font-semibold transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-secondary/50 focus-visible:outline-none focus-visible:ring-inset ${
+                  active
+                    ? "bg-linear-to-r from-primary-dark via-primary to-primary-light text-white"
+                    : "text-primary-dark hover:bg-secondary/10"
+                }`}
               >
                 <span>{option.label}</span>
-
-                {active && (
-                  <Check
-                    size={16}
-                    strokeWidth={1.8}
-                    aria-hidden="true"
-                    className="shrink-0 text-primary"
-                  />
-                )}
               </button>
             );
           })}

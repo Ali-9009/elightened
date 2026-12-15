@@ -14,7 +14,7 @@ import PageHero from "@/components/PageHero";
 export const metadata = {
   title: "Frequently Asked Questions",
   description:
-    "Find answers about Pursuit Biolabs research compounds, laboratory documentation, shipping, and order support.",
+    "Find answers to common questions about Elightened research compounds, orders, shipping, and laboratory documentation.",
 };
 
 const groups = [
@@ -31,7 +31,7 @@ const groups = [
       {
         question: "Are your compounds suitable for personal use?",
         answer:
-          "No. Pursuit Biolabs products are intended strictly for laboratory research and are not suitable for human or animal consumption.",
+          "No. Elightened products are intended strictly for laboratory research and are not suitable for human or animal consumption.",
       },
       {
         question: "How should I store my compounds?",
@@ -98,37 +98,27 @@ const groups = [
 
 function FAQItem({ question, answer }: { question: string; answer: string }) {
   return (
-    <details className="group/faq relative overflow-hidden border-b border-border transition-colors duration-300 hover:bg-accent-light/50 open:bg-accent-light">
-      {/* Active Accent */}
-      <span
-        aria-hidden="true"
-        className="absolute inset-y-0 left-0 w-0.5 origin-center scale-y-0 bg-primary transition-transform duration-300 group-open/faq:scale-y-100"
-      />
-
-      <summary className="flex min-h-[68px] cursor-pointer list-none items-center justify-between gap-4 px-4 py-4 text-left marker:content-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary sm:px-6 [&::-webkit-details-marker]:hidden">
-        {/* Question */}
-        <span className="font-heading text-[15px] font-semibold leading-snug text-secondary transition-colors duration-300 group-open/faq:text-primary sm:text-lg">
+    <details className="group/faq border-b border-primary/10 transition-colors duration-300 last:border-b-0">
+      <summary className="flex min-h-[72px] cursor-pointer list-none items-center justify-between gap-5 py-5 text-left marker:content-none focus-visible:outline-2 focus-visible:outline-secondary [&::-webkit-details-marker]:hidden">
+        <span className="font-heading text-[15px] font-semibold leading-snug tracking-[-0.015em] text-primary transition-colors duration-300 group-hover/faq:text-secondary-dark group-open/faq:text-secondary-dark sm:text-lg">
           {question}
         </span>
 
-        {/* Expand Icon */}
-        <span
+        <Plus
+          size={23}
+          strokeWidth={1.5}
           aria-hidden="true"
-          className="flex size-8 shrink-0 items-center justify-center rounded-full border border-primary/10 bg-white text-primary transition-all duration-300 group-open/faq:border-primary group-open/faq:bg-primary group-open/faq:text-white sm:size-9"
-        >
-          <Plus
-            size={18}
-            strokeWidth={1.7}
-            className="transition-transform duration-300 group-open/faq:rotate-45 motion-reduce:transition-none"
-          />
-        </span>
+          className="shrink-0 text-primary transition-all duration-300 group-open/faq:rotate-45 group-open/faq:text-secondary-dark motion-reduce:transition-none"
+        />
       </summary>
 
-      {/* Answer */}
-      <div className="px-4 pb-5 sm:px-6 sm:pr-16">
-        <p className="max-w-2xl font-sans text-sm leading-[1.85] text-muted">
-          {answer}
-        </p>
+      {/* Expanded Answer */}
+      <div className="pb-6 pr-5 sm:pr-10">
+        <div className="border-l-2 border-secondary pl-4 sm:pl-5">
+          <p className="font-sans text-sm leading-[1.85] text-muted sm:text-[15px]">
+            {answer}
+          </p>
+        </div>
       </div>
     </details>
   );
@@ -136,48 +126,54 @@ function FAQItem({ question, answer }: { question: string; answer: string }) {
 
 export default function FAQsPage() {
   return (
-    <main className="min-h-screen bg-white">
+    <main className="min-h-screen bg-surface">
       <PageHero
         breadcrumb="FAQs"
-        title="Here to"
-        highlight="Help."
-        description="Find clear answers to your research, ordering, and documentation questions."
+        title="Common"
+        highlight="Questions."
+        description="Find answers about products, orders, and research."
       />
 
       <section
         aria-label="Frequently asked questions"
-        className="px-4 py-10 sm:px-6 lg:px-8 lg:py-14"
+        className="px-4 py-8 sm:px-6 lg:px-8 lg:py-12"
       >
-        <div className="mx-auto grid max-w-7xl items-start gap-7 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-14">
+        <div className="mx-auto grid max-w-7xl items-start gap-7 lg:grid-cols-[290px_minmax(0,1fr)] lg:gap-10">
           {/* Category Navigation */}
-          <aside className="min-w-0 lg:sticky lg:top-[calc(var(--header-offset,96px)+20px)]">
-            <p className="mb-4 font-sans text-xs font-semibold uppercase tracking-[0.14em] text-muted">
+          <aside className="relative isolate min-w-0 overflow-hidden rounded-2xl border border-secondary/25 bg-linear-to-br from-primary-dark via-primary to-primary-light p-4 lg:sticky lg:top-[calc(var(--header-offset,96px)+20px)] lg:p-5">
+            {/* Golden Ambient Glow */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_bottom_right,var(--color-secondary)_0%,transparent_65%)] opacity-15"
+            />
+
+            <h2 className="mb-4 border-b border-secondary/25 px-1 pb-4 font-heading text-lg font-bold text-white">
               Explore Topics
-            </p>
+            </h2>
 
             <nav
               aria-label="FAQ topics"
-              className="flex flex-col gap-2 sm:grid sm:grid-cols-3 lg:flex"
+              className="grid grid-cols-1 gap-2 sm:grid-cols-3 lg:grid-cols-1"
             >
               {groups.map(({ id, title, icon: Icon }) => (
                 <a
                   key={id}
                   href={`#${id}`}
-                  className="group flex min-w-0 items-center gap-3 rounded-xl border border-primary/10 bg-accent-light/60 p-3 transition-all duration-300 hover:border-primary/25 hover:bg-accent focus-visible:outline-2 focus-visible:outline-primary"
+                  className="group flex min-w-0 items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-3 py-3 transition-all duration-300 hover:border-secondary/50 hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-secondary"
                 >
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-primary/10 bg-white text-primary">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-lg border border-secondary/20 bg-secondary/10 text-secondary-light transition-colors duration-300 group-hover:bg-secondary/20">
                     <Icon size={20} strokeWidth={1.7} aria-hidden="true" />
                   </span>
 
-                  <span className="min-w-0 flex-1 font-sans text-sm font-semibold text-secondary transition-colors group-hover:text-primary">
+                  <span className="min-w-0 flex-1 font-sans text-sm font-semibold leading-snug text-white transition-colors duration-300 group-hover:text-secondary-light">
                     {title}
                   </span>
 
                   <ChevronRight
-                    size={16}
+                    size={15}
                     strokeWidth={1.7}
                     aria-hidden="true"
-                    className="shrink-0 text-primary/50 transition-transform duration-300 group-hover:translate-x-0.5 sm:hidden lg:block"
+                    className="shrink-0 text-secondary-light/70 transition-transform duration-300 motion-safe:group-hover:translate-x-0.5 sm:hidden lg:block"
                   />
                 </a>
               ))}
@@ -185,8 +181,8 @@ export default function FAQsPage() {
           </aside>
 
           {/* FAQ Content */}
-          <div className="min-w-0 space-y-10 sm:space-y-12">
-            {groups.map(({ id, title, icon: Icon, items }, index) => (
+          <div className="min-w-0 space-y-8 sm:space-y-10">
+            {groups.map(({ id, title, icon: Icon, items }) => (
               <section
                 key={id}
                 id={id}
@@ -194,21 +190,21 @@ export default function FAQsPage() {
                 className="scroll-mt-[calc(var(--header-offset,96px)+24px)]"
               >
                 {/* Category Heading */}
-                <header className="mb-5 flex items-center gap-3 sm:gap-4">
-                  <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl border border-primary/10 bg-linear-to-br from-accent-light to-accent text-primary">
+                <header className="mb-4 flex items-center gap-3 border-b border-primary/10 pb-4 sm:gap-4">
+                  <span className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-secondary/30 bg-linear-to-br from-primary-dark via-primary to-primary-light text-secondary-light shadow-sm sm:size-12">
                     <Icon size={23} strokeWidth={1.6} aria-hidden="true" />
                   </span>
 
                   <h2
                     id={`${id}-heading`}
-                    className="font-heading text-xl font-bold tracking-tight text-secondary sm:text-2xl"
+                    className="font-heading text-xl font-bold tracking-[-0.025em] text-primary sm:text-2xl"
                   >
                     {title}
                   </h2>
                 </header>
 
                 {/* Questions */}
-                <div className="overflow-hidden rounded-2xl border border-border bg-white [&>details:last-child]:border-b-0">
+                <div className="space-y-2.5 sm:space-y-3">
                   {items.map((item) => (
                     <FAQItem
                       key={item.question}
@@ -221,39 +217,47 @@ export default function FAQsPage() {
             ))}
 
             {/* Support Panel */}
-            <div className="relative isolate overflow-hidden rounded-2xl border border-primary/15 bg-linear-to-br from-accent-light via-white to-accent p-5 sm:p-7">
-              {/* Background Grid */}
+            <div className="relative isolate overflow-hidden rounded-2xl border border-secondary/30 bg-linear-to-br from-primary-dark via-primary to-primary-light p-5 sm:p-7">
+              {/* Ambient Gradient */}
               <div
                 aria-hidden="true"
-                className="hero-background-grid pointer-events-none absolute inset-0 -z-10"
+                className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_right,var(--color-secondary)_0%,transparent_60%)] opacity-20"
+              />
+
+              {/* Decorative Icon */}
+              <MessageCircle
+                size={170}
+                strokeWidth={0.6}
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-10 -bottom-16 -z-10 -rotate-12 text-secondary-light/10"
               />
 
               <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
                 <div className="flex items-center gap-4">
-                  <span className="flex size-13 shrink-0 items-center justify-center rounded-2xl border border-primary/10 bg-white text-primary">
-                    <MessageCircle size={26} strokeWidth={1.6} />
+                  <span className="flex size-12 shrink-0 items-center justify-center rounded-xl border border-secondary/30 bg-secondary/10 text-secondary-light sm:size-14">
+                    <MessageCircle size={25} strokeWidth={1.6} />
                   </span>
 
                   <div>
-                    <h3 className="font-heading text-xl font-bold tracking-tight text-secondary sm:text-2xl">
+                    <h3 className="font-heading text-xl font-bold tracking-tight text-white sm:text-2xl">
                       Still Have Questions?
                     </h3>
 
-                    <p className="mt-1.5 font-sans text-sm text-muted">
-                      We're here to help with your inquiries.
+                    <p className="mt-1.5 text-sm leading-relaxed text-white/75">
+                      Get in touch with our team.
                     </p>
                   </div>
                 </div>
 
                 <Link
                   href="/contact"
-                  className="btn-primary group self-start sm:self-auto"
+                  className="btn-primary group self-start ring-1 ring-secondary/60 sm:self-auto"
                 >
                   Contact Us
                   <ArrowUpRight
                     size={17}
                     strokeWidth={1.7}
-                    className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    className="transition-transform duration-300 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
                   />
                 </Link>
               </div>

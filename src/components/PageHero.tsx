@@ -1,35 +1,13 @@
+import Image from "next/image";
 import Link from "next/link";
 
-function Molecule() {
-  return (
-    <svg
-      viewBox="0 0 400 260"
-      aria-hidden="true"
-      className="pointer-events-none absolute top-1/2 -right-16 w-[260px] -translate-y-1/2 text-primary/10 sm:right-0 sm:w-[320px] lg:right-[8%] lg:w-[380px] lg:text-primary/20"
-    >
-      <g fill="none" stroke="currentColor" strokeWidth="1.4">
-        <path d="M40 160 90 130l50 30v58l-50 30-50-30z" />
-        <path d="M140 160l50-30 50 30M240 160v58l50 30 50-30v-58l-50-30" />
-        <path d="M190 130V70l50-30M290 130V80" />
-      </g>
-
-      <g fill="currentColor">
-        <circle cx="40" cy="160" r="5" />
-        <circle cx="90" cy="130" r="5" />
-        <circle cx="140" cy="160" r="5" />
-        <circle cx="190" cy="130" r="5" />
-        <circle cx="240" cy="160" r="5" />
-        <circle cx="290" cy="130" r="5" />
-        <circle cx="340" cy="160" r="5" />
-        <circle cx="190" cy="70" r="5" />
-        <circle cx="240" cy="40" r="5" />
-        <circle cx="290" cy="80" r="5" />
-        <circle cx="90" cy="248" r="5" />
-        <circle cx="290" cy="248" r="5" />
-      </g>
-    </svg>
-  );
-}
+const particles = Array.from({ length: 48 }, (_, index) => ({
+  id: index,
+  left: (index * 37.7) % 100,
+  size: 3 + (index % 5),
+  duration: 6 + (index % 7),
+  delay: -((index * 2.3) % 13),
+}));
 
 export default function PageHero({
   title,
@@ -43,66 +21,191 @@ export default function PageHero({
   breadcrumb?: string;
 }) {
   return (
-    <header className="relative isolate w-full overflow-hidden border-b border-border bg-white">
-      {/* Top Left Glow */}
+    <header className="relative isolate w-full overflow-hidden border-b border-secondary/40 bg-linear-to-br from-primary-dark via-primary to-primary-light">
+      {/* Animated Gradient */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-20 bg-[radial-gradient(ellipse_at_10%_0%,var(--color-primary)_0%,transparent_50%)] opacity-25"
+        className="page-hero-gradient pointer-events-none absolute -inset-[30%] -z-20"
       />
 
-      {/* Bottom Center Glow */}
+      {/* Golden Ambient Glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-20 bg-[radial-gradient(ellipse_at_50%_100%,var(--color-primary-light)_0%,transparent_40%)] opacity-15"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_85%_100%,var(--color-secondary)_0%,transparent_55%)] opacity-[0.12]"
       />
 
-      {/* Top Right Glow */}
+      {/* Glowing Golden Particles */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-20 bg-[radial-gradient(ellipse_at_90%_10%,var(--color-primary)_0%,transparent_50%)] opacity-25"
-      />
+        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+      >
+        {particles.map((particle) => (
+          <span
+            key={particle.id}
+            className="page-hero-particle absolute -top-3 rounded-full bg-secondary-light"
+            style={{
+              left: `${particle.left}%`,
+              width: particle.size,
+              height: particle.size,
+              animationDuration: `${particle.duration}s`,
+              animationDelay: `${particle.delay}s`,
+            }}
+          />
+        ))}
+      </div>
 
-      {/* Background Grid */}
+      {/* Brand Icon Overlay */}
       <div
         aria-hidden="true"
-        className="hero-background-grid pointer-events-none absolute inset-0 -z-10"
-      />
-
-      {/* Molecular Structure */}
-      <Molecule />
+        className="pointer-events-none absolute top-1/2 -right-16 -z-10 aspect-square w-[240px] -translate-y-1/2 -rotate-12 opacity-[0.07] sm:right-0 sm:w-[320px] lg:right-[6%] lg:w-[420px] lg:opacity-[0.10]"
+      >
+        <Image
+          src="/assets-e/logo-overlay.png"
+          alt=""
+          fill
+          sizes="(max-width: 640px) 240px, 420px"
+          className="object-contain brightness-0 invert"
+        />
+      </div>
 
       {/* Page Content */}
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pt-[calc(var(--header-offset,88px)+24px)] pb-9 sm:px-8 sm:pb-10 lg:pb-12">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 py-9 sm:px-6 sm:py-11 lg:px-0 lg:py-14">
         {breadcrumb && (
           <nav
             aria-label="Breadcrumb"
-            className="mb-4 flex items-center gap-2 font-sans text-xs font-medium text-muted sm:text-sm"
+            className="mb-4 flex items-center gap-2 font-sans text-xs font-medium text-white/70 sm:text-sm"
           >
-            <Link href="/" className="transition-colors hover:text-primary">
+            <Link
+              href="/"
+              className="transition-colors duration-300 hover:text-secondary-light"
+            >
               Home
             </Link>
 
-            <span aria-hidden="true" className="text-primary/40">
+            <span aria-hidden="true" className="text-secondary">
               /
             </span>
 
-            <span aria-current="page" className="text-primary">
+            <span
+              aria-current="page"
+              className="font-semibold text-secondary-light"
+            >
               {breadcrumb}
             </span>
           </nav>
         )}
 
-        <h1 className="max-w-[850px] font-heading text-[clamp(2rem,4vw,3.25rem)] font-bold leading-[1.1] tracking-[-0.04em] text-secondary">
+        {/* Heading */}
+        <h1 className="max-w-[850px] font-heading text-[clamp(2rem,4vw,3.5rem)] font-bold leading-[1.1] tracking-[-0.04em] text-white">
           {title}{" "}
-          {highlight && <span className="text-primary">{highlight}</span>}
+          {highlight && (
+            <span className="bg-linear-to-r from-secondary-light via-secondary to-secondary-light bg-clip-text text-transparent">
+              {highlight}
+            </span>
+          )}
         </h1>
 
+        {/* Description */}
         {description && (
-          <p className="mt-3 max-w-xl font-sans text-sm leading-relaxed text-muted sm:text-base">
+          <p className="mt-3 max-w-xl font-sans text-sm leading-relaxed text-white/80 sm:text-base lg:text-lg">
             {description}
           </p>
         )}
       </div>
+
+      <style>{`
+  /* Animated Background Gradient */
+
+  .page-hero-gradient {
+    background:
+      radial-gradient(
+        ellipse at 75% 40%,
+        var(--color-primary-light) 0%,
+        transparent 55%
+      ),
+      radial-gradient(
+        ellipse at 15% 80%,
+        var(--color-primary) 0%,
+        transparent 60%
+      );
+
+    opacity: 0.65;
+    animation: page-hero-gradient-flow 12s ease-in-out infinite alternate;
+  }
+
+  @keyframes page-hero-gradient-flow {
+    0% {
+      transform: translate3d(-5%, -3%, 0);
+      opacity: 0.45;
+    }
+
+    100% {
+      transform: translate3d(5%, 3%, 0);
+      opacity: 0.85;
+    }
+  }
+
+  /* Golden Glowing Particles */
+
+  .page-hero-particle {
+    opacity: 0;
+
+    background: var(--color-secondary-light);
+
+    box-shadow:
+      0 0 5px var(--color-secondary-light),
+      0 0 12px var(--color-secondary),
+      0 0 20px var(--color-secondary);
+
+    animation-name: page-hero-particle-fall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+
+  @keyframes page-hero-particle-fall {
+    0% {
+      transform: translate3d(-20px, -15px, 0) scale(0.6);
+      opacity: 0;
+    }
+
+    15% {
+      opacity: 0.8;
+    }
+
+    50% {
+      opacity: 1;
+    }
+
+    85% {
+      opacity: 0.7;
+    }
+
+    100% {
+      transform: translate3d(65px, 450px, 0) scale(0.8);
+      opacity: 0;
+    }
+  }
+
+  /* Mobile Optimization */
+
+  @media (max-width: 640px) {
+    .page-hero-particle:nth-child(n + 25) {
+      display: none;
+    }
+  }
+
+  /* Reduced Motion */
+
+  @media (prefers-reduced-motion: reduce) {
+    .page-hero-gradient {
+      animation: none;
+    }
+
+    .page-hero-particle {
+      display: none;
+    }
+  }
+`}</style>
     </header>
   );
 }

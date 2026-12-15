@@ -1,9 +1,9 @@
 import CoALibrary from "@/components/coa/CoALibrary";
 
 export const metadata = {
-  title: "Certificates of Analysis | Ascend Biologic",
+  title: "COA Library",
   description:
-    "Browse available batch-specific Certificates of Analysis for Ascend Biologic research products.",
+    "Browse Elightened's research documentation and available Certificates of Analysis for laboratory compounds.",
 };
 
 export default function CoAPage() {

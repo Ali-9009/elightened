@@ -521,7 +521,6 @@ const productData: Product[] = [
 const productOrder = [
   "bpc-157",
   "ghk-cu",
-  "cjc-1295-no-dac-ipamorelin",
   "klow-blend",
   "glow-blend",
   "epitalon",
@@ -529,6 +528,7 @@ const productOrder = [
   "dsip",
   "hcg",
   "acetic-acid",
+  "cjc-1295-no-dac-ipamorelin",
 ];
 
 export const products: Product[] = [...productData].sort((a, b) => {

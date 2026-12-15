@@ -64,6 +64,11 @@ const config: NextConfig = {
         destination: "/",
         permanent: false,
       },
+      {
+        source: "/account",
+        destination: "/",
+        permanent: false,
+      },
     ];
   },
 };

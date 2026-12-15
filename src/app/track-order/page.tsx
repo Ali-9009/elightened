@@ -17,8 +17,16 @@ import {
   ShieldCheck,
   Truck,
 } from "lucide-react";
+import PageHero from "@/components/PageHero";
 
-interface DemoOrder { id: string; email: string; status: keyof typeof statusLabels; carrier: string; eta: string; items: { name: string; qty: number }[] }
+interface DemoOrder {
+  id: string;
+  email: string;
+  status: keyof typeof statusLabels;
+  carrier: string;
+  eta: string;
+  items: { name: string; qty: number }[];
+}
 
 const DEMO_ORDERS: DemoOrder[] = [
   {
@@ -170,7 +178,17 @@ function PhoneFrame({ children }: { children: ReactNode }) {
   );
 }
 
-function TrackingPhone({ phase, order, currentStep, progress }: { phase: string; order: DemoOrder | null; currentStep: number; progress: number }) {
+function TrackingPhone({
+  phase,
+  order,
+  currentStep,
+  progress,
+}: {
+  phase: string;
+  order: DemoOrder | null;
+  currentStep: number;
+  progress: number;
+}) {
   return (
     <aside
       aria-label="Order tracking preview"
@@ -185,7 +203,7 @@ function TrackingPhone({ phase, order, currentStep, progress }: { phase: string;
           <div className="flex items-center justify-between gap-3">
             <Link href="/" aria-label="Pursuit Biolabs homepage">
               <Image
-                src="/assets-p/pursuite.png"
+                src="/assets-e/elightened.png"
                 alt="Pursuit Biolabs"
                 width={130}
                 height={80}
@@ -197,10 +215,6 @@ function TrackingPhone({ phase, order, currentStep, progress }: { phase: string;
               <Package size={18} strokeWidth={1.6} />
             </span>
           </div>
-
-          <p className="mt-4 text-[10px] font-semibold tracking-widest text-primary-dark uppercase">
-            Pursuit Biolabs Order Tracking
-          </p>
         </header>
 
         <div aria-live="polite" aria-busy={phase === "loading"}>
@@ -479,7 +493,6 @@ export default function OrderTracker() {
     await new Promise((resolve) => setTimeout(resolve, 600));
 
     const number = orderNumber.trim().replace(/^#/, "").toLowerCase();
-
     const billingEmail = email.trim().toLowerCase();
 
     const found = DEMO_ORDERS.find(
@@ -501,67 +514,43 @@ export default function OrderTracker() {
     currentStep >= 0 ? (currentStep / (STEPS.length - 1)) * 100 : 0;
 
   return (
-    <main className="relative isolate min-h-screen overflow-hidden bg-white">
-      {/* Background Glow */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-20 bg-[radial-gradient(ellipse_at_85%_35%,var(--color-primary)_0%,transparent_65%)] opacity-10"
-      />
+    <main className="min-h-screen bg-white">
+      <section className="px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
+        <div className="mx-auto grid max-w-6xl overflow-hidden rounded-3xl border border-primary/15 bg-white shadow-[0_12px_50px_rgba(2,28,48,0.08)] lg:grid-cols-[1fr_1fr]">
+          {/* Tracking Form */}
+          <div className="flex min-w-0 flex-col justify-center px-5 py-8 sm:px-10 sm:py-12 lg:px-12">
+            <div className="mx-auto w-full max-w-[460px]">
+              {/* Form Heading */}
+              <div className="mb-7">
+                <h2 className="font-heading text-2xl leading-tight font-bold tracking-[-0.035em] text-primary sm:text-3xl">
+                  Locate Your{" "}
+                  <span className="bg-linear-to-r from-secondary-dark via-secondary to-secondary-dark bg-clip-text text-transparent">
+                    Shipment.
+                  </span>
+                </h2>
 
-      {/* Background Grid */}
-      <div
-        aria-hidden="true"
-        className="hero-background-grid pointer-events-none absolute inset-0 -z-10"
-      />
-
-      <section className="px-4 pt-[calc(var(--header-offset,88px)+32px)] pb-12 sm:px-6 lg:px-8 lg:pb-16">
-        <div className="mx-auto grid max-w-6xl items-center gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16">
-          {/* Tracking Content */}
-          <div className="min-w-0">
-            <header className="text-center lg:text-left">
-              <h1 className="section-heading">
-                Track Your <span className="text-primary">Order.</span>
-              </h1>
-
-              <p className="mx-auto mt-4 max-w-md font-sans text-sm leading-relaxed text-muted sm:text-base lg:mx-0">
-                Stay informed and follow your shipment along the way.
-              </p>
-            </header>
-
-            {/* Tracking Form */}
-            <div className="mt-7 rounded-3xl border border-primary/15 bg-linear-to-br from-white via-white to-accent-light p-5 sm:p-7">
-              {/* Form Header */}
-              <div className="mb-6 flex items-center gap-3">
-                <span className="flex size-12 shrink-0 items-center justify-center rounded-xl border border-primary/10 bg-accent text-primary">
-                  <Package size={24} strokeWidth={1.6} />
-                </span>
-
-                <div>
-                  <h2 className="font-heading text-xl font-bold tracking-tight text-secondary">
-                    Locate Your Shipment
-                  </h2>
-
-                  <p className="mt-1 font-sans text-xs text-muted sm:text-sm">
-                    Use the details from your order confirmation.
-                  </p>
-                </div>
+                <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted sm:text-base">
+                  Enter your order confirmation details.
+                </p>
               </div>
 
+              {/* Form */}
               <form onSubmit={handleSubmit} className="space-y-5">
                 {/* Order Number */}
                 <div>
                   <label
                     htmlFor="order-number"
-                    className="mb-2 block font-sans text-sm font-medium text-secondary"
+                    className="mb-2.5 block text-sm font-semibold text-primary"
                   >
                     Order Number
                   </label>
 
-                  <div className="relative">
+                  <div className="group relative">
                     <Package
-                      size={19}
+                      size={20}
                       strokeWidth={1.7}
-                      className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-primary"
+                      aria-hidden="true"
+                      className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-muted transition-colors duration-300 group-focus-within:text-secondary-dark"
                     />
 
                     <input
@@ -572,7 +561,7 @@ export default function OrderTracker() {
                       value={orderNumber}
                       onChange={(event) => setOrderNumber(event.target.value)}
                       placeholder="Enter your order number"
-                      className="h-13 w-full rounded-xl border border-border bg-white pr-4 pl-12 font-sans text-sm text-secondary outline-none transition-all duration-300 placeholder:text-muted/70 focus:border-primary focus:ring-2 focus:ring-primary/10"
+                      className="h-14 w-full rounded-xl border border-primary/20 bg-surface pr-4 pl-12 text-sm font-medium text-primary-dark outline-none transition-all duration-300 placeholder:text-muted focus:border-secondary focus:bg-white focus:ring-2 focus:ring-secondary/15"
                     />
                   </div>
                 </div>
@@ -581,16 +570,17 @@ export default function OrderTracker() {
                 <div>
                   <label
                     htmlFor="billing-email"
-                    className="mb-2 block font-sans text-sm font-medium text-secondary"
+                    className="mb-2.5 block text-sm font-semibold text-primary"
                   >
                     Billing Email
                   </label>
 
-                  <div className="relative">
+                  <div className="group relative">
                     <Mail
-                      size={19}
+                      size={20}
                       strokeWidth={1.7}
-                      className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-primary"
+                      aria-hidden="true"
+                      className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-muted transition-colors duration-300 group-focus-within:text-secondary-dark"
                     />
 
                     <input
@@ -601,7 +591,7 @@ export default function OrderTracker() {
                       value={email}
                       onChange={(event) => setEmail(event.target.value)}
                       placeholder="Email used at checkout"
-                      className="h-13 w-full rounded-xl border border-border bg-white pr-4 pl-12 font-sans text-sm text-secondary outline-none transition-all duration-300 placeholder:text-muted/70 focus:border-primary focus:ring-2 focus:ring-primary/10"
+                      className="h-14 w-full rounded-xl border border-primary/20 bg-surface pr-4 pl-12 text-sm font-medium text-primary-dark outline-none transition-all duration-300 placeholder:text-muted focus:border-secondary focus:bg-white focus:ring-2 focus:ring-secondary/15"
                     />
                   </div>
                 </div>
@@ -614,7 +604,10 @@ export default function OrderTracker() {
                 >
                   {phase === "loading" ? (
                     <>
-                      <span className="size-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+                      <span
+                        aria-hidden="true"
+                        className="size-4 animate-spin rounded-full border-2 border-white/30 border-t-white motion-reduce:animate-none"
+                      />
                       Locating Order...
                     </>
                   ) : (
@@ -626,7 +619,7 @@ export default function OrderTracker() {
                 {phase === "missing" && (
                   <p
                     role="alert"
-                    className="rounded-xl border border-red-200 bg-red-50 p-3 text-xs leading-relaxed text-red-600"
+                    className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs leading-relaxed text-red-600"
                   >
                     No matching demo order found. Please check your order
                     details.
@@ -634,26 +627,59 @@ export default function OrderTracker() {
                 )}
 
                 {/* Privacy Note */}
-                <p className="flex items-center justify-center gap-2 font-sans text-[11px] text-muted">
+                <div className="flex items-center justify-center gap-2 border-t border-primary/10 pt-5">
                   <LockKeyhole
-                    size={14}
+                    size={15}
                     strokeWidth={1.7}
-                    className="text-primary"
+                    aria-hidden="true"
+                    className="shrink-0 text-secondary-dark"
                   />
-                  Your details are not stored by this demo.
-                </p>
+
+                  <p className="text-center text-xs leading-relaxed text-muted">
+                    Your details are not stored by this demo.
+                  </p>
+                </div>
               </form>
             </div>
           </div>
 
-          {/* Tracking Phone */}
-          <div className="relative flex min-w-0 justify-center py-3">
-            <TrackingPhone
-              phase={phase}
-              order={order}
-              currentStep={currentStep}
-              progress={progress}
+          {/* Tracking Phone Showcase */}
+          <div className="relative isolate flex min-w-0 items-center justify-center overflow-hidden bg-linear-to-br from-primary-dark via-primary to-primary-light px-4 py-8 sm:py-10 lg:py-12">
+            {/* Golden Ambient Gradient */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_70%_85%,var(--color-secondary)_0%,transparent_65%)] opacity-25"
             />
+
+            {/* Soft Center Lighting */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.14)_0%,transparent_65%)]"
+            />
+
+            {/* Brand Overlay */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute top-1/2 -right-24 -z-10 aspect-square w-[440px] -translate-y-1/2 -rotate-12 opacity-[0.07]"
+            >
+              <Image
+                src="/assets-e/logo-overlay.png"
+                alt=""
+                fill
+                sizes="440px"
+                className="object-contain brightness-0 invert"
+              />
+            </div>
+
+            {/* Phone */}
+            <div className="relative max-w-full drop-shadow-[0_20px_30px_rgba(0,0,0,0.35)]">
+              <TrackingPhone
+                phase={phase}
+                order={order}
+                currentStep={currentStep}
+                progress={progress}
+              />
+            </div>
           </div>
         </div>
       </section>

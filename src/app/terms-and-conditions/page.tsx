@@ -3,117 +3,38 @@ import LegalPage from "@/components/LegalPage";
 export const metadata = {
   title: "Terms & Conditions",
   description:
-    "Explore the terms governing research compounds, purchases, customer responsibilities, and website services at Pursuit Biolabs.",
+    "Review the terms governing access to Elightened, research compound purchases, account responsibilities, and website services.",
 };
 
 const sections = [
   {
-    title: "Overview",
+    title: "Acceptance of Terms & Research Use",
     paragraphs: [
-      "Welcome to Pursuit Biolabs. These Terms & Conditions outline the rules governing access to our website, purchases of research compounds, and use of our services.",
-      "By browsing our website or completing a purchase, you agree to the terms outlined below. Please review them carefully before placing an order.",
+      "Welcome to Elightened. These Terms & Conditions govern access to our website, the purchase of research compounds, and the use of our services. By accessing our website or placing an order, you agree to these terms and confirm that you are at least 21 years of age and purchasing products exclusively for legitimate scientific, analytical, or laboratory research. All compounds supplied by Elightened are strictly intended for research purposes and are not intended for human or animal consumption, clinical use, diagnostic procedures, medical treatment, or therapeutic applications. Customers are responsible for ensuring that products are handled, stored, and utilized appropriately within qualified research environments, following established laboratory safety procedures and complying with all applicable laws and regulations. Personal, clinical, or unauthorized use of our products is prohibited.",
     ],
   },
   {
-    title: "Intended Research Use",
+    title: "Product Information, Orders & Payments",
     paragraphs: [
-      "All compounds supplied by Pursuit Biolabs are intended exclusively for scientific, analytical, and laboratory research applications.",
-      "Our products are not intended for human or animal consumption, clinical use, medical treatment, diagnostic procedures, or therapeutic applications.",
-      "Customers are responsible for appropriate product handling, storage, and use within qualified research environments.",
+      "Elightened strives to provide accurate product descriptions, specifications, imagery, and available analytical documentation. Certificates of Analysis and supporting laboratory reports may vary between individual products and batches, and customers should consult the relevant documentation before conducting research. Information published on our website is provided exclusively for research-related purposes and does not constitute medical, pharmaceutical, or therapeutic advice. All orders are subject to product availability and acceptance, and an order confirmation does not guarantee final fulfillment. We reserve the right to decline or cancel orders involving pricing errors, inventory limitations, suspected unauthorized activity, or violations of these terms, subject to applicable law. Unless otherwise stated, all prices are displayed in United States Dollars (USD), with applicable taxes, shipping charges, and discounts presented during checkout. Pricing and promotional offers may be revised for future purchases without prior notice.",
     ],
   },
   {
-    title: "Eligibility & Responsibilities",
+    title: "Shipping, Returns & Order Responsibility",
     paragraphs: [
-      "By purchasing from Pursuit Biolabs, you confirm that you are at least 21 years of age and are acquiring products exclusively for legitimate scientific research.",
-    ],
-    items: [
-      "Provide accurate account, billing, and shipping information.",
-      "Follow established laboratory safety and handling protocols.",
-      "Comply with all applicable laws and regulations.",
-      "Refrain from personal, clinical, or unauthorized product use.",
+      "Orders placed through Elightened are processed and dispatched in accordance with our published Shipping Policy. Customers are responsible for providing complete and accurate billing, account, and shipping information before completing their purchase. Delivery estimates are approximate and may be affected by carrier operations, weather conditions, public holidays, or other circumstances beyond our reasonable control. Due to the specialized nature of laboratory research compounds, restrictions on returns may apply to maintain product integrity, storage standards, and appropriate handling conditions. Refunds, cancellations, and replacement requests are governed by our published Returns and Refunds Policy and applicable consumer protection requirements. Customers who receive damaged, incorrect, or incomplete shipments should promptly contact our support team with their order information and relevant details so that the matter can be reviewed.",
     ],
   },
   {
-    title: "Product Information & Certificates",
+    title: "Account Security, Intellectual Property & Privacy",
     paragraphs: [
-      "Pursuit Biolabs strives to maintain accurate product descriptions, specifications, imagery, and available analytical documentation.",
-      "Certificates of Analysis and supporting laboratory reports may differ between products and batches. Customers should consult the relevant documentation before conducting research.",
-      "Information provided on our website is for research-related purposes and does not constitute medical, pharmaceutical, or therapeutic advice.",
+      "Customers are responsible for maintaining the confidentiality of their account information, safeguarding login credentials, and promptly reporting any suspected unauthorized access or unusual account activity to our support team. The Elightened website contains branding, logos, product imagery, graphics, written materials, and other content owned by or licensed to Elightened and protected under applicable intellectual property laws. Unauthorized copying, reproduction, modification, distribution, or commercial exploitation of protected materials is prohibited unless authorized by the relevant rights holder or permitted by applicable law. Personal information collected or submitted through our website is handled in accordance with our published Privacy Policy, which provides further information regarding data collection, processing, retention, and available privacy choices.",
     ],
   },
   {
-    title: "Order Placement & Acceptance",
+    title: "Limitation of Liability & Policy Updates",
     paragraphs: [
-      "All purchases are subject to product availability and acceptance by Pursuit Biolabs. An order confirmation does not guarantee final acceptance or fulfillment.",
-      "We reserve the right to decline or cancel orders involving pricing errors, suspected unauthorized activity, inventory limitations, or violations of these terms, subject to applicable law.",
-    ],
-  },
-  {
-    title: "Pricing & Payment",
-    paragraphs: [
-      "Unless otherwise specified, all prices are displayed in United States Dollars (USD).",
-      "Applicable taxes, shipping fees, and discounts are presented during checkout. Customers should verify their order total before completing payment.",
-      "Pricing, promotional offers, and quantity discounts may be updated without prior notice for future purchases.",
-    ],
-  },
-  {
-    title: "Shipping & Fulfillment",
-    paragraphs: [
-      "Orders are prepared and dispatched in accordance with our Shipping Policy. Delivery estimates are approximate and cannot be guaranteed.",
-      "Customers are responsible for providing complete and accurate delivery information.",
-      "Shipping delays may arise from carrier operations, weather conditions, public holidays, or circumstances beyond our reasonable control.",
-    ],
-  },
-  {
-    title: "Refunds, Returns & Replacements",
-    paragraphs: [
-      "Refunds, cancellations, and replacement requests are governed by our published Refund & Reship Policy and applicable consumer protection requirements.",
-      "Due to the specialized nature of research compounds, return restrictions may apply to preserve product integrity, storage standards, and laboratory safety.",
-      "Please contact our support team promptly if your shipment arrives damaged, incorrect, or incomplete.",
-    ],
-  },
-  {
-    title: "Account Protection",
-    paragraphs: [
-      "Customers are responsible for safeguarding their login credentials and maintaining the confidentiality of their account information.",
-      "Any suspected unauthorized access or unusual account activity should be reported to our support team promptly.",
-    ],
-  },
-  {
-    title: "Intellectual Property Rights",
-    paragraphs: [
-      "The Pursuit Biolabs website, including its branding, logos, product imagery, graphics, and written content, contains materials owned by or licensed to Pursuit Biolabs and protected by applicable intellectual property laws.",
-      "Unauthorized copying, reproduction, modification, distribution, or commercial exploitation of protected materials is prohibited unless permitted by the relevant rights holder or applicable law.",
-    ],
-  },
-  {
-    title: "Limitation of Liability",
-    paragraphs: [
-      "To the extent permitted by applicable law, Pursuit Biolabs is not liable for losses arising from improper handling, incorrect storage, unauthorized applications, or misuse of research compounds.",
-      "Experimental outcomes depend on research methodology, laboratory conditions, and individual procedures. We do not guarantee specific scientific or experimental results.",
-      "Nothing in these terms restricts or excludes liability where such restrictions or exclusions are prohibited by law.",
-    ],
-  },
-  {
-    title: "Privacy & Data Protection",
-    paragraphs: [
-      "Personal information submitted through our website is handled in accordance with our Privacy Policy.",
-      "Please refer to our Privacy Policy for details regarding information collection, processing, retention, and available privacy choices.",
-    ],
-  },
-  {
-    title: "Updates to These Terms",
-    paragraphs: [
-      "Pursuit Biolabs reserves the right to revise these Terms & Conditions to reflect changes in business practices, website functionality, or applicable legal requirements.",
-      "Revised terms will be published on this page with an updated effective date and will apply in accordance with applicable law.",
-    ],
-  },
-  {
-    title: "Contact & Assistance",
-    paragraphs: [
-      "For questions regarding these Terms & Conditions, please reach out to the Pursuit Biolabs support team through our Contact page.",
-      "Our team can assist with product inquiries, order-related concerns, and requests for clarification regarding our policies.",
+      "To the extent permitted by applicable law, Elightened shall not be liable for losses arising from improper product handling, incorrect storage, misuse, or unauthorized applications of research compounds. Scientific and experimental outcomes depend on research methodology, laboratory conditions, individual procedures, and other variables; therefore, we do not guarantee specific experimental results. Nothing in these Terms & Conditions excludes or restricts liability where such exclusions or restrictions are prohibited by law. Elightened reserves the right to revise these terms to reflect changes in business operations, website functionality, or applicable legal requirements. Updated terms will be published on this page with a revised effective date and will apply in accordance with applicable law. Customers requiring clarification regarding these terms, research products, or order-related concerns may contact our support team through the Contact page.",
     ],
   },
 ];

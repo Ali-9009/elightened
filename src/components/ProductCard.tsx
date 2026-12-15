@@ -79,9 +79,9 @@ export default function ProductCard({
   };
 
   return (
-    <article className="group relative flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-secondary bg-white shadow-sm ring-1 ring-secondary transition-all duration-300 hover:shadow-[0_8px_30px_rgba(221,165,32,0.12)]">
+    <article className="group bg-primary relative flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-secondary p-2 shadow-sm ring-1 ring-secondary transition-all duration-300 hover:shadow-[0_8px_30px_rgba(221,165,32,0.12)]">
       {/* Product Image */}
-      <div className="relative aspect-square overflow-hidden bg-accent-light">
+      <div className="relative aspect-square rounded-xl overflow-hidden bg-accent-light">
         <Link
           href={`/products/${product.slug}`}
           aria-label={`View ${product.name}`}
@@ -93,7 +93,7 @@ export default function ProductCard({
               alt={product.name}
               fill
               sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-              className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transform-none"
+              className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transform-none "
             />
           ) : (
             <div className="flex size-full items-center justify-center">
@@ -167,7 +167,7 @@ export default function ProductCard({
           href={`/products/${product.slug}`}
           className="block w-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
-          <h3 className="line-clamp-2 font-heading text-base font-bold leading-snug tracking-[-0.025em] text-primary transition-colors duration-300 hover:text-secondary-dark sm:text-xl">
+          <h3 className="line-clamp-2 font-heading text-base font-bold leading-snug tracking-[-0.025em] text-white transition-colors duration-300 hover:text-secondary sm:text-xl">
             {product.name}
           </h3>
         </Link>
@@ -195,7 +195,11 @@ export default function ProductCard({
                     }}
                     aria-pressed={selected}
                     title={item.label}
-                    className={`relative inline-flex min-h-8 min-w-14 items-center justify-center rounded-full border px-2.5 py-1.5 font-heading text-xs font-bold whitespace-nowrap transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:min-h-9 sm:min-w-16 sm:px-4 sm:text-sm ${selected ? "border-primary bg-linear-to-br from-primary-light to-primary-dark text-white shadow-[0_2px_6px_rgba(2,28,48,0.12)]" : "border-border bg-white text-muted hover:border-secondary/60 hover:bg-accent-light hover:text-primary"} ${unavailable ? "cursor-not-allowed opacity-40 line-through" : ""}`}
+                    className={`relative inline-flex min-h-8 min-w-14 items-center justify-center rounded-full border px-2.5 py-1.5 font-heading text-xs font-bold whitespace-nowrap transition-all duration-300 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary sm:min-w-16 sm:px-4 sm:text-sm ${
+                      selected
+                        ? "border-secondary bg-linear-to-br from-secondary-light via-secondary to-secondary-dark text-primary-dark shadow-[0_3px_12px_rgba(221,165,32,0.2)]"
+                        : "border-white/20 bg-white/5 text-white/90 enabled:hover:border-secondary/60 enabled:hover:bg-white/10 enabled:hover:text-secondary-light"
+                    } ${unavailable ? "cursor-not-allowed opacity-40 line-through" : ""}`}
                   >
                     {item.label}
                   </button>
@@ -207,14 +211,14 @@ export default function ProductCard({
                   type="button"
                   onClick={() => onQuickView(product)}
                   aria-label={`View ${hiddenCount} more variants of ${product.name}`}
-                  className="inline-flex min-h-8 items-center justify-center rounded-full border border-border px-2 text-xs font-bold text-primary transition-all duration-300 hover:border-secondary hover:bg-accent-light sm:min-h-9 sm:px-3"
+                  className="inline-flex min-h-8 items-center justify-center rounded-full border border-white/20 bg-white/5 px-2 text-xs font-bold text-secondary-light transition-all duration-300 hover:border-secondary hover:bg-secondary/10 sm:px-3"
                 >
                   +{hiddenCount}
                 </button>
               )}
             </div>
           ) : (
-            <span className="inline-flex min-h-8 min-w-14 items-center justify-center rounded-full border border-primary bg-linear-to-br from-primary-light to-primary-dark px-3 py-1.5 font-heading text-xs font-bold text-white shadow-[0_2px_6px_rgba(2,28,48,0.12)] sm:min-h-9 sm:min-w-16 sm:px-4 sm:text-sm">
+            <span className="inline-flex min-h-8 min-w-14 items-center justify-center rounded-full border border-secondary bg-linear-to-br from-secondary-light via-secondary to-secondary-dark px-3 py-1.5 font-heading text-xs font-bold text-primary-dark shadow-[0_3px_12px_rgba(221,165,32,0.2)] sm:min-w-16 sm:px-4 sm:text-sm">
               {variant?.label ?? "Standard"}
             </span>
           )}
@@ -223,7 +227,7 @@ export default function ProductCard({
         {/* Price */}
         <div className="mt-auto pt-3.5">
           <div className="flex flex-wrap items-baseline justify-center gap-x-2 gap-y-1">
-            <span className="font-heading text-xl font-bold leading-none tracking-tight text-primary tabular-nums sm:text-[26px]">
+            <span className="font-heading text-xl font-bold leading-none tracking-tight text-white tabular-nums sm:text-[26px]">
               {hasPrice ? formatPrice(variant.price) : "Price pending"}
             </span>
 

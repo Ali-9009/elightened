@@ -22,6 +22,7 @@ import {
 import type { LucideIcon } from "lucide-react";
 import { coaRecords } from "@/data/coa-records";
 import type { AccountUser } from "@/lib/local-account";
+import PageHero from "../PageHero";
 
 interface AccountOrderItem {
   slug?: string;
@@ -64,7 +65,7 @@ const nav = [
   { slug: "payment-methods", label: "Payment methods", icon: CreditCard },
 ];
 const input =
-  "h-12 w-full rounded-xl border border-primary/15 bg-accent-light px-4 text-sm text-secondary outline-none transition-all duration-300 placeholder:text-muted/60 focus:border-primary focus:bg-white focus:ring-2 focus:ring-primary/10";
+  "h-12 w-full rounded-lg border border-primary/20 bg-white px-4 text-sm text-primary-dark outline-none transition-all duration-300 placeholder:text-muted focus:border-secondary focus:ring-2 focus:ring-secondary/20";
 const money = (n: number) =>
   new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(
     Number(n) || 0
@@ -111,7 +112,7 @@ function Field({
   autoComplete?: string;
 }) {
   return (
-    <label className="block text-[14px] font-semibold text-secondary">
+    <label className="block text-sm font-semibold text-primary">
       {label}
       <input
         name={name}
@@ -163,10 +164,10 @@ function Panel({
   action?: ReactNode;
 }) {
   return (
-    <section className="min-w-0 rounded-3xl border border-border bg-white p-4 sm:p-7">
-      <header className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-primary/10 pb-5">
+    <section className="relative min-w-0 rounded-2xl border border-primary/15 bg-white p-4 shadow-sm sm:p-7">
+      <header className="mb-6 flex flex-wrap items-center justify-between gap-4 border-b border-secondary/30 pb-5">
         <div>
-          <h2 className="font-heading text-xl font-semibold tracking-tight text-secondary sm:text-2xl">
+          <h2 className="font-heading text-xl font-bold tracking-tight text-primary sm:text-2xl">
             {title}
           </h2>
 
@@ -198,17 +199,12 @@ function Empty({
   action?: string;
 }) {
   return (
-    <div className="bg-linear-to-br from-white via-accent-light to-accent relative isolate flex flex-col items-center overflow-hidden rounded-2xl border border-primary/10 px-5 py-10 text-center sm:py-12">
-      <div className="relative flex size-20 items-center justify-center rounded-full border border-primary/15 bg-white/80 text-primary-dark shadow-sm">
-        <span
-          aria-hidden="true"
-          className="absolute -inset-2 rounded-full border border-primary/20"
-        />
-
+    <div className="relative isolate flex flex-col items-center overflow-hidden rounded-xl border border-dashed border-primary/20 bg-linear-to-br from-white to-surface px-5 py-10 text-center sm:py-12">
+      <div className="relative flex size-16 items-center justify-center rounded-2xl border border-secondary/25 bg-linear-to-br from-primary-dark via-primary to-primary-light text-secondary-light shadow-sm">
         <Icon size={32} strokeWidth={1.4} aria-hidden="true" />
       </div>
 
-      <h3 className="font-heading mt-6 text-xl font-semibold tracking-tight text-secondary">
+      <h3 className="font-heading mt-5 text-xl font-bold tracking-tight text-primary">
         {title}
       </h3>
 
@@ -275,14 +271,14 @@ function AuthForms({
 
   if (section === "lost-password") {
     return (
-      <div className="mx-auto max-w-lg py-10 sm:py-16">
-        <section className="bg-linear-to-br from-white via-accent-light to-accent relative isolate overflow-hidden rounded-3xl border border-primary/15 p-5 shadow-sm sm:p-9">
+      <div className="mx-auto max-w-lg py-8 sm:py-12">
+        <section className="relative isolate overflow-hidden rounded-2xl border border-primary/15 border-t-2 border-t-secondary bg-white p-5 shadow-sm sm:p-9">
           <header className="mb-7 text-center">
-            <span className="mx-auto flex size-16 items-center justify-center rounded-2xl border border-primary/15 bg-white text-primary-dark shadow-sm">
+            <span className="mx-auto flex size-14 items-center justify-center rounded-xl bg-linear-to-br from-primary-dark to-primary-light text-secondary-light">
               <LockKeyhole size={28} strokeWidth={1.5} />
             </span>
 
-            <h2 className="font-heading mt-5 text-3xl font-semibold tracking-tight text-secondary">
+            <h2 className="font-heading mt-5 text-3xl font-bold tracking-tight text-primary">
               Reset Your Password.
             </h2>
 
@@ -335,7 +331,7 @@ function AuthForms({
           <div className="mt-6 border-t border-primary/10 pt-5 text-center">
             <Link
               href="/account"
-              className="text-sm font-semibold text-primary-dark underline-offset-4 hover:underline"
+              className="text-sm font-semibold text-primary-dark underline-offset-4 hover:text-secondary-dark hover:underline"
             >
               Back to Sign In
             </Link>
@@ -349,27 +345,23 @@ function AuthForms({
      LOGIN & REGISTRATION
   ========================================== */
   return (
-    <div className="mx-auto max-w-5xl py-8 sm:py-12 lg:py-16">
-      <div className="grid overflow-hidden rounded-3xl border border-primary/15 bg-white shadow-[0_10px_50px_rgba(8,13,16,0.04)] lg:grid-cols-2">
+    <div className="mx-auto max-w-6xl py-8 sm:py-12">
+      <div className="grid overflow-hidden rounded-3xl border border-primary/15 bg-white shadow-[0_12px_50px_rgba(2,28,48,0.08)] lg:grid-cols-2">
         {/* Sign In */}
         <section
           aria-labelledby="signin-heading"
           className="flex min-w-0 flex-col p-5 sm:p-8 lg:p-10"
         >
           <header className="mb-7">
-            <span className="text-[10px] font-semibold tracking-widest text-primary-dark uppercase">
-              Existing Customers
-            </span>
-
             <h2
               id="signin-heading"
-              className="font-heading mt-2 text-[clamp(1.8rem,3vw,2.4rem)] leading-tight font-semibold tracking-[-0.04em] text-secondary"
+              className="font-heading text-[clamp(1.8rem,3vw,2.4rem)] leading-tight font-bold tracking-[-0.035em] text-primary"
             >
               Welcome Back.
             </h2>
 
             <p className="mt-2 text-sm text-muted">
-              Access your Pursuit Biolabs account.
+              Sign in to your Elightened account.
             </p>
           </header>
 
@@ -412,7 +404,7 @@ function AuthForms({
 
           {/* Account Benefits */}
           <div className="mt-auto pt-8">
-            <div className="rounded-2xl border border-primary/10 bg-accent-light p-4 sm:p-5">
+            <div className="rounded-xl border border-primary/10 bg-surface p-4 sm:p-5">
               <h3 className="font-heading text-sm font-semibold text-secondary">
                 Your Research, Organized.
               </h3>
@@ -445,21 +437,21 @@ function AuthForms({
         {/* Create Account */}
         <section
           aria-labelledby="register-heading"
-          className="bg-linear-to-br from-white via-accent-light to-accent relative isolate min-w-0 border-t border-primary/15 p-5 sm:p-8 lg:border-t-0 lg:border-l lg:p-10"
+          className="relative isolate min-w-0 overflow-hidden border-t border-secondary/25 bg-linear-to-br from-primary-dark via-primary to-primary-light p-5 sm:p-8 lg:border-t-0 lg:border-l lg:p-10 [&_label]:text-white [&_input]:text-primary-dark"
         >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_bottom_right,var(--color-secondary)_0%,transparent_65%)] opacity-15"
+          />
           <header className="mb-7">
-            <span className="text-[10px] font-semibold tracking-widest text-primary-dark uppercase">
-              New Customers
-            </span>
-
             <h2
               id="register-heading"
-              className="font-heading mt-2 text-[clamp(1.8rem,3vw,2.4rem)] leading-tight font-semibold tracking-[-0.04em] text-secondary"
+              className="font-heading text-[clamp(1.8rem,3vw,2.4rem)] leading-tight font-bold tracking-[-0.035em] text-white"
             >
-              Create an Account.
+              Create an <span className="text-secondary-light">Account.</span>
             </h2>
 
-            <p className="mt-2 text-sm text-muted">
+            <p className="mt-2 text-sm text-white/75">
               Manage your orders and research documents.
             </p>
           </header>
@@ -503,7 +495,7 @@ function AuthForms({
                 autoComplete="new-password"
               />
 
-              <p className="mt-2 text-[11px] text-muted">
+              <p className="mt-2 text-xs text-white/75">
                 Minimum 8 characters.
               </p>
             </div>
@@ -511,12 +503,12 @@ function AuthForms({
             <button
               type="submit"
               disabled={busy}
-              className="btn-primary w-full"
+              className="btn-primary w-full ring-1 ring-secondary/60"
             >
               {busy ? "Please wait..." : "Create Account"}
             </button>
 
-            <p className="flex items-center justify-center gap-2 text-[11px] text-muted">
+            <p className="flex items-center justify-center gap-2 text-xs text-white/75">
               <LockKeyhole size={13} strokeWidth={1.7} />
               Your research account
             </p>
@@ -542,19 +534,21 @@ function Orders({ orders }: { orders: AccountOrder[] }) {
       subtitle="View your order history and current order status."
     >
       {orders.length ? (
-        <div className="divide-y divide-border">
+        <div className="space-y-3">
           {orders.map((o) => (
             <div
               key={o.id}
-              className="flex justify-between gap-4 py-4 text-[15px]"
+              className="flex items-center justify-between gap-4 rounded-xl border border-primary/10 bg-surface px-4 py-4 text-sm transition-colors hover:border-secondary/40"
             >
               <div>
                 <p className="text-primary font-semibold">{o.order_number}</p>
-                <p className="mt-1 text-muted capitalize">
+                <p className="mt-1.5 inline-flex rounded-md border border-primary/10 bg-white px-2 py-0.5 text-xs font-medium text-primary capitalize">
                   {o.status.replaceAll("_", " ")}
                 </p>
               </div>
-              <strong className="text-primary">{money(o.total)}</strong>
+              <strong className="font-heading text-lg font-bold tabular-nums text-primary">
+                {money(o.total)}
+              </strong>
             </div>
           ))}
         </div>
@@ -599,12 +593,15 @@ function Downloads({ orders }: { orders: AccountOrder[] }) {
               target="_blank"
               rel="noopener noreferrer"
               href={d.url}
-              className="text-primary flex items-center justify-between rounded-xl border border-border p-4"
+              className="group flex items-center justify-between gap-3 rounded-xl border border-primary/15 bg-surface p-4 text-sm font-semibold text-primary transition-colors hover:border-secondary hover:bg-white"
             >
               <span>
                 {d.name} · {d.lot}
               </span>
-              <ArrowUpRight size={18} />
+              <ArrowUpRight
+                size={18}
+                className="shrink-0 text-secondary-dark transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
+              />
             </a>
           ))}
         </div>
@@ -731,7 +728,7 @@ function Addresses({
             <button
               type="button"
               onClick={() => setEditing(false)}
-              className="text-primary rounded-full border border-border px-5 text-[14px]"
+              className="rounded-full border border-primary/20 px-5 text-sm font-semibold text-primary transition-colors hover:border-secondary"
             >
               Cancel
             </button>
@@ -740,8 +737,13 @@ function Addresses({
       ) : addresses.length ? (
         <div className="grid gap-4 sm:grid-cols-2">
           {addresses.map((a) => (
-            <article key={a.id} className="rounded-xl border border-border p-5">
-              <strong className="text-primary">{a.label}</strong>
+            <article
+              key={a.id}
+              className="overflow-hidden rounded-xl border border-primary/15 bg-linear-to-br from-white to-surface p-5 transition-colors hover:border-secondary/60"
+            >
+              <strong className="block border-b border-secondary/25 pb-3 font-heading text-base font-bold text-primary">
+                {a.label}
+              </strong>
               <address className="mt-3 text-[14px] leading-7 text-muted not-italic">
                 {a.full_name}
                 <br />
@@ -753,7 +755,7 @@ function Addresses({
                 <button
                   type="button"
                   onClick={() => edit(a)}
-                  className="text-primary text-[14px] font-semibold"
+                  className="text-sm font-semibold text-primary underline-offset-4 hover:underline"
                 >
                   Edit
                 </button>
@@ -958,50 +960,18 @@ export default function AccountClient({
   const { user, orders, addresses } = data;
   const active = nav.find((n) => n.slug === section) || nav[0];
   return (
-    <main className="min-h-screen bg-white">
-      <header className="relative isolate overflow-hidden border-b border-primary/10 bg-linear-to-br from-white via-white to-accent-light px-5 pt-[calc(var(--header-offset,88px)+24px)] pb-9 sm:px-8 lg:pb-12">
-        {/* Top Left Glow */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-20 bg-[radial-gradient(ellipse_at_10%_0%,var(--color-primary)_0%,transparent_50%)] opacity-25"
-        />
-
-        {/* Bottom Center Glow */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-20 bg-[radial-gradient(ellipse_at_50%_100%,var(--color-primary-light)_0%,transparent_40%)] opacity-15"
-        />
-
-        {/* Top Right Glow */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 -z-20 bg-[radial-gradient(ellipse_at_90%_10%,var(--color-primary)_0%,transparent_50%)] opacity-25"
-        />
-
-        {/* Background Grid */}
-        <div
-          aria-hidden="true"
-          className="hero-background-grid pointer-events-none absolute inset-0 -z-10"
-        />
-        <div className="relative mx-auto max-w-7xl text-center">
-          <h1 className="font-heading text-[clamp(2rem,4.5vw,3.25rem)] leading-tight font-semibold tracking-[-0.045em] text-secondary">
-            {user && section !== "dashboard" ? (
-              active.label
-            ) : (
-              <>
-                My <span className="text-primary">Account.</span>
-              </>
-            )}
-          </h1>
-
-          <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted sm:text-base">
-            {user
-              ? "Your orders, profile, and documents in one place."
-              : "Sign in or create your research account."}
-          </p>
-        </div>
-      </header>
-      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+    <main className="min-h-screen bg-surface">
+      <PageHero
+        breadcrumb="My Account"
+        title={user && section !== "dashboard" ? active.label : "My"}
+        highlight={user && section !== "dashboard" ? undefined : "Account."}
+        description={
+          user
+            ? "Manage your account and orders."
+            : "Sign in or create an account."
+        }
+      />
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {!ready ? (
           <p role="status" className="py-16 text-[15px] text-muted">
             Loading account...
@@ -1022,20 +992,20 @@ export default function AccountClient({
             }}
           />
         ) : (
-          <div className="grid items-start gap-7 py-10 lg:grid-cols-[260px_minmax(0,1fr)] lg:py-14">
-            <aside className="overflow-hidden rounded-3xl border border-border bg-white p-3 lg:sticky lg:top-[calc(var(--header-offset,96px)+16px)]">
+          <div className="grid items-start gap-5 py-8 lg:grid-cols-[270px_minmax(0,1fr)] lg:gap-7 lg:py-10">
+            <aside className="overflow-hidden rounded-2xl border border-primary/15 bg-white shadow-sm lg:sticky lg:top-[calc(var(--header-offset,96px)+16px)]">
               {/* Profile */}
-              <div className="bg-linear-to-br from-white via-accent-light to-accent flex items-center gap-3 rounded-2xl border border-primary/10 p-4">
-                <span className="flex size-12 shrink-0 items-center justify-center rounded-full border border-primary/20 bg-white text-lg font-bold text-primary-dark">
+              <div className="relative isolate flex items-center gap-3 overflow-hidden border-b border-secondary/40 bg-linear-to-br from-primary-dark via-primary to-primary-light p-5">
+                <span className="flex size-12 shrink-0 items-center justify-center rounded-xl border border-secondary/40 bg-secondary/10 font-heading text-xl font-bold text-secondary-light">
                   {user.first_name?.charAt(0)?.toUpperCase() || "R"}
                 </span>
 
                 <div className="min-w-0">
-                  <p className="truncate text-sm font-bold text-secondary">
+                  <p className="truncate text-sm font-bold text-white">
                     {user.first_name} {user.last_name}
                   </p>
 
-                  <p className="mt-1 truncate text-[11px] text-muted">
+                  <p className="mt-1 truncate text-[11px] text-white/75">
                     {user.email}
                   </p>
                 </div>
@@ -1044,7 +1014,7 @@ export default function AccountClient({
               {/* Navigation */}
               <nav
                 aria-label="Account sections"
-                className="mt-4 grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-1"
+                className="grid grid-cols-2 gap-1 p-3 sm:grid-cols-3 lg:grid-cols-1"
               >
                 {nav.map(({ slug, label, icon: Icon }) => {
                   const selected = active.slug === slug;
@@ -1056,20 +1026,24 @@ export default function AccountClient({
                         slug === "dashboard" ? "/account" : `/account/${slug}`
                       }
                       aria-current={selected ? "page" : undefined}
-                      className={`flex min-w-0 items-center gap-2.5 rounded-xl border px-3 py-3 text-xs font-semibold transition-all duration-300 sm:text-sm ${
+                      className={`group flex min-w-0 items-center gap-2.5 rounded-lg border px-3 py-3 text-xs font-semibold transition-all duration-300 sm:text-sm ${
                         selected
-                          ? "border-primary/25 bg-primary/10 text-primary-dark"
-                          : "border-transparent text-secondary/75 hover:bg-accent-light hover:text-primary-dark"
+                          ? "border-secondary/40 bg-linear-to-r from-primary-dark via-primary to-primary-light text-white shadow-sm"
+                          : "border-transparent text-primary/80 hover:border-secondary/20 hover:bg-secondary/10 hover:text-primary-dark"
                       }`}
                     >
-                      <Icon size={17} strokeWidth={1.7} className="shrink-0" />
+                      <Icon
+                        size={17}
+                        strokeWidth={1.7}
+                        className={`shrink-0 ${selected ? "text-secondary-light" : "text-primary/75"}`}
+                      />
 
                       <span>{label}</span>
 
                       {selected && (
                         <ChevronRight
                           size={15}
-                          className="ml-auto hidden lg:block"
+                          className="ml-auto hidden text-secondary-light lg:block"
                         />
                       )}
                     </Link>
@@ -1078,27 +1052,33 @@ export default function AccountClient({
               </nav>
 
               {/* Logout */}
-              <button
-                type="button"
-                onClick={logout}
-                className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-xs font-semibold text-red-600 transition-colors duration-300 hover:bg-red-100"
-              >
-                <LogOut size={16} strokeWidth={1.8} />
-                Sign Out
-              </button>
+              <div className="border-t border-primary/10 p-3">
+                <button
+                  type="button"
+                  onClick={logout}
+                  className="flex w-full items-center justify-center gap-2 rounded-lg border border-red-100 bg-red-50 px-4 py-3 text-xs font-semibold text-red-600 transition-colors duration-300 hover:bg-red-100"
+                >
+                  <LogOut size={16} strokeWidth={1.8} />
+                  Sign Out
+                </button>
+              </div>
             </aside>
             <div className="min-w-0 space-y-5">
               {active.slug === "dashboard" && (
                 <>
-                  <div className="relative isolate overflow-hidden rounded-3xl border border-primary/15 bg-linear-to-br from-accent-light via-white to-accent p-6 sm:p-8">
-                    <h2 className="font-heading text-[clamp(1.8rem,3vw,2.8rem)] font-semibold tracking-tight text-secondary">
+                  <div className="relative isolate overflow-hidden rounded-2xl border border-secondary/30 bg-linear-to-br from-primary-dark via-primary to-primary-light p-6 sm:p-8">
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_bottom_right,var(--color-secondary)_0%,transparent_65%)] opacity-20"
+                    />
+                    <h2 className="font-heading text-[clamp(1.8rem,3vw,2.8rem)] font-bold tracking-tight text-white">
                       Welcome,{" "}
-                      <span className="text-primary-dark">
+                      <span className="text-secondary-light">
                         {user.first_name}.
                       </span>
                     </h2>
 
-                    <p className="mt-2 text-sm leading-relaxed text-muted">
+                    <p className="mt-2 text-sm leading-relaxed text-white/75">
                       Manage your orders, documentation, and account in one
                       place.
                     </p>
@@ -1110,11 +1090,16 @@ export default function AccountClient({
                         <Link
                           key={slug}
                           href={`/account/${slug}`}
-                          className="flex items-center gap-3 rounded-xl border border-border bg-white p-5 text-sm font-semibold text-primary transition-colors hover:border-primary/30 hover:bg-accent-light"
+                          className="group flex items-center gap-3 rounded-xl border border-primary/15 bg-surface p-4 text-sm font-semibold text-primary transition-all duration-300 hover:border-secondary hover:bg-white hover:shadow-sm motion-safe:hover:-translate-y-0.5"
                         >
-                          <Icon size={21} />
+                          <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-linear-to-br from-primary-dark to-primary-light text-secondary-light">
+                            <Icon size={19} strokeWidth={1.7} />
+                          </span>
                           {label}
-                          <ArrowUpRight size={16} className="ml-auto" />
+                          <ArrowUpRight
+                            size={16}
+                            className="ml-auto shrink-0 text-secondary-dark transition-transform motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:translate-x-0.5"
+                          />
                         </Link>
                       ))}
                     </div>
