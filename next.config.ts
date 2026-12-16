@@ -9,66 +9,66 @@ import type { NextConfig } from "next";
 const config: NextConfig = {
   async redirects() {
     return [
-      {
-        source: "/privacy-policy",
-        destination: "/",
-        permanent: false,
-      },
-      {
-        source: "/terms-and-conditions",
-        destination: "/",
-        permanent: false,
-      },
-      {
-        source: "/shipping-policy",
-        destination: "/",
-        permanent: false,
-      },
-      {
-        source: "/refund-returns",
-        destination: "/",
-        permanent: false,
-      },
-      {
-        source: "/coa",
-        destination: "/",
-        permanent: false,
-      },
-      {
-        source: "/shop",
-        destination: "/",
-        permanent: false,
-      },
-      {
-        source: "/contact",
-        destination: "/",
-        permanent: false,
-      },
-      {
-        source: "/partner-program",
-        destination: "/",
-        permanent: false,
-      },
-      {
-        source: "/about",
-        destination: "/",
-        permanent: false,
-      },
-      {
-        source: "/faqs",
-        destination: "/",
-        permanent: false,
-      },
-      {
-        source: "/track-order",
-        destination: "/",
-        permanent: false,
-      },
-      {
-        source: "/account",
-        destination: "/",
-        permanent: false,
-      },
+      // {
+      //   source: "/privacy-policy",
+      //   destination: "/",
+      //   permanent: false,
+      // },
+      // {
+      //   source: "/terms-and-conditions",
+      //   destination: "/",
+      //   permanent: false,
+      // },
+      // {
+      //   source: "/shipping-policy",
+      //   destination: "/",
+      //   permanent: false,
+      // },
+      // {
+      //   source: "/refund-returns",
+      //   destination: "/",
+      //   permanent: false,
+      // },
+      // {
+      //   source: "/coa",
+      //   destination: "/",
+      //   permanent: false,
+      // },
+      // {
+      //   source: "/shop",
+      //   destination: "/",
+      //   permanent: false,
+      // },
+      // {
+      //   source: "/contact",
+      //   destination: "/",
+      //   permanent: false,
+      // },
+      // {
+      //   source: "/partner-program",
+      //   destination: "/",
+      //   permanent: false,
+      // },
+      // {
+      //   source: "/about",
+      //   destination: "/",
+      //   permanent: false,
+      // },
+      // {
+      //   source: "/faqs",
+      //   destination: "/",
+      //   permanent: false,
+      // },
+      // {
+      //   source: "/track-order",
+      //   destination: "/",
+      //   permanent: false,
+      // },
+      // {
+      //   source: "/account",
+      //   destination: "/",
+      //   permanent: false,
+      // },
     ];
   },
 };

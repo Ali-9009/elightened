@@ -330,56 +330,92 @@ function MobileSidebar({ open, onClose, pathname }: MobileSidebarProps) {
 
   return (
     <div
-      className={`fixed inset-0 z-[100] lg:hidden ${
+      className={`fixed inset-0 z-[100] transition-[visibility] duration-300 lg:hidden ${
         open ? "visible" : "invisible delay-300"
       }`}
       aria-hidden={!open}
     >
+      {/* Background Overlay */}
       <div
         onClick={onClose}
-        className={`absolute inset-0 bg-black/50 transition-opacity duration-300 ${
+        className={`absolute inset-0 bg-primary-dark/60 backdrop-blur-[4px] transition-opacity duration-300 ${
           open ? "opacity-100" : "opacity-0"
         }`}
       />
 
+      {/* Sidebar */}
       <aside
         id="mobile-navigation"
         aria-label="Mobile navigation"
         inert={!open}
-        className={`absolute inset-y-0 right-0 flex w-[min(340px,90vw)] flex-col bg-white shadow-xl transition-transform duration-300 ease-in-out ${
+        className={`absolute inset-y-0 right-0 flex w-[min(350px,90vw)] flex-col overflow-hidden border-l border-secondary/25 bg-white shadow-[-15px_0_60px_rgba(2,28,48,0.18)] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none ${
           open ? "translate-x-0" : "translate-x-full"
         }`}
       >
-        <div className="flex items-center justify-between border-b border-[#EEE6EF] px-5 py-4">
-          <Link href="/" onClick={onClose} aria-label="Spectrum home">
+        {/* Sidebar Header */}
+        <div className="relative isolate flex shrink-0 items-center justify-between overflow-hidden border-b border-secondary/25 bg-linear-to-br from-white via-accent-light to-accent/60 px-5 py-4">
+          {/* Golden Glow */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,var(--color-secondary-light)_0%,transparent_70%)] opacity-40"
+          />
+
+          {/* Logo */}
+          <Link
+            href="/"
+            onClick={onClose}
+            aria-label="Elightened Amino Research home"
+            className="inline-flex items-center"
+          >
             <Image
               src="/assets-e/elightened.png"
-              alt="T² Research Labs"
-              width={160}
-              height={55}
-              className="h-10 w-auto object-contain"
+              alt="Elightened Amino Research"
+              width={180}
+              height={65}
+              className="h-14 w-auto object-contain"
             />
           </Link>
 
+          {/* Close Button */}
           <button
             type="button"
             onClick={onClose}
             aria-label="Close menu"
-            className="text-primary hover:bg-primary flex size-9 items-center justify-center rounded-full bg-[#E3F2FF] transition-colors hover:text-white"
+            className="group flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-primary/15 bg-white text-primary shadow-sm transition-all duration-300 hover:border-primary hover:bg-primary hover:text-white active:scale-95"
           >
-            <X size={20} />
+            <X
+              size={20}
+              strokeWidth={1.8}
+              className="transition-transform duration-300 motion-safe:group-hover:rotate-90"
+            />
           </button>
+
+          {/* Bottom Gold Accent */}
+          <span
+            aria-hidden="true"
+            className="absolute inset-x-0 bottom-0 h-px bg-linear-to-r from-transparent via-secondary/70 to-transparent"
+          />
         </div>
 
+        {/* Navigation */}
         <nav
           aria-label="Sidebar navigation"
-          className="flex-1 overflow-y-auto px-4 py-5"
+          className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-6"
         >
-          <p className="mb-3 px-3 text-xs font-bold tracking-[0.12em] text-muted uppercase">
-            Navigation
-          </p>
+          {/* Navigation Heading */}
+          <div className="mb-4 flex items-center gap-3 px-2">
+            <span className="font-heading text-[11px] font-extrabold uppercase tracking-[0.18em] text-primary/65">
+              Navigation
+            </span>
 
-          <div className="space-y-1">
+            <span
+              aria-hidden="true"
+              className="h-px flex-1 bg-linear-to-r from-secondary/50 to-transparent"
+            />
+          </div>
+
+          {/* Navigation Links */}
+          <div className="space-y-2">
             {navLinks.map((link) => {
               const active =
                 pathname === link.href ||
@@ -391,42 +427,92 @@ function MobileSidebar({ open, onClose, pathname }: MobileSidebarProps) {
                   href={link.href}
                   onClick={onClose}
                   aria-current={active ? "page" : undefined}
-                  className={`flex items-center justify-between rounded-xl px-4 py-3.5 font-sans text-sm font-semibold transition-colors ${
+                  className={`group relative isolate flex min-h-[50px] items-center justify-between overflow-hidden rounded-xl border px-4 py-3 font-heading text-[15px] font-bold tracking-tight transition-all duration-300 active:scale-[0.98] ${
                     active
-                      ? "text-white bg-secondary"
-                      : "hover:text-primary text-[#514653]"
+                      ? "border-secondary/60 bg-linear-to-br from-primary-light via-primary to-primary-dark text-white shadow-[0_4px_16px_rgba(2,28,48,0.15)]"
+                      : "border-transparent bg-white text-primary hover:border-secondary/30 hover:bg-accent-light"
                   }`}
                 >
-                  {link.name}
+                  {/* Active Golden Glow */}
+                  {active && (
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_right,var(--color-secondary)_0%,transparent_65%)] opacity-20"
+                    />
+                  )}
+
+                  {/* Active Indicator */}
+                  {active && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-y-3 left-0 w-[3px] rounded-r-full bg-linear-to-b from-secondary-light via-secondary to-secondary-dark"
+                    />
+                  )}
+
+                  <span>{link.name}</span>
+
                   <ChevronRight
-                    size={17}
-                    className={active ? "text-white" : "text-[#B6A7BA]"}
+                    size={18}
+                    strokeWidth={1.8}
+                    aria-hidden="true"
+                    className={`shrink-0 transition-all duration-300 motion-safe:group-hover:translate-x-1 ${
+                      active
+                        ? "text-secondary-light"
+                        : "text-primary/40 group-hover:text-secondary-dark"
+                    }`}
                   />
                 </Link>
               );
             })}
           </div>
 
-          <div className="mt-6 border-t border-[#EEE6EF] pt-5">
-            <p className="mb-3 px-3 text-xs font-bold tracking-[0.12em] text-muted uppercase">
-              Account
-            </p>
+          {/* Account Section */}
+          <div className="mt-7">
+            <div className="mb-4 flex items-center gap-3 px-2">
+              <span className="font-heading text-[11px] font-extrabold uppercase tracking-[0.18em] text-primary/65">
+                Account
+              </span>
+
+              <span
+                aria-hidden="true"
+                className="h-px flex-1 bg-linear-to-r from-secondary/50 to-transparent"
+              />
+            </div>
 
             <Link
               href="/account"
               onClick={onClose}
-              className="hover:text-primary flex items-center gap-3 rounded-xl px-4 py-3.5 text-[14px] font-semibold text-[#514653] transition-colors hover:bg-[#FAF5FB]"
+              className="group flex items-center gap-3 rounded-xl border border-secondary/30 bg-linear-to-br from-accent-light via-white to-accent/70 p-3 font-heading text-[15px] font-bold tracking-tight text-primary transition-all duration-300 hover:border-secondary hover:shadow-[0_4px_18px_rgba(221,165,32,0.12)] active:scale-[0.98]"
             >
-              <UserRound size={19} />
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-[10px] border border-secondary/30 bg-linear-to-br from-secondary-light via-secondary to-secondary-dark text-primary-dark shadow-[0_3px_10px_rgba(221,165,32,0.15)]">
+                <UserRound size={20} strokeWidth={1.7} aria-hidden="true" />
+              </span>
               My Account
-              <ChevronRight size={17} className="ml-auto text-[#B6A7BA]" />
+              <ChevronRight
+                size={18}
+                strokeWidth={1.8}
+                aria-hidden="true"
+                className="ml-auto text-primary/50 transition-all duration-300 group-hover:text-secondary-dark motion-safe:group-hover:translate-x-1"
+              />
             </Link>
           </div>
         </nav>
 
-        <div className="border-t border-[#EEE6EF] px-5 py-4">
-          <p className="flex items-center gap-2 text-xs text-muted">
-            <FlaskConical size={15} className="text-primary" />
+        {/* Sidebar Footer */}
+        <div className="relative isolate shrink-0 overflow-hidden border-t border-secondary/40 bg-linear-to-br from-primary-light via-primary to-primary-dark px-5 pt-4 pb-[calc(16px+env(safe-area-inset-bottom))]">
+          {/* Golden Ambient Glow */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_bottom_left,var(--color-secondary)_0%,transparent_75%)] opacity-15"
+          />
+
+          <p className="flex items-center justify-center gap-2.5 font-sans text-xs font-medium text-white/90">
+            <FlaskConical
+              size={17}
+              strokeWidth={1.7}
+              aria-hidden="true"
+              className="shrink-0 text-secondary-light"
+            />
             For laboratory research use only
           </p>
         </div>
