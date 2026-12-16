@@ -44,7 +44,7 @@ export default function CartLineItem({ item, onNavigate }: { item: CartItem; onN
           </span>
         </div>
         <div className="mt-3 flex items-center justify-between gap-2">
-          <div className="flex h-9 items-center overflow-hidden rounded-full border border-[#dce7f1] bg-white">
+          <div className="flex h-9 items-center overflow-hidden rounded-lg border border-[#dce7f1] bg-white">
             <button
               type="button"
               aria-label={`Decrease ${item.name} quantity`}

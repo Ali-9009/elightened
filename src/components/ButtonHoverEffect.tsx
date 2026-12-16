@@ -66,7 +66,7 @@ export default function ButtonHoverEffect() {
         padding: 0 28px;
         overflow: hidden;
         border: 1px solid transparent;
-        border-radius: 9999px;
+        border-radius: 8px;
         font-family: var(--font-dm-sans);
         font-size: 14px;
         font-weight: 600;

@@ -19,7 +19,10 @@ export default function CartDrawer() {
   useEffect(() => {
     if (!isOpen) return;
 
-    previouslyFocusedRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    previouslyFocusedRef.current =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
 
     const originalOverflow = document.body.style.overflow;
 
@@ -126,7 +129,7 @@ export default function CartDrawer() {
                 type="button"
                 onClick={() => clearCart()}
                 aria-label="Clear all items from cart"
-                className="group inline-flex items-center justify-center gap-1.5 rounded-full border border-red-200 bg-red-50 px-2.5 py-2 text-[11px] font-semibold whitespace-nowrap text-red-600 transition-colors duration-300 hover:border-red-300 hover:bg-red-100 sm:px-3 sm:text-xs"
+                className="group inline-flex items-center justify-center gap-1.5 rounded-lg border border-red-200 bg-red-50 px-2.5 py-2 text-[11px] font-semibold whitespace-nowrap text-red-600 transition-colors duration-300 hover:border-red-300 hover:bg-red-100 sm:px-3 sm:text-xs"
               >
                 <Trash2 size={14} strokeWidth={1.8} />
                 Clear Cart
@@ -226,7 +229,7 @@ export default function CartDrawer() {
                 <Link
                   href="/cart"
                   onClick={closeCart}
-                  className="group flex h-11 items-center justify-center gap-2 border rounded-full border-primary/20 bg-white px-3 text-xs font-bold text-primary transition-all duration-300 hover:border-secondary hover:bg-accent-light hover:shadow-[0_4px_14px_rgba(221,165,32,0.10)] sm:h-12 sm:text-sm"
+                  className="group flex h-11 items-center justify-center gap-2 border rounded-lg border-primary/20 bg-white px-3 text-xs font-bold text-primary transition-all duration-300 hover:border-secondary hover:bg-accent-light hover:shadow-[0_4px_14px_rgba(221,165,32,0.10)] sm:h-12 sm:text-sm"
                 >
                   View Cart
                   <ArrowUpRight

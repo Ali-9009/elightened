@@ -199,7 +199,7 @@ export default function QuickView({
                         setCartError("");
                       }}
                       aria-pressed={selected}
-                      className={`inline-flex h-9 min-w-14 items-center justify-center gap-1.5 rounded-full border px-3 font-heading text-sm font-bold transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-40 ${
+                      className={`inline-flex h-9 min-w-14 items-center justify-center gap-1.5 rounded-xl border px-3 font-heading text-sm font-bold transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-40 ${
                         selected
                           ? "border-primary bg-linear-to-br from-primary-light to-primary-dark text-white"
                           : "border-border bg-white text-primary hover:border-secondary hover:bg-accent-light"
@@ -318,7 +318,7 @@ export default function QuickView({
             <div className="mt-auto pt-4">
               <div className="flex w-full min-w-0 items-center gap-2 sm:gap-3">
                 {/* Quantity Selector */}
-                <div className="flex h-11 shrink-0 items-center rounded-full border border-border bg-surface">
+                <div className="flex h-11 shrink-0 items-center rounded-xl border border-border bg-surface">
                   <button
                     type="button"
                     onClick={() => {

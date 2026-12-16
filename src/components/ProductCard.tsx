@@ -79,9 +79,9 @@ export default function ProductCard({
   };
 
   return (
-    <article className="group bg-primary relative flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-secondary p-2 shadow-sm ring-1 ring-secondary transition-all duration-300 hover:shadow-[0_8px_30px_rgba(221,165,32,0.12)]">
+    <article className="group relative flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-secondary/80 bg-linear-to-br from-primary-light via-primary to-primary-dark p-1.5 shadow-[0_4px_18px_rgba(2,28,48,0.08)] ring-1 ring-secondary/30 transition-all duration-300 hover:border-secondary hover:shadow-[0_8px_30px_rgba(221,165,32,0.16)] sm:p-2">
       {/* Product Image */}
-      <div className="relative aspect-square rounded-xl overflow-hidden bg-accent-light">
+      <div className="relative isolate aspect-square overflow-hidden rounded-xl bg-accent-light">
         <Link
           href={`/products/${product.slug}`}
           aria-label={`View ${product.name}`}
@@ -93,87 +93,51 @@ export default function ProductCard({
               alt={product.name}
               fill
               sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-              className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 motion-reduce:transform-none "
+              className="object-cover transition-transform duration-700 ease-out motion-safe:group-hover:scale-105"
             />
           ) : (
             <div className="flex size-full items-center justify-center">
               <FlaskConical
                 size={44}
-                className="text-primary/40"
                 strokeWidth={1.2}
+                className="text-primary/40"
               />
             </div>
           )}
         </Link>
 
-        {/* Quick View */}
+        {/* Always Visible Quick View */}
         {onQuickView && (
           <button
             type="button"
             onClick={() => onQuickView(product)}
             aria-label={`Quick view ${product.name}`}
             title="Quick View"
-            className="product-action product-view-action absolute top-2 right-2 z-20 flex size-9 items-center justify-center rounded-full border border-white/20 bg-linear-to-br from-primary-light via-primary to-primary-dark text-white shadow-[0_4px_16px_rgba(2,28,48,0.2)] transition-all duration-300 ease-out hover:border-secondary hover:from-secondary-light hover:via-secondary hover:to-secondary hover:text-primary active:scale-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary sm:top-3 sm:right-3 sm:size-11"
+            className="absolute top-1.5 right-1.5 z-20 flex size-9 cursor-pointer items-center justify-center rounded-xl border border-primary/15 bg-white/95 text-primary shadow-[0_3px_12px_rgba(2,28,48,0.12)] transition-all duration-300 hover:border-primary hover:bg-primary hover:text-white active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary sm:top-3 sm:right-3 sm:size-10"
           >
             <Eye
-              strokeWidth={1.7}
-              className="size-4 sm:size-5"
+              strokeWidth={1.8}
+              className="size-[17px] sm:size-5"
               aria-hidden="true"
             />
           </button>
         )}
-
-        {/* Floating Add to Cart */}
-        <button
-          type="button"
-          onClick={handleAddToCart}
-          disabled={!canAdd || adding}
-          aria-label={
-            !inStock
-              ? `${product.name} is out of stock`
-              : !hasPrice
-                ? `${product.name} is unavailable`
-                : `Add ${product.name} to cart`
-          }
-          title={
-            !inStock
-              ? "Out of Stock"
-              : !hasPrice
-                ? "Unavailable"
-                : "Add to Cart"
-          }
-          className="product-action product-cart-action absolute right-2 bottom-2 z-20 flex size-9 items-center justify-center rounded-full border border-white/20 bg-linear-to-br from-primary-light via-primary to-primary-dark text-white shadow-[0_4px_16px_rgba(2,28,48,0.2)] transition-all duration-300 ease-out hover:border-secondary hover:from-secondary-light hover:via-secondary hover:to-secondary hover:text-primary active:scale-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary disabled:cursor-not-allowed disabled:opacity-40 sm:right-3 sm:bottom-3 sm:size-11"
-        >
-          {adding ? (
-            <LoaderCircle
-              strokeWidth={1.8}
-              className="size-4 animate-spin motion-reduce:animate-none sm:size-5"
-              aria-hidden="true"
-            />
-          ) : (
-            <ShoppingCart
-              strokeWidth={1.7}
-              className="size-4 sm:size-5"
-              aria-hidden="true"
-            />
-          )}
-        </button>
       </div>
 
       {/* Product Content */}
-      <div className="flex min-w-0 flex-1 flex-col items-center px-2.5 pt-2 pb-4 text-center sm:px-4 sm:pt-3 sm:pb-5">
+      <div className="flex min-w-0 flex-1 flex-col px-1.5 pt-3 pb-1.5 sm:px-3 sm:pt-4 sm:pb-3">
         {/* Product Name */}
         <Link
           href={`/products/${product.slug}`}
-          className="block w-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="block w-full rounded-md text-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary"
         >
-          <h3 className="line-clamp-2 font-heading text-base font-bold leading-snug tracking-[-0.025em] text-white transition-colors duration-300 hover:text-secondary sm:text-xl">
+          <h3 className="line-clamp-2 font-heading text-[15px] leading-snug font-bold tracking-[-0.025em] text-white transition-colors duration-300 hover:text-secondary-light sm:text-[19px]">
             {product.name}
           </h3>
         </Link>
 
-        {/* Variants */}
-        <div className="mt-3 flex min-h-9 w-full items-center justify-center">
+        {/* Product Variants */}
+        <div className="mt-2.5 flex min-h-8 w-full items-center justify-center sm:mt-3">
           {variants.length > 1 ? (
             <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
               {visibleIndices.map((index) => {
@@ -195,11 +159,15 @@ export default function ProductCard({
                     }}
                     aria-pressed={selected}
                     title={item.label}
-                    className={`relative inline-flex min-h-8 min-w-14 items-center justify-center rounded-full border px-2.5 py-1.5 font-heading text-xs font-bold whitespace-nowrap transition-all duration-300 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary sm:min-w-16 sm:px-4 sm:text-sm ${
+                    className={`inline-flex min-h-7 min-w-11 cursor-pointer items-center justify-center rounded-lg border px-2 py-1 font-heading text-[11px] font-bold whitespace-nowrap transition-all duration-300 enabled:active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary sm:min-h-8 sm:min-w-14 sm:px-3.5 sm:text-[13px] ${
                       selected
-                        ? "border-secondary bg-linear-to-br from-secondary-light via-secondary to-secondary-dark text-primary-dark shadow-[0_3px_12px_rgba(221,165,32,0.2)]"
-                        : "border-white/20 bg-white/5 text-white/90 enabled:hover:border-secondary/60 enabled:hover:bg-white/10 enabled:hover:text-secondary-light"
-                    } ${unavailable ? "cursor-not-allowed opacity-40 line-through" : ""}`}
+                        ? "border-secondary-light/80 bg-linear-to-br from-secondary-light via-secondary to-secondary text-primary-dark shadow-[0_2px_10px_rgba(221,165,32,0.18)]"
+                        : "border-white/25 bg-white/5 text-white enabled:hover:border-secondary enabled:hover:bg-secondary/10 enabled:hover:text-secondary-light"
+                    } ${
+                      unavailable
+                        ? "cursor-not-allowed! opacity-40 line-through"
+                        : ""
+                    }`}
                   >
                     {item.label}
                   </button>
@@ -211,88 +179,111 @@ export default function ProductCard({
                   type="button"
                   onClick={() => onQuickView(product)}
                   aria-label={`View ${hiddenCount} more variants of ${product.name}`}
-                  className="inline-flex min-h-8 items-center justify-center rounded-full border border-white/20 bg-white/5 px-2 text-xs font-bold text-secondary-light transition-all duration-300 hover:border-secondary hover:bg-secondary/10 sm:px-3"
+                  className="inline-flex min-h-7 min-w-7 cursor-pointer items-center justify-center rounded-lg border border-secondary/35 bg-secondary/10 px-2 font-heading text-[11px] font-bold text-secondary-light transition-all duration-300 hover:border-secondary hover:bg-secondary/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary sm:min-h-8 sm:min-w-8 sm:text-xs"
                 >
                   +{hiddenCount}
                 </button>
               )}
             </div>
           ) : (
-            <span className="inline-flex min-h-8 min-w-14 items-center justify-center rounded-full border border-secondary bg-linear-to-br from-secondary-light via-secondary to-secondary-dark px-3 py-1.5 font-heading text-xs font-bold text-primary-dark shadow-[0_3px_12px_rgba(221,165,32,0.2)] sm:min-w-16 sm:px-4 sm:text-sm">
+            <span className="inline-flex min-h-7 min-w-11 items-center justify-center rounded-lg border border-secondary-light/80 bg-linear-to-br from-secondary-light via-secondary to-secondary px-3 py-1 font-heading text-[11px] font-bold text-primary-dark shadow-[0_2px_10px_rgba(221,165,32,0.18)] sm:min-h-8 sm:min-w-14 sm:px-3.5 sm:text-[13px]">
               {variant?.label ?? "Standard"}
             </span>
           )}
         </div>
 
-        {/* Price */}
-        <div className="mt-auto pt-3.5">
-          <div className="flex flex-wrap items-baseline justify-center gap-x-2 gap-y-1">
-            <span className="font-heading text-xl font-bold leading-none tracking-tight text-white tabular-nums sm:text-[26px]">
-              {hasPrice ? formatPrice(variant.price) : "Price pending"}
-            </span>
+        {/* Bottom Section */}
+        <div className="mt-auto pt-3 sm:pt-4">
+          {/* Golden Divider */}
+          <div
+            aria-hidden="true"
+            className="h-px w-full bg-linear-to-r from-transparent via-secondary/45 to-transparent"
+          />
 
-            {hasPrice &&
-              variant.compareAt != null &&
-              Number(variant.compareAt) > Number(variant.price) && (
-                <span className="text-xs font-medium text-muted line-through tabular-nums sm:text-sm">
-                  {formatPrice(variant.compareAt)}
+          {/* Price & Add to Cart */}
+          <div className="flex items-center justify-between gap-1.5 pt-3 sm:gap-3 sm:pt-4">
+            {/* Price */}
+            <div className="flex min-w-0 flex-1 flex-col items-start">
+              {hasPrice &&
+                variant.compareAt != null &&
+                Number(variant.compareAt) > Number(variant.price) && (
+                  <span className="mb-1 font-sans text-[10px] font-medium text-white/60 line-through tabular-nums sm:text-xs">
+                    {formatPrice(variant.compareAt)}
+                  </span>
+                )}
+
+              {hasPrice ? (
+                <span className="font-heading text-[17px] leading-tight font-extrabold tracking-[-0.035em] text-white tabular-nums sm:text-[23px]">
+                  {formatPrice(variant.price)}
+                </span>
+              ) : (
+                <span className="font-heading text-xs font-semibold text-white/80 sm:text-sm">
+                  Price pending
                 </span>
               )}
-          </div>
 
-          {!inStock && (
-            <span className="mt-2 block text-xs font-medium text-muted">
-              Out of Stock
-            </span>
-          )}
+              {!inStock && (
+                <span className="mt-1 text-[10px] font-medium text-red-300 sm:text-xs">
+                  Out of Stock
+                </span>
+              )}
+            </div>
+
+            {/* Always Visible Add to Cart */}
+            <button
+              type="button"
+              onClick={handleAddToCart}
+              disabled={!canAdd || adding}
+              aria-busy={adding}
+              aria-label={
+                !inStock
+                  ? `${product.name} is out of stock`
+                  : !hasPrice
+                    ? `${product.name} is unavailable`
+                    : `Add ${product.name} to cart`
+              }
+              title={
+                !inStock
+                  ? "Out of Stock"
+                  : !hasPrice
+                    ? "Unavailable"
+                    : "Add to Cart"
+              }
+              className="group/cart relative isolate flex size-10 shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-xl border border-secondary-light/70 bg-linear-to-br from-secondary-light via-secondary to-secondary-dark text-primary-dark shadow-[0_3px_14px_rgba(221,165,32,0.18)] transition-all duration-300 enabled:hover:-translate-y-0.5 enabled:hover:shadow-[0_5px_20px_rgba(221,165,32,0.35)] enabled:active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-secondary-light disabled:cursor-not-allowed disabled:opacity-40 sm:size-11 motion-reduce:transform-none"
+            >
+              {/* Subtle Shine */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 -left-full -z-10 w-2/3 skew-x-[-20deg] bg-linear-to-r from-transparent via-white/40 to-transparent transition-[left] duration-700 motion-safe:group-enabled/cart:group-hover/cart:left-[130%]"
+              />
+
+              {adding ? (
+                <LoaderCircle
+                  strokeWidth={2}
+                  className="size-[18px] animate-spin motion-reduce:animate-none sm:size-5"
+                  aria-hidden="true"
+                />
+              ) : (
+                <ShoppingCart
+                  strokeWidth={1.9}
+                  className="size-[18px] transition-transform duration-300 motion-safe:group-hover/cart:scale-110 sm:size-5"
+                  aria-hidden="true"
+                />
+              )}
+            </button>
+          </div>
         </div>
 
+        {/* Error Message */}
         {error && (
-          <p role="alert" className="mt-2 text-center text-xs text-red-600">
+          <p
+            role="alert"
+            className="mt-3 rounded-lg border border-red-400/20 bg-red-400/10 px-2 py-2 text-center text-[11px] leading-relaxed text-red-200 sm:text-xs"
+          >
             {error}
           </p>
         )}
       </div>
-
-      <style jsx>{`
-        @media (hover: hover) and (pointer: fine) {
-          .product-action {
-            opacity: 0;
-            pointer-events: none;
-          }
-
-          .product-view-action {
-            transform: translateY(-10px) scale(0.9);
-          }
-
-          .product-cart-action {
-            transform: translateY(10px) scale(0.9);
-          }
-
-          article:hover .product-action,
-          article:focus-within .product-action {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-            pointer-events: auto;
-          }
-
-          article:hover .product-action:disabled,
-          article:focus-within .product-action:disabled {
-            opacity: 0.4;
-          }
-
-          article:hover .product-action:not(:disabled):active {
-            transform: scale(0.92);
-          }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .product-action {
-            transition: none;
-            transform: none;
-          }
-        }
-      `}</style>
     </article>
   );
 }

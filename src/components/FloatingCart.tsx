@@ -14,14 +14,8 @@ export default function FloatingCart() {
       onClick={openCart}
       aria-label={`Open shopping cart, ${cartCount} items`}
       title="View Cart"
-      className="group fixed right-5 bottom-5 z-50 flex size-14 cursor-pointer items-center justify-center rounded-full border border-secondary/60 bg-linear-to-br from-primary-light via-primary to-primary-dark text-white shadow-[0_5px_22px_rgba(2,28,48,0.25)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:border-secondary-light hover:shadow-[0_8px_28px_rgba(221,165,32,0.25)] active:scale-95 sm:right-7 sm:bottom-7 max-lg:[body:has([data-sticky-cart=visible])_&]:bottom-[calc(96px+env(safe-area-inset-bottom))]"
+      className="group fixed right-5 bottom-5 z-50 flex size-14 cursor-pointer items-center justify-center rounded-xl border border-secondary/60 bg-linear-to-br from-primary-light via-primary to-primary-dark text-white shadow-[0_5px_22px_rgba(2,28,48,0.25)] transition-all duration-500 hover:-translate-y-1 hover:border-secondary-light  active:scale-95 sm:right-7 sm:bottom-7 max-lg:[body:has([data-sticky-cart=visible])_&]:bottom-[calc(96px+env(safe-area-inset-bottom))]"
     >
-      {/* Golden Ambient Glow */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 rounded-full bg-[radial-gradient(circle_at_30%_20%,rgba(248,223,121,0.22),transparent_65%)] opacity-70 transition-opacity duration-300 group-hover:opacity-100"
-      />
-
       {/* Cart Icon */}
       <ShoppingBag
         size={24}
@@ -35,12 +29,6 @@ export default function FloatingCart() {
           {cartCount > 99 ? "99+" : cartCount}
         </span>
       )}
-
-      {/* Gold Hover Ring */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute -inset-1 -z-10 rounded-full border border-secondary/0 transition-all duration-500 group-hover:border-secondary/40 group-hover:scale-110"
-      />
     </button>
   );
 }

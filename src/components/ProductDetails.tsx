@@ -126,7 +126,7 @@ function Strengths({
               disabled={soldOut}
               aria-pressed={selected}
               onClick={() => setIndex(i)}
-              className={`inline-flex h-9 shrink-0 items-center justify-center rounded-full border px-3 text-xs font-bold whitespace-nowrap transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:h-10 sm:px-4 sm:text-sm ${
+              className={`inline-flex h-9 shrink-0 items-center justify-center rounded-xl border px-3 text-xs font-bold whitespace-nowrap transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:h-10 sm:px-4 sm:text-sm ${
                 selected
                   ? "border-primary bg-linear-to-br from-primary-light to-primary-dark text-white shadow-sm"
                   : "border-primary/15 bg-white text-primary hover:border-secondary hover:bg-accent-light"
@@ -266,13 +266,13 @@ function Quantity({
   max?: number;
 }) {
   return (
-    <div className="flex h-10 w-[100px] shrink-0 items-center justify-between rounded-full border border-primary/20 bg-accent-light px-1 sm:h-13 sm:w-[112px]">
+    <div className="flex h-10 w-[100px] shrink-0 items-center justify-between rounded-lg border border-primary/20 bg-accent-light px-1 sm:h-13 sm:w-[112px]">
       <button
         type="button"
         aria-label="Decrease quantity"
         disabled={value <= 1}
         onClick={() => onChange(Math.max(1, value - 1))}
-        className="grid size-7 shrink-0 place-items-center rounded-full text-primary transition-colors duration-300 enabled:hover:bg-primary/10 disabled:cursor-not-allowed disabled:opacity-30 sm:size-8"
+        className="grid size-7 shrink-0 place-items-center rounded-lg text-primary transition-colors duration-300 enabled:hover:bg-primary/10 disabled:cursor-not-allowed disabled:opacity-30 sm:size-8"
       >
         <Minus size={14} />
       </button>
@@ -286,7 +286,7 @@ function Quantity({
         aria-label="Increase quantity"
         disabled={value >= max}
         onClick={() => onChange(Math.min(max, value + 1))}
-        className="grid size-7 shrink-0 place-items-center rounded-full text-primary transition-colors duration-300 enabled:hover:bg-primary/10 disabled:cursor-not-allowed disabled:opacity-30 sm:size-8"
+        className="grid size-7 shrink-0 place-items-center rounded-lg text-primary transition-colors duration-300 enabled:hover:bg-primary/10 disabled:cursor-not-allowed disabled:opacity-30 sm:size-8"
       >
         <Plus size={14} />
       </button>
@@ -380,7 +380,7 @@ function ProductInformation({
                 role="tab"
                 aria-selected={activeTab === id}
                 onClick={() => setActiveTab(id)}
-                className={`inline-flex min-h-10 shrink-0 items-center justify-center rounded-full border px-3 py-2 font-heading text-[11px] font-bold whitespace-nowrap transition-all duration-300 sm:min-h-11 sm:px-4 sm:text-sm ${
+                className={`inline-flex min-h-10 shrink-0 items-center justify-center rounded-xl border px-3 py-2 font-heading text-[11px] font-bold whitespace-nowrap transition-all duration-300 sm:min-h-11 sm:px-4 sm:text-sm ${
                   activeTab === id
                     ? "border-primary bg-primary text-white shadow-[0_5px_16px_rgba(2,28,48,0.15)]"
                     : "border-primary/15 bg-white text-primary hover:border-secondary hover:bg-accent-light"

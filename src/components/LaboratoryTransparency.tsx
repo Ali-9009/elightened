@@ -279,7 +279,7 @@ export default function LaboratoryTransparency() {
           <div data-aos="fade-up" data-aos-delay="400" className="mt-7">
             <Link
               href="/coa"
-              className="group inline-flex h-12 items-center justify-center gap-3 rounded-full bg-linear-to-r from-secondary via-secondary-light to-secondary px-7 font-heading text-sm font-bold text-primary transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_6px_25px_rgba(221,165,32,0.25)] sm:h-13 sm:px-9"
+              className="group inline-flex h-12 items-center justify-center gap-3 rounded-lg bg-linear-to-r from-secondary via-secondary-light to-secondary px-7 font-heading text-sm font-bold text-primary transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_6px_25px_rgba(221,165,32,0.25)] sm:h-13 sm:px-9"
             >
               Explore Lab Reports
               <ArrowUpRight

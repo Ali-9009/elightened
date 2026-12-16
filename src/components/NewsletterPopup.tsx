@@ -110,7 +110,7 @@ export default function NewsletterPopup() {
         type="button"
         onClick={openPopup}
         aria-label="Open newsletter"
-        className="fixed bottom-5 left-5 z-50 flex size-13 items-center justify-center rounded-full border border-secondary/50 bg-linear-to-br from-primary-light via-primary to-primary-dark text-white shadow-[0_5px_22px_rgba(2,28,48,0.25)] transition-all duration-300 hover:-translate-y-1 hover:border-secondary hover:shadow-[0_8px_28px_rgba(221,165,32,0.2)] sm:bottom-7 sm:left-7 max-lg:[body:has([data-sticky-cart=visible])_&]:bottom-[calc(96px+env(safe-area-inset-bottom))]"
+        className="fixed bottom-5 left-5 z-50 flex size-13 items-center justify-center rounded-xl border border-secondary/50 bg-linear-to-br from-primary-light via-primary to-primary-dark text-white shadow-[0_5px_22px_rgba(2,28,48,0.25)] transition-all duration-300 hover:-translate-y-1 hover:border-secondary hover:shadow-[0_8px_28px_rgba(221,165,32,0.2)] sm:bottom-7 sm:left-7 max-lg:[body:has([data-sticky-cart=visible])_&]:bottom-[calc(96px+env(safe-area-inset-bottom))]"
       >
         <Mail size={22} strokeWidth={1.7} />
         <span className="absolute right-0 top-0 size-3 rounded-full border-2 border-white bg-secondary" />

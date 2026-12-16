@@ -1,13 +1,11 @@
 "use client";
 
 import { useEffect, type ReactNode } from "react";
-import Image from "next/image";
 import Link from "next/link";
+import Script from "next/script";
 import AOS from "aos";
 import "aos/dist/aos.css";
-import { ArrowRight } from "lucide-react";
-
-import Script from "next/script";
+import { ArrowRight, Snowflake } from "lucide-react";
 
 type HeroFeature = {
   title: string;
@@ -21,6 +19,173 @@ type HomeHeroProps = {
 };
 
 let aosInitialized = false;
+
+// Stable positions and negative delays keep the rain in progress on first paint.
+const goldRain = Array.from({ length: 156 }, (_, index) => {
+  const kind =
+    index % 10 === 0
+      ? "snow"
+      : index % 7 === 0
+        ? "glint"
+        : index % 4 === 0
+          ? "trail"
+          : "dust";
+  const duration =
+    (kind === "snow" ? 12 : kind === "trail" ? 5 : 8) +
+    ((index * 23) % 51) / 10;
+
+  return {
+    kind,
+    style: {
+      left: `${((index * 617) % 1060) / 10 - 2}%`,
+      animationDuration: `${duration}s`,
+      animationDelay: `-${(duration * ((index * 43 + 7) % 97)) / 97}s`,
+    },
+  };
+});
+
+function GoldenRain() {
+  return (
+    <div aria-hidden="true" className="home-gold-rain">
+      {goldRain.map(({ kind, style }, index) => (
+        <span key={index} data-kind={kind} style={style}>
+          {kind === "snow" && (
+            <Snowflake size={16 + ((index / 10) % 3) * 4} strokeWidth={1.65} />
+          )}
+        </span>
+      ))}
+
+      <style>{`
+        .home-gold-rain {
+          --gold: var(--color-secondary, #dda520);
+          --honey: var(--color-secondary-light, #f8df79);
+          position: absolute;
+          inset: 0;
+          z-index: -1;
+          pointer-events: none;
+          overflow: hidden;
+          container-type: size;
+          background:
+            radial-gradient(ellipse 32% 46% at 28% 42%, #fff 5%, transparent 100%),
+            radial-gradient(ellipse 40% 76% at -7% 44%, #ffdb77bd, transparent 85%),
+            radial-gradient(ellipse 55% 50% at 18% 110%, #ffc747b0, transparent 92%),
+            radial-gradient(ellipse 56% 59% at 86% 108%, #ffd36597, transparent 90%),
+            radial-gradient(ellipse 49% 64% at 74% -10%, #ffdf8082, transparent 85%);
+        }
+
+        .home-gold-rain > span {
+          --strength: 0.84;
+          position: absolute;
+          top: -32px;
+          width: 4px;
+          height: 4px;
+          border-radius: 50%;
+          background: var(--gold);
+          box-shadow: 0 0 5px var(--honey), 0 0 9px #f5b82488;
+          opacity: 0;
+          animation: home-gold-fall linear infinite;
+        }
+
+        .home-gold-rain > [data-kind="snow"] {
+          --strength: 0.67;
+          width: auto;
+          height: auto;
+          color: var(--gold);
+          background: none;
+          box-shadow: none;
+        }
+
+        .home-gold-rain > [data-kind="snow"] svg {
+          display: block;
+          filter: drop-shadow(0 0 3px #ffc74188);
+          animation: home-gold-spin 18s linear infinite;
+          animation-delay: inherit;
+        }
+
+        @keyframes home-gold-spin {
+          to { transform: rotate(360deg); }
+        }
+
+        .home-gold-rain > [data-kind="dust"]:nth-child(even) {
+          width: 3px;
+          height: 3px;
+          --strength: 0.65;
+        }
+
+        .home-gold-rain > [data-kind="trail"] {
+          width: 2px;
+          height: 27px;
+          border-radius: 100%;
+          background: linear-gradient(transparent, #f8cb5366 55%, var(--gold));
+          box-shadow: none;
+        }
+
+        .home-gold-rain > [data-kind="trail"]::after {
+          content: "";
+          position: absolute;
+          bottom: 0;
+          left: 50%;
+          transform: translateX(-50%);
+          width: 4px;
+          height: 4px;
+          border-radius: 50%;
+          background: var(--gold);
+          box-shadow: 0 0 5px 1px var(--honey);
+        }
+
+        .home-gold-rain > [data-kind="glint"]::before {
+          content: "";
+          position: absolute;
+          inset: -6px;
+          background: radial-gradient(white 4%, var(--gold) 35%, var(--honey));
+          clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+          animation: home-gold-twinkle 2.8s ease-in-out infinite;
+          animation-delay: inherit;
+        }
+
+        @keyframes home-gold-fall {
+          0% {
+            transform: translate3d(3cqh, 0, 0) rotate(4deg);
+            opacity: 0;
+          }
+          12%, 88% { opacity: var(--strength); }
+          100% {
+            transform: translate3d(-4cqh, calc(100cqh + 64px), 0) rotate(4deg);
+            opacity: 0;
+          }
+        }
+
+        @keyframes home-gold-twinkle {
+          0%, 65%, 100% { transform: scale(0.25); opacity: 0; }
+          82% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Thin out the rain behind the headline. */
+        .home-gold-rain::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          background: radial-gradient(ellipse 32% 40% at 27% 45%, #ffffffd9, transparent);
+        }
+
+        @media (max-width: 1023px) {
+          .home-gold-rain::after {
+            background: radial-gradient(ellipse 55% 26% at 50% 23%, #ffffffd9, transparent);
+          }
+        }
+
+        @media (max-width: 767px) {
+          .home-gold-rain > span:nth-child(n + 73) { display: none; }
+          .home-gold-rain > [data-kind="trail"] { height: 20px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .home-gold-rain > span { display: none; }
+        }
+      `}</style>
+    </div>
+  );
+}
 
 export default function HomeHero({ children }: HomeHeroProps) {
   useEffect(() => {
@@ -48,23 +213,7 @@ export default function HomeHero({ children }: HomeHeroProps) {
       aria-labelledby="hero-heading"
       className="relative isolate flex w-full items-center overflow-hidden bg-background lg:min-h-[calc(100svh-var(--header-offset,114px))]"
     >
-      {/* Right Background */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 right-0 -z-10 hidden w-[32%] overflow-hidden bg-linear-to-br from-primary-light via-primary to-primary-dark lg:block"
-      >
-        <div className="absolute inset-0 flex items-center justify-center px-6">
-          <div className="relative aspect-square w-full max-w-150 opacity-[0.07]">
-            <Image
-              src="/assets-e/logo-overlay.png"
-              alt=""
-              fill
-              sizes="32vw"
-              className="object-cover brightness-0 invert"
-            />
-          </div>
-        </div>
-      </div>
+      <GoldenRain />
 
       <div className="relative mx-auto grid w-full max-w-7xl grid-cols-1 items-center px-5 sm:px-0 lg:grid-cols-[48%_52%]">
         <Script
@@ -126,22 +275,26 @@ export default function HomeHero({ children }: HomeHeroProps) {
           <div
             data-aos="fade-up"
             data-aos-delay="350"
-            className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-4 lg:justify-start"
+            className="mt-7 flex w-full flex-nowrap items-center justify-center gap-2.5 sm:gap-4 lg:justify-start"
           >
-            <Link href="/shop" className="btn-primary">
+            {/* Primary Button */}
+            <Link
+              href="/shop"
+              className="btn-primary max-sm:h-11! max-sm:px-4! max-sm:text-xs!"
+            >
               Explore Peptides
             </Link>
 
+            {/* Secondary Button */}
             <Link
               href="/coa"
-              className="group inline-flex items-center gap-2 font-heading text-sm font-bold text-primary transition-colors duration-300 hover:text-secondary-dark"
+              className="group inline-flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-secondary bg-white/70 px-4 font-heading text-xs font-bold whitespace-nowrap text-primary transition-all duration-300 hover:bg-secondary-light/30 hover:shadow-[0_5px_18px_rgba(221,165,32,0.15)] active:scale-95 sm:h-13 sm:gap-2 sm:px-7 sm:text-sm lg:text-base"
             >
               Lab Results
               <ArrowRight
-                size={18}
                 strokeWidth={1.8}
-                className="transition-transform duration-300 group-hover:translate-x-1"
                 aria-hidden="true"
+                className="size-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1 sm:size-[18px]"
               />
             </Link>
           </div>
@@ -150,7 +303,7 @@ export default function HomeHero({ children }: HomeHeroProps) {
           <div
             data-aos="fade-up"
             data-aos-delay="450"
-            className="mx-auto mt-7 hidden w-full max-w-[580px] grid-cols-3 gap-3 md:grid lg:mx-0 lg:mt-9"
+            className="mx-auto mt-7 hidden w-full max-w-[510px] grid-cols-3 gap-2.5 md:grid lg:mx-0 lg:mt-7"
           >
             {[
               {
@@ -171,10 +324,9 @@ export default function HomeHero({ children }: HomeHeroProps) {
             ].map((item) => (
               <div
                 key={item.title}
-                className="group flex min-w-0 items-center gap-3 rounded-xl border border-secondary/25 bg-linear-to-br from-accent-light via-white to-accent/70 px-3 py-3.5 transition-all duration-500 hover:-translate-y-1 hover:border-secondary hover:shadow-[0_6px_25px_rgba(221,165,32,0.12)] motion-reduce:transform-none"
+                className="group flex min-w-0 items-center gap-2 rounded-xl border border-secondary/25 bg-linear-to-br from-accent-light via-white to-accent/70 px-2.5 py-2.5 transition-all duration-500 hover:-translate-y-1 hover:border-secondary hover:shadow-[0_6px_25px_rgba(221,165,32,0.12)] motion-reduce:transform-none"
               >
-                {/* Animated Lordicon */}
-                <div className="relative flex size-14 shrink-0 items-center justify-center">
+                <div className="relative flex size-10 shrink-0 items-center justify-center">
                   <div
                     aria-hidden="true"
                     className="absolute inset-1 rounded-full bg-secondary/15 blur-xl transition-all duration-500 group-hover:bg-secondary/35"
@@ -186,17 +338,16 @@ export default function HomeHero({ children }: HomeHeroProps) {
                     delay="2000"
                     colors="primary:#021c30,secondary:#dda520"
                     aria-hidden="true"
-                    className="relative size-13 transition-transform duration-500 group-hover:scale-110 motion-reduce:transform-none"
+                    className="relative size-9 transition-transform duration-500 group-hover:scale-110 motion-reduce:transform-none"
                   />
                 </div>
 
-                {/* Trust Content */}
                 <div className="min-w-0 text-left">
-                  <strong className="block font-heading text-base font-extrabold leading-tight tracking-tight whitespace-nowrap text-primary">
+                  <strong className="block font-heading text-sm font-extrabold leading-tight tracking-tight whitespace-nowrap text-primary">
                     {item.title}
                   </strong>
 
-                  <span className="mt-1 block text-xs font-medium leading-tight text-muted">
+                  <span className="mt-0.5 block text-[11px] font-medium leading-tight text-muted">
                     {item.description}
                   </span>
                 </div>
@@ -205,7 +356,7 @@ export default function HomeHero({ children }: HomeHeroProps) {
           </div>
         </div>
 
-        {/* Product Composition — Unchanged */}
+        {/* Product Composition */}
         <div className="relative flex h-full w-full items-center justify-center py-4 lg:py-8">
           <div className="relative mx-auto w-full max-w-[440px] sm:max-w-[520px] lg:max-w-[640px]">
             {children}

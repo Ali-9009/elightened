@@ -103,7 +103,7 @@ export default function ProductVerification() {
           <div data-aos="fade-up" data-aos-delay="350" className="mt-7">
             <Link
               href="/coa"
-              className="group relative isolate inline-flex h-12 items-center justify-center gap-3 overflow-hidden rounded-full bg-linear-to-r from-secondary via-secondary-light to-secondary px-7 font-heading text-sm font-bold text-primary transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_6px_30px_rgba(221,165,32,0.2)] sm:h-13 sm:px-9"
+              className="group relative isolate inline-flex h-12 items-center justify-center gap-3 overflow-hidden rounded-lg bg-linear-to-r from-secondary via-secondary-light to-secondary px-7 font-heading text-sm font-bold text-primary transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_6px_30px_rgba(221,165,32,0.2)] sm:h-13 sm:px-9"
             >
               <span
                 aria-hidden="true"

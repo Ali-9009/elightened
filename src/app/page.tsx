@@ -149,18 +149,6 @@ export default function HomePage() {
                   className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 />
               </Link>
-
-              <Link
-                href="/coa"
-                className="group inline-flex items-center gap-2 text-sm font-bold text-primary transition-colors duration-300 hover:text-secondary-dark"
-              >
-                Lab Reports
-                <ArrowUpRight
-                  size={16}
-                  strokeWidth={1.7}
-                  className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                />
-              </Link>
             </div>
           </div>
 
