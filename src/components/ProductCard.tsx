@@ -52,12 +52,12 @@ function ProductCardBody({ product, onQuickView }: ProductCardProps) {
   }
   const hiddenCount = variants.length - visibleIndices.length;
 
-  async function handleAddToCart() {
+  function handleAddToCart() {
     if (!canAdd || adding || !variant) return;
     setAdding(true);
     setError("");
     try {
-      const result: unknown = await addItem(product, variant, 1);
+      const result: unknown = addItem(product, variant, 1);
       if (
         result === false ||
         (result &&
