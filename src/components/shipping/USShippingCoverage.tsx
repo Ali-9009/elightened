@@ -76,13 +76,11 @@ export default function USShippingCoverage() {
   const [activeCity, setActiveCity] = useState<string | null>(null);
   const [hoveredCity, setHoveredCity] = useState<string | null>(null);
 
-  const selectedState = hoveredState || activeState;
-  const selectedCity = hoveredCity || activeCity;
+  const selectedCity = hoveredCity ?? (hoveredState ? null : activeCity);
+  const selectedState = selectedCity ? null : (hoveredState ?? activeState);
   const location =
-    hoveredCity ||
-    (hoveredState
-      ? stateNames[hoveredState]
-      : activeCity || (activeState ? stateNames[activeState] : undefined));
+    selectedCity ||
+    (selectedState ? stateNames[selectedState] || selectedState : null);
   const stateCount = new Set(
     usa.states
       .filter((state) => stateNames[state.id] && state.id !== "DC")
@@ -116,56 +114,111 @@ export default function USShippingCoverage() {
   return (
     <section
       aria-labelledby="shipping-coverage-title"
-      className="w-full px-4 py-12 md:py-16 sm:px-6 lg:px-8"
+      className="bg-background px-4 py-10 font-sans text-primary sm:px-6 md:py-14 lg:px-8"
     >
       <div
         data-aos="fade-up"
-        className="mx-auto grid max-w-7xl items-stretch gap-5 lg:grid-cols-[minmax(0,1.85fr)_minmax(0,1fr)]"
+        className="mx-auto grid max-w-7xl overflow-hidden rounded-3xl border border-border bg-surface lg:grid-cols-[minmax(340px,0.85fr)_minmax(0,1.65fr)]"
       >
-        {/* Map Panel */}
-        <div className="flex min-w-0 flex-col rounded-3xl border border-border bg-white p-4 sm:p-6">
-          <header className="mb-4 flex items-center justify-between gap-3">
-            <div className="flex min-w-0 items-center gap-3">
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent-light text-primary">
-                <Navigation size={19} strokeWidth={1.7} />
+        <div className="flex min-w-0 flex-col justify-center bg-linear-to-br from-primary-light via-primary to-primary-dark px-5 py-6 text-background sm:px-8 sm:py-8 xl:px-10">
+          <header>
+            <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.14em] text-background/80 uppercase">
+              <Navigation size={16} strokeWidth={1.8} aria-hidden="true" />
+              US shipping
+            </div>
+            <h2
+              id="shipping-coverage-title"
+              className="mt-3 font-heading text-[28px] font-bold leading-tight tracking-[-0.04em] text-background xl:text-[34px]"
+            >
+              Shipping coverage
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-background/75">
+              Select a state or city to explore the map.
+            </p>
+          </header>
+
+          <div className="relative my-5 grid grid-cols-[32px_minmax(0,1fr)] items-center gap-x-3 gap-y-5 border-y border-background/15 py-5 lg:my-7 lg:gap-y-7 lg:py-7">
+            <span
+              aria-hidden="true"
+              className="absolute inset-y-10 left-[15px] border-l border-dashed border-silver lg:inset-y-12"
+            />
+            <span
+              aria-hidden="true"
+              className="relative grid size-8 place-items-center rounded-full border border-background/40 bg-dark-surface"
+            >
+              <span className="size-2.5 rounded-sm bg-background" />
+            </span>
+            <div>
+              <p className="text-xs font-medium text-background/70">
+                Ships from
+              </p>
+              <p className="mt-0.5 font-heading text-base font-bold">
+                Los Angeles, CA
+              </p>
+            </div>
+
+            <span className="relative grid size-8 place-items-center rounded-full bg-background text-primary">
+              <MapPin size={17} strokeWidth={2} aria-hidden="true" />
+            </span>
+            <div className="min-w-0">
+              <p className="text-xs font-medium text-background/70">
+                Destination
+              </p>
+              <p
+                aria-live="polite"
+                aria-atomic="true"
+                className="mt-0.5 font-heading text-base font-bold"
+              >
+                {location || "Select on the map"}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-start gap-2.5 text-sm leading-relaxed text-background/80">
+            <Clock3
+              size={17}
+              strokeWidth={1.8}
+              aria-hidden="true"
+              className="mt-0.5 shrink-0"
+            />
+            <p>Delivery estimates appear at checkout.</p>
+          </div>
+        </div>
+
+        <div className="relative isolate flex min-w-0 flex-col justify-center bg-linear-to-b from-background to-surface">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(var(--color-silver)_0.8px,transparent_1px)] bg-size-[20px_20px] opacity-25"
+          />
+          <div className="flex items-center justify-between gap-2 px-4 pt-4 sm:px-6 sm:pt-5">
+            <div className="flex items-baseline gap-2">
+              <strong className="font-heading text-2xl font-extrabold tracking-tight text-primary tabular-nums">
+                {stateCount}
+              </strong>
+              <span className="text-sm font-medium text-primary-light">
+                states shown
               </span>
-              <div>
-                <h2
-                  id="shipping-coverage-title"
-                  className="font-heading text-base font-bold text-secondary sm:text-lg"
-                >
-                  Shipping Coverage
-                </h2>
-                <p className="mt-0.5 text-[11px] text-muted sm:text-xs">
-                  United States · Interactive map
-                </p>
-              </div>
             </div>
             <button
               type="button"
               onClick={reset}
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-border bg-accent-light px-3 py-2 text-xs font-semibold text-secondary transition-colors hover:border-primary/30 hover:text-primary"
+              className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border border-border bg-background px-3 text-xs font-bold text-primary transition-colors hover:border-primary hover:bg-primary hover:text-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
-              <RotateCcw size={14} strokeWidth={1.7} /> Reset
+              <RotateCcw size={14} strokeWidth={1.8} aria-hidden="true" />
+              Reset map
             </button>
-          </header>
+          </div>
 
-          {/* Interactive Map */}
-          <div className="relative isolate flex flex-1 items-center justify-center overflow-hidden rounded-2xl bg-linear-to-br from-accent-light via-white to-accent p-2 sm:p-3">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(to_right,rgba(100,82,161,0.07)_1px,transparent_1px),linear-gradient(to_bottom,rgba(100,82,161,0.07)_1px,transparent_1px)] bg-size-[24px_24px]"
-            />
+          <div className="mx-auto w-full max-w-[760px] px-1 py-3 sm:px-5">
             <svg
               viewBox="0 0 900 540"
               role="group"
               aria-label="Illustrative United States shipping map"
               className="block h-auto w-full"
             >
-              <path d={usa.outline} fill="var(--color-accent)" />
+              <path d={usa.outline} fill="var(--color-border)" />
               {usa.states.map((state) => {
-                const isHub = state.id === "CA";
-                const selected = selectedState === state.id && !selectedCity;
+                const selected = selectedState === state.id;
                 const name =
                   stateNames[state.id] ||
                   (state as { name?: string }).name ||
@@ -179,14 +232,14 @@ export default function USShippingCoverage() {
                     aria-label={`Select ${name}`}
                     aria-pressed={activeState === state.id}
                     fill={
-                      isHub || selected
-                        ? "var(--color-primary)"
-                        : "color-mix(in srgb, var(--color-primary) 19%, white)"
+                      selected
+                        ? "var(--color-primary-light)"
+                        : "var(--color-border)"
                     }
-                    stroke="white"
-                    strokeWidth={1.4}
+                    stroke="var(--color-background)"
+                    strokeWidth={1.6}
                     strokeLinejoin="round"
-                    className="cursor-pointer transition-colors duration-200 outline-none focus-visible:stroke-primary-dark"
+                    className="cursor-pointer outline-none transition-colors duration-200 focus-visible:stroke-primary-dark focus-visible:stroke-[4]"
                     onMouseEnter={() => setHoveredState(state.id)}
                     onMouseLeave={() => setHoveredState(null)}
                     onFocus={() => setHoveredState(state.id)}
@@ -201,69 +254,84 @@ export default function USShippingCoverage() {
                 );
               })}
 
+              {/* Draw the routes below all city markers and labels. */}
+              {destinations.map((city) => {
+                const active = selectedCity === city.name;
+                const midX = (hub.x + city.x) / 2;
+                const midY = (hub.y + city.y) / 2;
+                const lift = Math.min(
+                  104,
+                  Math.abs(city.x - hub.x) * 0.22,
+                  midY * 0.8
+                );
+
+                return (
+                  <path
+                    key={city.name}
+                    d={`M ${hub.x} ${hub.y} Q ${midX} ${midY - lift} ${city.x} ${city.y}`}
+                    fill="none"
+                    stroke={
+                      active
+                        ? "var(--color-primary-dark)"
+                        : "var(--color-primary-light)"
+                    }
+                    strokeWidth={active ? 3.4 : 1.65}
+                    strokeDasharray={active ? undefined : "4 6"}
+                    strokeLinecap="round"
+                    opacity={active ? 0.95 : selectedCity ? 0.18 : 0.65}
+                    className="pointer-events-none"
+                  />
+                );
+              })}
+
               {destinations.map((city) => {
                 const active = selectedCity === city.name;
                 return (
-                  <g key={city.name}>
-                    <path
-                      d={`M ${hub.x} ${hub.y} L ${city.x} ${city.y}`}
-                      fill="none"
-                      stroke="var(--color-primary)"
-                      strokeWidth={active ? 2.4 : 1.2}
-                      strokeDasharray="4 6"
-                      opacity={active ? 0.95 : selectedCity ? 0.15 : 0.4}
-                      className="pointer-events-none"
+                  <g
+                    key={city.name}
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`Highlight route to ${city.name}`}
+                    aria-pressed={activeCity === city.name}
+                    className="group cursor-pointer outline-none"
+                    onMouseEnter={() => setHoveredCity(city.name)}
+                    onMouseLeave={() => setHoveredCity(null)}
+                    onFocus={() => setHoveredCity(city.name)}
+                    onBlur={() => setHoveredCity(null)}
+                    onClick={() => selectCity(city.name)}
+                    onKeyDown={(event) =>
+                      handleKey(event, () => selectCity(city.name))
+                    }
+                  >
+                    <circle cx={city.x} cy={city.y} r="19" fill="transparent" />
+                    <circle
+                      cx={city.x}
+                      cy={city.y}
+                      r={active ? 8 : 5}
+                      fill="var(--color-primary)"
+                      stroke="var(--color-background)"
+                      strokeWidth="2"
+                      className="group-focus-visible:stroke-primary-dark group-focus-visible:stroke-[4]"
                     />
-                    <g
-                      role="button"
-                      tabIndex={0}
-                      aria-label={`Highlight route to ${city.name}`}
-                      aria-pressed={activeCity === city.name}
-                      className="group cursor-pointer outline-none"
-                      onMouseEnter={() => setHoveredCity(city.name)}
-                      onMouseLeave={() => setHoveredCity(null)}
-                      onFocus={() => setHoveredCity(city.name)}
-                      onBlur={() => setHoveredCity(null)}
-                      onClick={() => selectCity(city.name)}
-                      onKeyDown={(event) =>
-                        handleKey(event, () => selectCity(city.name))
-                      }
+                    <text
+                      x={city.x}
+                      y={city.y - 14}
+                      textAnchor="middle"
+                      fontSize="15"
+                      fontWeight="600"
+                      fill="var(--color-primary-dark)"
+                      stroke="var(--color-background)"
+                      strokeWidth="3"
+                      paintOrder="stroke"
+                      className="pointer-events-none font-sans"
                     >
-                      <circle
-                        cx={city.x}
-                        cy={city.y}
-                        r="15"
-                        fill="transparent"
-                      />
-                      <circle
-                        cx={city.x}
-                        cy={city.y}
-                        r={active ? 6 : 4}
-                        fill="var(--color-primary)"
-                        stroke="white"
-                        strokeWidth="2"
-                        className="group-focus-visible:stroke-secondary"
-                      />
-                      <text
-                        x={city.x}
-                        y={city.y - 12}
-                        textAnchor="middle"
-                        fontSize="13"
-                        fontWeight="600"
-                        fill="var(--color-secondary)"
-                        stroke="white"
-                        strokeWidth="3"
-                        paintOrder="stroke"
-                        className="pointer-events-none font-sans"
-                      >
-                        {city.name}
-                      </text>
-                    </g>
+                      {city.name}
+                    </text>
                   </g>
                 );
               })}
 
-              {/* Dallas Hub */}
+              {/* Los Angeles hub */}
               <g className="pointer-events-none">
                 <circle
                   cx={hub.x}
@@ -276,8 +344,8 @@ export default function USShippingCoverage() {
                   cx={hub.x}
                   cy={hub.y}
                   r="6"
-                  fill="var(--color-secondary)"
-                  stroke="white"
+                  fill="var(--color-primary-dark)"
+                  stroke="var(--color-background)"
                   strokeWidth="2.5"
                 />
                 <rect
@@ -286,7 +354,7 @@ export default function USShippingCoverage() {
                   width="124"
                   height="38"
                   rx="9"
-                  fill="var(--color-secondary)"
+                  fill="var(--color-primary-dark)"
                 />
                 <text
                   x={hub.x}
@@ -294,7 +362,7 @@ export default function USShippingCoverage() {
                   textAnchor="middle"
                   fontSize="12"
                   fontWeight="700"
-                  fill="white"
+                  fill="var(--color-background)"
                 >
                   Los Angeles, CA
                 </text>
@@ -303,7 +371,7 @@ export default function USShippingCoverage() {
                   y={hub.y + 41}
                   textAnchor="middle"
                   fontSize="9"
-                  fill="white"
+                  fill="var(--color-background)"
                   opacity="0.75"
                 >
                   Dispatch Origin
@@ -311,94 +379,11 @@ export default function USShippingCoverage() {
               </g>
             </svg>
           </div>
-
-          <footer className="mt-4 flex flex-wrap items-center justify-between gap-3 text-[11px] text-muted">
-            <div className="flex flex-wrap items-center gap-4">
-              <span className="flex items-center gap-1.5">
-                <span className="size-2.5 rounded-sm bg-primary/20" /> Coverage
-                area
-              </span>
-              <span className="flex items-center gap-1.5">
-                <span className="size-2.5 rounded-sm bg-primary" /> Selected
-                state
-              </span>
-            </div>
-            <span>Click a state to explore</span>
-          </footer>
+          <p className="px-4 pb-4 text-center text-[11px] leading-relaxed text-primary-light sm:px-6 sm:pb-5 sm:text-xs">
+            Routes are illustrative. Actual routes and availability vary by
+            carrier.
+          </p>
         </div>
-
-        {/* Shipping Details Panel */}
-        <aside
-          aria-label="Shipping information"
-          className="relative isolate flex min-w-0 flex-col overflow-hidden rounded-3xl border border-border bg-linear-to-bl from-accent-light via-white to-white p-5 sm:p-7"
-        >
-          <div
-            aria-hidden="true"
-            className="absolute inset-x-0 top-0 h-[3px] bg-linear-to-r from-primary via-primary-light to-transparent"
-          />
-          <div className="flex items-center justify-between gap-3">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-accent px-3 py-1.5 text-[10px] font-bold tracking-widest text-primary uppercase">
-              <MapPin size={13} /> Nationwide
-            </span>
-            <span className="flex size-10 items-center justify-center rounded-xl border border-border bg-white/70 text-primary">
-              <Navigation size={19} strokeWidth={1.7} />
-            </span>
-          </div>
-          <div className="mt-4 flex items-baseline gap-2">
-            <span className="font-heading text-5xl font-bold leading-none tracking-tighter text-secondary">
-              {stateCount}
-            </span>
-            <span className="text-sm text-muted">states</span>
-          </div>
-          <p className="mt-3 text-[10px] font-bold tracking-widest text-primary uppercase">
-            Illustrated shipping coverage
-          </p>
-
-          <div className="mt-6 border-t border-border pt-6">
-            <div className="flex items-center gap-3">
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent-light text-primary">
-                <MapPin size={21} strokeWidth={1.7} />
-              </span>
-              <div aria-live="polite">
-                <p className="text-[10px] font-semibold tracking-widest text-muted uppercase">
-                  {location ? "Selected destination" : "Dispatch origin"}
-                </p>
-                <h3 className="mt-1 font-heading text-2xl font-bold tracking-tight text-secondary">
-                  {location || "Los Angeles, California"}
-                </h3>
-              </div>
-            </div>
-            <p className="mt-4 text-sm leading-relaxed text-muted">
-              {location
-                ? `Shipping information for ${location}. Actual routes and availability depend on the carrier.`
-                : "Select a state or city on the map to explore our domestic shipping network."}
-            </p>
-          </div>
-
-          <div className="mt-6 rounded-2xl border border-primary/10 bg-linear-to-br from-accent-light to-accent p-4 sm:p-5">
-            <p className="flex items-center gap-2 text-[10px] font-bold tracking-widest text-primary uppercase">
-              <Clock3 size={15} strokeWidth={1.7} /> Estimated delivery
-            </p>
-            <p className="mt-3 font-heading text-2xl font-bold tracking-tight text-secondary">
-              At checkout
-            </p>
-            <p className="mt-1 text-xs text-muted">
-              Carrier-based delivery estimates
-            </p>
-            <div aria-hidden="true" className="mt-5 grid grid-cols-5 gap-1.5">
-              {[0, 1, 2, 3, 4].map((index) => (
-                <span
-                  key={index}
-                  className={`h-1 rounded-full ${index < 3 ? "bg-primary" : "bg-primary/20"}`}
-                />
-              ))}
-            </div>
-          </div>
-          <p className="mt-auto pt-5 text-[11px] leading-relaxed text-muted">
-            Illustrative routes only, not live tracking. Carrier availability
-            and delivery times may vary.
-          </p>
-        </aside>
       </div>
     </section>
   );

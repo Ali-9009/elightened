@@ -5,7 +5,8 @@ import Link from "next/link";
 import Script from "next/script";
 import AOS from "aos";
 import "aos/dist/aos.css";
-import { ArrowRight, Snowflake } from "lucide-react";
+import { ArrowRight, MapPinCheck, Snowflake } from "lucide-react";
+import { CART_SETTINGS, formatCartMoney } from "@/context/CartContext";
 
 type HeroFeature = {
   title: string;
@@ -21,6 +22,7 @@ type HomeHeroProps = {
 let aosInitialized = false;
 
 // Stable positions and negative delays keep the rain in progress on first paint.
+const rainSpeed = 0.5;
 const goldRain = Array.from({ length: 156 }, (_, index) => {
   const kind =
     index % 10 === 0
@@ -30,9 +32,10 @@ const goldRain = Array.from({ length: 156 }, (_, index) => {
         : index % 4 === 0
           ? "trail"
           : "dust";
-  const duration =
+  const baseDuration =
     (kind === "snow" ? 12 : kind === "trail" ? 5 : 8) +
     ((index * 23) % 51) / 10;
+  const duration = baseDuration / rainSpeed;
 
   return {
     kind,
@@ -98,7 +101,7 @@ function GoldenRain() {
         .home-gold-rain > [data-kind="snow"] svg {
           display: block;
           filter: drop-shadow(0 0 3px #ffc74188);
-          animation: home-gold-spin 18s linear infinite;
+          animation: home-gold-spin 36s linear infinite;
           animation-delay: inherit;
         }
 
@@ -139,7 +142,7 @@ function GoldenRain() {
           inset: -6px;
           background: radial-gradient(white 4%, var(--gold) 35%, var(--honey));
           clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
-          animation: home-gold-twinkle 2.8s ease-in-out infinite;
+          animation: home-gold-twinkle 5.6s ease-in-out infinite;
           animation-delay: inherit;
         }
 
@@ -299,60 +302,86 @@ export default function HomeHero({ children }: HomeHeroProps) {
             </Link>
           </div>
 
-          {/* Trust Highlights */}
+          {/* Shipping details */}
           <div
             data-aos="fade-up"
             data-aos-delay="450"
-            className="mx-auto mt-7 hidden w-full max-w-[510px] grid-cols-3 gap-2.5 md:grid lg:mx-0 lg:mt-7"
+            className="mx-auto mt-7 hidden w-full max-w-[470px] md:block lg:mx-0 lg:mt-8"
           >
-            {[
-              {
-                title: "≥99%",
-                description: "Verified purity",
-                icon: "/icons/content.json",
-              },
-              {
-                title: "Same-Day",
-                description: "Shipping",
-                icon: "/icons/truck.json",
-              },
-              {
-                title: "USA",
-                description: "Lab tested",
-                icon: "/icons/verified.json",
-              },
-            ].map((item) => (
+            <div className="group relative isolate flex items-stretch overflow-hidden rounded-xl border border-secondary/50 bg-linear-to-br from-primary-light via-primary to-primary-dark shadow-[0_5px_20px_rgba(2,28,48,0.12)]">
+              {/* Golden Ambient Glow */}
               <div
-                key={item.title}
-                className="group flex min-w-0 items-center gap-2 rounded-xl border border-secondary/25 bg-linear-to-br from-accent-light via-white to-accent/70 px-2.5 py-2.5 transition-all duration-500 hover:-translate-y-1 hover:border-secondary hover:shadow-[0_6px_25px_rgba(221,165,32,0.12)] motion-reduce:transform-none"
-              >
-                <div className="relative flex size-10 shrink-0 items-center justify-center">
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_bottom_left,var(--color-secondary)_0%,transparent_65%)] opacity-15"
+              />
+
+              {/* Shipping Content */}
+              <div className="flex min-w-0 flex-1 items-center gap-3.5 px-4 py-3.5">
+                {/* Animated Truck */}
+                <div className="relative flex size-12 shrink-0 items-center justify-center">
                   <div
                     aria-hidden="true"
-                    className="absolute inset-1 rounded-full bg-secondary/15 blur-xl transition-all duration-500 group-hover:bg-secondary/35"
+                    className="absolute inset-1 rounded-full bg-secondary/20 blur-lg"
                   />
 
                   <lord-icon
-                    src={item.icon}
+                    src="/icons/truck.json"
                     trigger="loop"
-                    delay="2000"
-                    colors="primary:#021c30,secondary:#dda520"
+                    delay="2500"
+                    colors="primary:#ffffff,secondary:#f8df79"
                     aria-hidden="true"
-                    className="relative size-9 transition-transform duration-500 group-hover:scale-110 motion-reduce:transform-none"
+                    className="relative size-12"
                   />
                 </div>
 
+                {/* Shipping Details */}
                 <div className="min-w-0 text-left">
-                  <strong className="block font-heading text-sm font-extrabold leading-tight tracking-tight whitespace-nowrap text-primary">
-                    {item.title}
-                  </strong>
+                  <h3 className="font-heading text-base font-extrabold tracking-tight text-white">
+                    Free US Shipping
+                  </h3>
 
-                  <span className="mt-0.5 block text-[11px] font-medium leading-tight text-muted">
-                    {item.description}
-                  </span>
+                  <p className="mt-1 flex items-center gap-2 font-sans text-xs font-medium text-white/75">
+                    Same-day dispatch
+                    <span
+                      aria-hidden="true"
+                      className="size-1 rounded-full bg-secondary-light"
+                    />
+                    Tracked
+                  </p>
                 </div>
               </div>
-            ))}
+
+              {/* Ticket Divider */}
+              <div
+                aria-hidden="true"
+                className="relative flex w-4 shrink-0 items-center justify-center"
+              >
+                <span className="absolute -top-2 size-4 rounded-full bg-accent-light" />
+
+                <span className="h-[65%] border-l border-dashed border-secondary-light/50" />
+
+                <span className="absolute -bottom-2 size-4 rounded-full bg-accent-light" />
+              </div>
+
+              {/* Shipping Threshold */}
+              <div className="relative flex min-w-[125px] shrink-0 flex-col items-center justify-center overflow-hidden px-4 py-3">
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-linear-to-l from-secondary/15 to-transparent"
+                />
+
+                <span className="relative font-heading text-[10px] font-bold uppercase tracking-[0.16em] text-white/80">
+                  Orders Over
+                </span>
+
+                <strong className="relative mt-1 bg-linear-to-r from-secondary via-secondary-light to-secondary bg-clip-text font-heading text-[26px] leading-none font-extrabold tracking-[-0.04em] text-transparent">
+                  {formatCartMoney(CART_SETTINGS.freeShippingThreshold).replace(
+                    /\.00$/,
+                    ""
+                  )}
+                </strong>
+              </div>
+            </div>
           </div>
         </div>
 

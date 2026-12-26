@@ -223,7 +223,7 @@ function TrackingPhone({
           ===================================== */}
 
           {phase === "idle" && (
-            <div className="flex min-h-[410px] flex-col items-center justify-center px-5 py-7 text-center">
+            <div className="flex min-h-[350px] flex-col items-center justify-center px-5 py-7 text-center">
               <div className="relative flex size-24 items-center justify-center rounded-full border border-primary/15 bg-linear-to-br from-white to-primary/15">
                 <span
                   aria-hidden="true"
@@ -252,7 +252,7 @@ function TrackingPhone({
           ===================================== */}
 
           {phase === "loading" && (
-            <div className="flex min-h-[410px] flex-col items-center justify-center px-5 text-center">
+            <div className="flex min-h-[350px] flex-col items-center justify-center px-5 text-center">
               <div className="flex size-20 items-center justify-center rounded-full border border-primary/15 bg-primary/2">
                 <span className="size-10 animate-spin rounded-full border-[3px] border-primary/15 border-t-primary-dark motion-reduce:animate-none" />
               </div>
@@ -272,7 +272,7 @@ function TrackingPhone({
           ===================================== */}
 
           {phase === "missing" && (
-            <div className="flex min-h-[410px] flex-col items-center justify-center px-5 text-center">
+            <div className="flex min-h-[350px] flex-col items-center justify-center px-5 text-center">
               <span className="flex size-20 items-center justify-center rounded-full border border-primary/15 bg-primary/2 text-primary-dark">
                 <Search size={34} strokeWidth={1.5} />
               </span>
@@ -514,43 +514,56 @@ export default function OrderTracker() {
     currentStep >= 0 ? (currentStep / (STEPS.length - 1)) * 100 : 0;
 
   return (
-    <main className="min-h-screen bg-white">
-      <section className="px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
-        <div className="mx-auto grid max-w-6xl overflow-hidden rounded-3xl border border-primary/15 bg-white shadow-[0_12px_50px_rgba(2,28,48,0.08)] lg:grid-cols-[1fr_1fr]">
+    <main className=" bg-white">
+      <section className="relative isolate overflow-hidden px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+        {/* Soft Background Gradient */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-br from-white via-accent-light/60 to-white"
+        />
+
+        <div className="mx-auto grid max-w-[1100px] items-end gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-6">
           {/* Tracking Form */}
-          <div className="flex min-w-0 flex-col justify-center px-5 py-8 sm:px-10 sm:py-12 lg:px-12">
-            <div className="mx-auto w-full max-w-[460px]">
+          <div className="relative mx-auto w-full max-w-[620px]">
+            <div className="relative overflow-hidden rounded-3xl border border-primary/10 bg-linear-to-br from-white via-white to-accent-light p-5 shadow-[0_10px_45px_rgba(2,28,48,0.06)] sm:p-8 lg:px-10 lg:py-9">
+              {/* Top Accent */}
+              <span
+                aria-hidden="true"
+                className="absolute inset-x-0 top-0 h-[3px] bg-linear-to-r from-primary-dark via-primary-light to-secondary"
+              />
+
               {/* Form Heading */}
-              <div className="mb-7">
-                <h2 className="font-heading text-2xl leading-tight font-bold tracking-[-0.035em] text-primary sm:text-3xl">
-                  Locate Your{" "}
+              <header className="mb-7">
+                <h2 className="font-heading text-[26px] leading-tight font-extrabold tracking-[-0.04em] text-primary sm:text-[34px]">
+                  Track Your{" "}
                   <span className="bg-linear-to-r from-secondary-dark via-secondary to-secondary-dark bg-clip-text text-transparent">
-                    Shipment.
+                    Order.
                   </span>
                 </h2>
 
-                <p className="mt-3 max-w-sm text-sm leading-relaxed text-muted sm:text-base">
-                  Enter your order confirmation details.
+                <p className="mt-2.5 font-sans text-sm leading-relaxed text-muted sm:text-[15px]">
+                  Enter your order number and billing email to check your
+                  shipment status.
                 </p>
-              </div>
+              </header>
 
-              {/* Form */}
+              {/* Tracking Form */}
               <form onSubmit={handleSubmit} className="space-y-5">
                 {/* Order Number */}
                 <div>
                   <label
                     htmlFor="order-number"
-                    className="mb-2.5 block text-sm font-semibold text-primary"
+                    className="mb-2 block font-heading text-sm font-bold text-primary"
                   >
                     Order Number
                   </label>
 
                   <div className="group relative">
                     <Package
-                      size={20}
+                      size={19}
                       strokeWidth={1.7}
                       aria-hidden="true"
-                      className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-muted transition-colors duration-300 group-focus-within:text-secondary-dark"
+                      className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-primary/60 transition-colors duration-300 group-focus-within:text-primary"
                     />
 
                     <input
@@ -561,7 +574,7 @@ export default function OrderTracker() {
                       value={orderNumber}
                       onChange={(event) => setOrderNumber(event.target.value)}
                       placeholder="Enter your order number"
-                      className="h-14 w-full rounded-xl border border-primary/20 bg-surface pr-4 pl-12 text-sm font-medium text-primary-dark outline-none transition-all duration-300 placeholder:text-muted focus:border-secondary focus:bg-white focus:ring-2 focus:ring-secondary/15"
+                      className="h-12 w-full rounded-xl border border-primary/15 bg-surface/70 pr-4 pl-12 font-sans text-sm font-medium text-primary outline-none transition-all duration-300 placeholder:text-muted/80 hover:border-primary/30 focus:border-primary focus:bg-white focus:ring-3 focus:ring-primary/5 sm:h-13"
                     />
                   </div>
                 </div>
@@ -570,17 +583,17 @@ export default function OrderTracker() {
                 <div>
                   <label
                     htmlFor="billing-email"
-                    className="mb-2.5 block text-sm font-semibold text-primary"
+                    className="mb-2 block font-heading text-sm font-bold text-primary"
                   >
                     Billing Email
                   </label>
 
                   <div className="group relative">
                     <Mail
-                      size={20}
+                      size={19}
                       strokeWidth={1.7}
                       aria-hidden="true"
-                      className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-muted transition-colors duration-300 group-focus-within:text-secondary-dark"
+                      className="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-primary/60 transition-colors duration-300 group-focus-within:text-primary"
                     />
 
                     <input
@@ -591,7 +604,7 @@ export default function OrderTracker() {
                       value={email}
                       onChange={(event) => setEmail(event.target.value)}
                       placeholder="Email used at checkout"
-                      className="h-14 w-full rounded-xl border border-primary/20 bg-surface pr-4 pl-12 text-sm font-medium text-primary-dark outline-none transition-all duration-300 placeholder:text-muted focus:border-secondary focus:bg-white focus:ring-2 focus:ring-secondary/15"
+                      className="h-12 w-full rounded-xl border border-primary/15 bg-surface/70 pr-4 pl-12 font-sans text-sm font-medium text-primary outline-none transition-all duration-300 placeholder:text-muted/80 hover:border-primary/30 focus:border-primary focus:bg-white focus:ring-3 focus:ring-primary/5 sm:h-13"
                     />
                   </div>
                 </div>
@@ -627,12 +640,12 @@ export default function OrderTracker() {
                 )}
 
                 {/* Privacy Note */}
-                <div className="flex items-center justify-center gap-2 border-t border-primary/10 pt-5">
+                <div className="flex items-center justify-center gap-2 border-t border-primary/10 pt-4">
                   <LockKeyhole
-                    size={15}
+                    size={14}
                     strokeWidth={1.7}
                     aria-hidden="true"
-                    className="shrink-0 text-secondary-dark"
+                    className="shrink-0 text-primary/70"
                   />
 
                   <p className="text-center text-xs leading-relaxed text-muted">
@@ -643,36 +656,22 @@ export default function OrderTracker() {
             </div>
           </div>
 
-          {/* Tracking Phone Showcase */}
-          <div className="relative isolate flex min-w-0 items-center justify-center overflow-hidden bg-linear-to-br from-primary-dark via-primary to-primary-light px-4 py-8 sm:py-10 lg:py-12">
-            {/* Golden Ambient Gradient */}
+          {/* Tracking Phone */}
+          <div className="relative isolate flex min-w-0 items-center justify-center py-3 lg:py-4">
+            {/* Soft Champagne Gradient */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_70%_85%,var(--color-secondary)_0%,transparent_65%)] opacity-25"
+              className="pointer-events-none absolute -inset-6 -z-10 bg-[radial-gradient(ellipse_at_center,var(--color-secondary-light)_0%,var(--color-accent)_38%,transparent_72%)] opacity-50"
             />
 
-            {/* Soft Center Lighting */}
+            {/* Ground Shadow */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.14)_0%,transparent_65%)]"
+              className="pointer-events-none absolute bottom-2 left-1/2 -z-10 h-7 w-[65%] -translate-x-1/2 rounded-full bg-primary/15 blur-2xl"
             />
 
-            {/* Brand Overlay */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute top-1/2 -right-24 -z-10 aspect-square w-[440px] -translate-y-1/2 -rotate-12 opacity-[0.07]"
-            >
-              <Image
-                src="/assets-e/logo-overlay.png"
-                alt=""
-                fill
-                sizes="440px"
-                className="object-contain brightness-0 invert"
-              />
-            </div>
-
-            {/* Phone */}
-            <div className="relative max-w-full drop-shadow-[0_20px_30px_rgba(0,0,0,0.35)]">
+            {/* Phone Preview */}
+            <div className="relative max-w-full ">
               <TrackingPhone
                 phase={phase}
                 order={order}

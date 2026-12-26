@@ -31,14 +31,6 @@ function AnnouncementBar() {
     { quantity: "Buy 10+ Vials", discount: "15%" },
   ];
 
-  const particles = Array.from({ length: 42 }, (_, index) => ({
-    id: index,
-    left: (index * 37.7) % 100,
-    size: 2 + (index % 3),
-    duration: 4 + (index % 5),
-    delay: -((index * 1.7) % 9),
-  }));
-
   function AnnouncementContent({ duplicate = false }: { duplicate?: boolean }) {
     return (
       <div
@@ -107,26 +99,6 @@ function AnnouncementBar() {
       aria-label="Volume discount promotion"
       className="relative isolate w-full overflow-hidden border-b border-secondary/30 bg-linear-to-r from-primary-dark via-primary-light to-primary-dark py-2"
     >
-      {/* Golden Glowing Particles */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
-      >
-        {particles.map((particle) => (
-          <span
-            key={particle.id}
-            className="announcement-gold-particle absolute -top-2 rounded-full bg-secondary-light"
-            style={{
-              left: `${particle.left}%`,
-              width: particle.size,
-              height: particle.size,
-              animationDuration: `${particle.duration}s`,
-              animationDelay: `${particle.delay}s`,
-            }}
-          />
-        ))}
-      </div>
-
       {/* Desktop — Static */}
       <div className="relative mx-auto hidden max-w-7xl items-center justify-center lg:flex">
         <AnnouncementContent />
@@ -402,18 +374,6 @@ function MobileSidebar({ open, onClose, pathname }: MobileSidebarProps) {
           aria-label="Sidebar navigation"
           className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-6"
         >
-          {/* Navigation Heading */}
-          <div className="mb-4 flex items-center gap-3 px-2">
-            <span className="font-heading text-[11px] font-extrabold uppercase tracking-[0.18em] text-primary/65">
-              Navigation
-            </span>
-
-            <span
-              aria-hidden="true"
-              className="h-px flex-1 bg-linear-to-r from-secondary/50 to-transparent"
-            />
-          </div>
-
           {/* Navigation Links */}
           <div className="space-y-2">
             {navLinks.map((link) => {
@@ -467,18 +427,7 @@ function MobileSidebar({ open, onClose, pathname }: MobileSidebarProps) {
           </div>
 
           {/* Account Section */}
-          <div className="mt-7">
-            <div className="mb-4 flex items-center gap-3 px-2">
-              <span className="font-heading text-[11px] font-extrabold uppercase tracking-[0.18em] text-primary/65">
-                Account
-              </span>
-
-              <span
-                aria-hidden="true"
-                className="h-px flex-1 bg-linear-to-r from-secondary/50 to-transparent"
-              />
-            </div>
-
+          <div className="mt-4">
             <Link
               href="/account"
               onClick={onClose}
@@ -497,25 +446,6 @@ function MobileSidebar({ open, onClose, pathname }: MobileSidebarProps) {
             </Link>
           </div>
         </nav>
-
-        {/* Sidebar Footer */}
-        <div className="relative isolate shrink-0 overflow-hidden border-t border-secondary/40 bg-linear-to-br from-primary-light via-primary to-primary-dark px-5 pt-4 pb-[calc(16px+env(safe-area-inset-bottom))]">
-          {/* Golden Ambient Glow */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_bottom_left,var(--color-secondary)_0%,transparent_75%)] opacity-15"
-          />
-
-          <p className="flex items-center justify-center gap-2.5 font-sans text-xs font-medium text-white/90">
-            <FlaskConical
-              size={17}
-              strokeWidth={1.7}
-              aria-hidden="true"
-              className="shrink-0 text-secondary-light"
-            />
-            For laboratory research use only
-          </p>
-        </div>
       </aside>
     </div>
   );
@@ -603,7 +533,7 @@ export default function Header() {
           isHidden ? "smart-header-hidden" : ""
         } ${
           scrolled
-            ? "border-white/40 bg-white/25 shadow-[0_10px_40px_rgba(7,59,104,0.10)] backdrop-blur-[24px] backdrop-saturate-150"
+            ? "border-white/40 bg-white shadow-[0_10px_40px_rgba(7,59,104,0.10)] backdrop-blur-[24px] backdrop-saturate-150"
             : "border-[#E2EDF2] bg-white shadow-none backdrop-blur-none"
         }`}
       >

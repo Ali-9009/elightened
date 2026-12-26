@@ -1,7 +1,6 @@
 "use client";
 
 import Script from "next/script";
-import type { PointerEvent } from "react";
 
 const features = [
   {
@@ -49,64 +48,38 @@ function FeatureCard({
   feature: (typeof features)[number];
   index: number;
 }) {
-  const handlePointerMove = (event: PointerEvent<HTMLElement>) => {
-    if (event.pointerType === "touch") return;
-
-    const card = event.currentTarget;
-    const rect = card.getBoundingClientRect();
-
-    card.style.setProperty("--mouse-x", `${event.clientX - rect.left}px`);
-    card.style.setProperty("--mouse-y", `${event.clientY - rect.top}px`);
-  };
-
   return (
     <div
       data-aos="fade-up"
       data-aos-delay={(index % 3) * 100}
       className="h-full min-w-0"
     >
-      <article
-        onPointerMove={handlePointerMove}
-        className="Elightened-feature-card group relative isolate flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-white/12 p-4 transition-all duration-500 ease-out hover:-translate-y-1 hover:border-secondary/70 hover:shadow-[0_10px_40px_rgba(0,0,0,0.15)] sm:p-6 lg:p-7 motion-reduce:transform-none"
-      >
-        {/* Interactive Golden Spotlight */}
-        <div
-          aria-hidden="true"
-          className="feature-spotlight pointer-events-none absolute inset-0 -z-10 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-        />
-
-        {/* Animated Icon */}
-        <div className="relative mb-4 flex w-fit items-center justify-center sm:mb-5">
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 scale-125 rounded-full bg-secondary/20 blur-2xl transition-all duration-500 group-hover:scale-150 group-hover:bg-secondary/35"
-          />
-
+      <article className="group relative isolate flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-secondary/25 bg-linear-to-br from-white via-white to-accent-light p-4 shadow-[0_3px_18px_rgba(2,28,48,0.035)] transition-all duration-300 hover:border-secondary/70 hover:shadow-[0_8px_28px_rgba(221,165,32,0.1)] sm:p-5 lg:p-6 motion-safe:hover:-translate-y-1">
+        {/* Animated Lordicon */}
+        <div className="relative mb-3 flex size-14 shrink-0 items-center justify-center rounded-xl border border-secondary/20 bg-linear-to-br from-accent-light via-accent to-secondary-light/30 transition-colors duration-300 group-hover:border-secondary/50 sm:mb-4 sm:size-16">
           <lord-icon
             src={feature.icon}
             trigger="loop"
             delay="2500"
-            colors="primary:#f8df79,secondary:#dda520"
+            colors="primary:#021c30,secondary:#dda520"
             aria-hidden="true"
-            className="relative size-12 transition-transform duration-500 group-hover:-translate-y-1 group-hover:scale-110 sm:size-16 motion-reduce:transform-none"
+            className="size-10 transition-transform duration-500 motion-safe:group-hover:scale-110 sm:size-12"
           />
         </div>
 
-        {/* Content */}
-        <div className="relative flex flex-1 flex-col">
-          <h3 className="font-heading text-base font-bold leading-tight tracking-tight text-white transition-colors duration-300 group-hover:text-secondary-light sm:text-xl lg:text-[23px]">
-            {feature.title}
-          </h3>
+        {/* Feature Content */}
+        <h3 className="font-heading text-[15px] leading-snug font-extrabold tracking-tight text-primary sm:text-lg lg:text-xl">
+          {feature.title}
+        </h3>
 
-          <p className="mt-2 font-sans text-xs leading-[1.7] text-white/70 sm:mt-3 sm:text-sm lg:text-[15px]">
-            {feature.description}
-          </p>
-        </div>
+        <p className="mt-2 font-sans text-xs leading-[1.75] text-muted sm:text-sm lg:text-[15px]">
+          {feature.description}
+        </p>
 
-        {/* Metallic Bottom Highlight */}
-        <div
+        {/* Bottom Gold Accent */}
+        <span
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-5 bottom-0 h-px bg-linear-to-r from-transparent via-secondary-light/70 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-linear-to-r from-secondary-dark via-secondary-light to-secondary transition-transform duration-500 group-hover:scale-x-100 motion-reduce:transition-none"
         />
       </article>
     </div>
@@ -118,17 +91,11 @@ export default function WhyChooseUs() {
     <section
       id="why"
       aria-labelledby="why-title"
-      className="Elightened-features relative isolate overflow-hidden px-4 py-12 sm:px-6 md:py-16 lg:px-8"
+      className="relative isolate overflow-hidden bg-linear-to-b from-transparent via-[#fff3d1] to-transparent px-4 py-6 sm:px-6 lg:px-8"
     >
       <Script
         src="https://cdn.lordicon.com/lordicon.js"
         strategy="lazyOnload"
-      />
-
-      {/* Ambient Golden Lighting */}
-      <div
-        aria-hidden="true"
-        className="features-ambient pointer-events-none absolute inset-0 -z-10"
       />
 
       <div className="relative mx-auto max-w-7xl">
@@ -137,10 +104,10 @@ export default function WhyChooseUs() {
           <h2
             id="why-title"
             data-aos="fade-up"
-            className="section-heading text-white"
+            className="section-heading text-primary"
           >
             The Elightened{" "}
-            <span className="bg-linear-to-r from-secondary via-secondary-light to-secondary bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-secondary-dark via-secondary to-secondary-dark bg-clip-text text-transparent">
               Difference.
             </span>
           </h2>
@@ -148,7 +115,7 @@ export default function WhyChooseUs() {
           <p
             data-aos="fade-up"
             data-aos-delay="100"
-            className="mx-auto mt-3 max-w-xl font-sans text-md leading-relaxed text-white md:text-xl"
+            className="mx-auto mt-3 max-w-xl font-sans text-base leading-relaxed text-muted md:text-xl"
           >
             Precision in every detail. Excellence in every batch.
           </p>
@@ -161,80 +128,6 @@ export default function WhyChooseUs() {
           ))}
         </div>
       </div>
-
-      <style jsx global>{`
-        .Elightened-features {
-          background: linear-gradient(
-            125deg,
-            #011321 0%,
-            #08283e 28%,
-            #19465e 50%,
-            #0b3047 72%,
-            #021c30 100%
-          );
-
-          background-size: 180% 180%;
-          animation: Elightened-gradient 18s ease-in-out infinite;
-        }
-
-        .features-ambient {
-          background:
-            radial-gradient(
-              ellipse at 5% 0%,
-              rgba(221, 165, 32, 0.14),
-              transparent 40%
-            ),
-            radial-gradient(
-              ellipse at 95% 100%,
-              rgba(248, 223, 121, 0.1),
-              transparent 45%
-            );
-        }
-
-        .Elightened-feature-card {
-          background: linear-gradient(
-            145deg,
-            rgba(255, 255, 255, 0.1) 0%,
-            rgba(255, 255, 255, 0.035) 50%,
-            rgba(1, 19, 33, 0.2) 100%
-          );
-        }
-
-        .feature-spotlight {
-          background: radial-gradient(
-            280px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-            rgba(248, 223, 121, 0.14),
-            rgba(221, 165, 32, 0.04) 45%,
-            transparent 75%
-          );
-        }
-
-        @keyframes Elightened-gradient {
-          0%,
-          100% {
-            background-position: 0% 50%;
-          }
-
-          50% {
-            background-position: 100% 50%;
-          }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .Elightened-features {
-            animation: none;
-          }
-
-          .Elightened-feature-card,
-          .feature-spotlight {
-            transition: none;
-          }
-
-          .Elightened-feature-card:hover {
-            transform: none;
-          }
-        }
-      `}</style>
     </section>
   );
 }

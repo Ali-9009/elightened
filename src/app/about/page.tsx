@@ -53,17 +53,17 @@ export default function AboutPage() {
         <div className="relative isolate mx-auto w-full max-w-7xl overflow-hidden rounded-2xl border border-primary/10 bg-accent-light">
           {/* Desktop Banner */}
           <Image
-            src="/assets-e/about-banner.png"
+            src="/assets-e/about-banner-1.png"
             alt=""
             fill
             priority
             sizes="(min-width: 1024px) 1280px, 1px"
-            className="hidden object-cover object-right-bottom lg:block"
+            className="hidden object-cover object-center lg:block"
           />
 
           {/* Mobile Banner */}
           <Image
-            src="/assets-e/about-banner-mobile.png"
+            src="/assets-e/about-banner-mobile-1.png"
             alt=""
             fill
             priority
@@ -71,16 +71,16 @@ export default function AboutPage() {
             className="object-cover object-center lg:hidden"
           />
 
-          {/* Soft Mobile Overlay */}
+          {/* White Mobile Overlay */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-linear-to-b from-white/95 via-white/15 to-transparent lg:hidden"
+            className="pointer-events-none absolute inset-0 bg-linear-to-b from-white via-white/60 to-transparent lg:hidden"
           />
 
-          {/* Desktop Content Readability */}
+          {/* White Desktop Left Overlay */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 hidden bg-linear-to-r from-white/65 via-white/15 to-transparent lg:block"
+            className="pointer-events-none absolute inset-y-0 left-0 hidden w-[60%] bg-linear-to-r from-white via-white/70 to-transparent lg:block"
           />
 
           {/* Content */}
