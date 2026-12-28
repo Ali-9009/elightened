@@ -91,7 +91,7 @@ export default function WhyChooseUs() {
     <section
       id="why"
       aria-labelledby="why-title"
-      className="relative isolate overflow-hidden bg-linear-to-b from-transparent via-[#fff3d1] to-transparent px-4 py-6 sm:px-6 lg:px-8"
+      className="relative isolate overflow-hidden bg-[linear-gradient(180deg,transparent_0%,#fffbef_6%,#fff7df_20%,#fff7df_80%,#fffbef_94%,transparent_100%)] px-4 py-6 sm:px-6 lg:px-8"
     >
       <Script
         src="https://cdn.lordicon.com/lordicon.js"

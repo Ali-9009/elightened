@@ -52,38 +52,74 @@ function GoldenRain() {
       ))}
 
       <style>{`
-        .home-gold-rain {
-          --gold: var(--color-secondary, #dda520);
-          --honey: var(--color-secondary-light, #f8df79);
-          position: absolute;
-          inset: 0;
-          z-index: -1;
-          pointer-events: none;
-          overflow: hidden;
-          container-type: size;
-          background:
-            radial-gradient(ellipse 32% 46% at 28% 42%, #fff 5%, transparent 100%),
-            radial-gradient(ellipse 40% 76% at -7% 44%, #ffdb77bd, transparent 85%),
-            radial-gradient(ellipse 55% 50% at 18% 110%, #ffc747b0, transparent 92%),
-            radial-gradient(ellipse 56% 59% at 86% 108%, #ffd36597, transparent 90%),
-            radial-gradient(ellipse 49% 64% at 74% -10%, #ffdf8082, transparent 85%);
-        }
+        /* Light Golden Background */
+
+.home-gold-rain {
+  --gold: var(--color-secondary, #dda520);
+  --honey: var(--color-secondary-light, #f8df79);
+
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  container-type: size;
+
+  background:
+    radial-gradient(
+      ellipse 55% 75% at 25% 45%,
+      rgba(248, 223, 121, 0.07),
+      transparent 85%
+    ),
+    radial-gradient(
+      ellipse 50% 80% at 50% 55%,
+      rgba(255, 218, 115, 0.06),
+      transparent 90%
+    ),
+    radial-gradient(
+      ellipse 60% 65% at 85% 100%,
+      rgba(255, 211, 101, 0.12),
+      transparent 90%
+    ),
+    radial-gradient(
+      ellipse 55% 70% at 75% 0%,
+      rgba(255, 223, 128, 0.1),
+      transparent 85%
+    ),
+    linear-gradient(
+      120deg,
+      #fffdf7 0%,
+      #fffdf8 35%,
+      #fffcf5 65%,
+      #fffcf3 100%
+    );
+}
+
+        /* Golden Particles */
 
         .home-gold-rain > span {
-          --strength: 0.84;
+          --strength: 0.52;
+
           position: absolute;
           top: -32px;
           width: 4px;
           height: 4px;
           border-radius: 50%;
           background: var(--gold);
-          box-shadow: 0 0 5px var(--honey), 0 0 9px #f5b82488;
+
+          box-shadow:
+            0 0 4px rgba(248, 223, 121, 0.45),
+            0 0 7px rgba(221, 165, 32, 0.18);
+
           opacity: 0;
           animation: home-gold-fall linear infinite;
         }
 
+        /* Soft Golden Snowflakes */
+
         .home-gold-rain > [data-kind="snow"] {
-          --strength: 0.67;
+          --strength: 0.38;
+
           width: auto;
           height: auto;
           color: var(--gold);
@@ -93,90 +129,153 @@ function GoldenRain() {
 
         .home-gold-rain > [data-kind="snow"] svg {
           display: block;
-          filter: drop-shadow(0 0 3px #ffc74188);
+          filter: drop-shadow(0 0 3px rgba(248, 223, 121, 0.3));
           animation: home-gold-spin 36s linear infinite;
           animation-delay: inherit;
         }
 
         @keyframes home-gold-spin {
-          to { transform: rotate(360deg); }
+          to {
+            transform: rotate(360deg);
+          }
         }
+
+        /* Small Golden Dust */
 
         .home-gold-rain > [data-kind="dust"]:nth-child(even) {
+          --strength: 0.4;
+
           width: 3px;
           height: 3px;
-          --strength: 0.65;
         }
+
+        /* Remove Falling Trails */
 
         .home-gold-rain > [data-kind="trail"] {
-          width: 2px;
-          height: 27px;
-          border-radius: 100%;
-          background: linear-gradient(transparent, #f8cb5366 55%, var(--gold));
-          box-shadow: none;
+          display: none;
         }
 
-        .home-gold-rain > [data-kind="trail"]::after {
-          content: "";
-          position: absolute;
-          bottom: 0;
-          left: 50%;
-          transform: translateX(-50%);
-          width: 4px;
-          height: 4px;
-          border-radius: 50%;
-          background: var(--gold);
-          box-shadow: 0 0 5px 1px var(--honey);
+        /* Soft Twinkling Stars */
+
+        .home-gold-rain > [data-kind="glint"] {
+          --strength: 0.48;
         }
 
         .home-gold-rain > [data-kind="glint"]::before {
           content: "";
           position: absolute;
           inset: -6px;
-          background: radial-gradient(white 4%, var(--gold) 35%, var(--honey));
-          clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+
+          background: radial-gradient(
+            white 4%,
+            var(--gold) 35%,
+            var(--honey)
+          );
+
+          clip-path: polygon(
+            50% 0,
+            60% 40%,
+            100% 50%,
+            60% 60%,
+            50% 100%,
+            40% 60%,
+            0 50%,
+            40% 40%
+          );
+
           animation: home-gold-twinkle 5.6s ease-in-out infinite;
           animation-delay: inherit;
         }
+
+        /* Falling Animation */
 
         @keyframes home-gold-fall {
           0% {
             transform: translate3d(3cqh, 0, 0) rotate(4deg);
             opacity: 0;
           }
-          12%, 88% { opacity: var(--strength); }
+
+          12%,
+          88% {
+            opacity: var(--strength);
+          }
+
           100% {
-            transform: translate3d(-4cqh, calc(100cqh + 64px), 0) rotate(4deg);
+            transform: translate3d(
+              -4cqh,
+              calc(100cqh + 64px),
+              0
+            ) rotate(4deg);
+
             opacity: 0;
           }
         }
 
+        /* Twinkle Animation */
+
         @keyframes home-gold-twinkle {
-          0%, 65%, 100% { transform: scale(0.25); opacity: 0; }
-          82% { transform: scale(1); opacity: 1; }
-        }
+          0%,
+          65%,
+          100% {
+            transform: scale(0.25);
+            opacity: 0;
+          }
 
-        /* Thin out the rain behind the headline. */
-        .home-gold-rain::after {
-          content: "";
-          position: absolute;
-          inset: 0;
-          background: radial-gradient(ellipse 32% 40% at 27% 45%, #ffffffd9, transparent);
-        }
-
-        @media (max-width: 1023px) {
-          .home-gold-rain::after {
-            background: radial-gradient(ellipse 55% 26% at 50% 23%, #ffffffd9, transparent);
+          82% {
+            transform: scale(1);
+            opacity: 0.85;
           }
         }
 
-        @media (max-width: 767px) {
-          .home-gold-rain > span:nth-child(n + 73) { display: none; }
-          .home-gold-rain > [data-kind="trail"] { height: 20px; }
+        /* Soft Glow Behind Hero Content */
+
+       .home-gold-rain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+
+  background: radial-gradient(
+    ellipse 55% 65% at 35% 55%,
+    rgba(255, 225, 140, 0.12),
+    transparent 90%
+  );
+}
+
+        /* Tablet */
+
+        @media (max-width: 1023px) {
+          .home-gold-rain::after {
+            background: radial-gradient(
+              ellipse 65% 35% at 50% 23%,
+              rgba(255, 247, 218, 0.25),
+              transparent 85%
+            );
+          }
         }
 
+        /* Mobile */
+
+        @media (max-width: 767px) {
+          .home-gold-rain > span:nth-child(n + 36) {
+            display: none;
+          }
+
+          .home-gold-rain > [data-kind="snow"] {
+            --strength: 0.3;
+          }
+
+          .home-gold-rain > [data-kind="dust"] {
+            --strength: 0.38;
+          }
+        }
+
+        /* Reduced Motion */
+
         @media (prefers-reduced-motion: reduce) {
-          .home-gold-rain > span { display: none; }
+          .home-gold-rain > span {
+            display: none;
+          }
         }
       `}</style>
     </div>
@@ -218,7 +317,22 @@ export default function HomeHero({ children }: HomeHeroProps) {
         />
 
         {/* Hero Content */}
-        <div className="relative z-10 py-10 text-center lg:py-8 lg:text-left">
+        <div className="relative isolate z-10 py-10 text-center lg:py-8 lg:text-left">
+          {/* Soft Golden Glow */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-x-[20%] -inset-y-[10%] -z-10"
+            style={{
+              background: `
+        radial-gradient(
+          ellipse at 45% 42%,
+          rgba(248, 223, 121, 0.18) 0%,
+          rgba(221, 165, 32, 0.06) 40%,
+          transparent 72%
+        )
+      `,
+            }}
+          />
           {/* Testing Badge */}
           <div data-aos="fade-up" data-aos-delay="50">
             <Link
@@ -248,7 +362,7 @@ export default function HomeHero({ children }: HomeHeroProps) {
             id="hero-heading"
             data-aos="fade-up"
             data-aos-delay="150"
-            className="font-heading text-[clamp(1.7rem,7.5vw,3.5rem)] leading-[1.05] font-extrabold tracking-[-0.045em] text-primary lg:text-[clamp(2.25rem,3.8vw,4rem)]"
+            className="font-heading text-[clamp(1.8rem,8.2vw,3.5rem)] leading-[1.05] font-extrabold tracking-[-0.045em] text-primary lg:text-[clamp(2.25rem,3.8vw,4rem)]"
           >
             <span className="block whitespace-nowrap">Defined by Science.</span>
 
