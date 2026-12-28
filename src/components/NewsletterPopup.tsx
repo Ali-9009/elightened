@@ -6,8 +6,7 @@ import { Mail, X, ArrowRight, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 
-const GATE_KEY = "pursuit-researcher-verified-v1";
-const POPUP_KEY = "pursuit-newsletter-dismissed";
+const GATE_KEY = "elightened-researcher-verified-v1";
 
 export default function NewsletterPopup() {
   const [isOpen, setIsOpen] = useState(false);
@@ -18,55 +17,63 @@ export default function NewsletterPopup() {
   const timerRef = useRef<number | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
 
+  // Show popup 5 seconds after entering the website
   useEffect(() => {
-    const schedulePopup = () => {
-      if (timerRef.current !== null) return;
+    let triggered = false;
 
-      try {
-        if (sessionStorage.getItem(POPUP_KEY) === "true") return;
-      } catch {}
+    const schedulePopup = () => {
+      if (triggered || timerRef.current !== null) return;
+
+      triggered = true;
 
       timerRef.current = window.setTimeout(() => {
         timerRef.current = null;
         setIsOpen(true);
-      }, 3000);
+      }, 5000);
     };
 
+    // Previously verified visitors
     try {
       if (localStorage.getItem(GATE_KEY) === "accepted") {
         schedulePopup();
       }
     } catch {}
 
+    // Newly verified visitors
     window.addEventListener("researcher-gate:accepted", schedulePopup);
 
     return () => {
       window.removeEventListener("researcher-gate:accepted", schedulePopup);
-      if (timerRef.current !== null) clearTimeout(timerRef.current);
-      timerRef.current = null;
+
+      if (timerRef.current !== null) {
+        window.clearTimeout(timerRef.current);
+        timerRef.current = null;
+      }
     };
   }, []);
 
+  // Close popup
   const closePopup = () => {
     setIsOpen(false);
-
-    try {
-      sessionStorage.setItem(POPUP_KEY, "true");
-    } catch {}
   };
 
+  // Manually open popup
   const openPopup = () => {
-    if (timerRef.current !== null) clearTimeout(timerRef.current);
-    timerRef.current = null;
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
 
     setNotice("");
     setIsOpen(true);
   };
 
+  // Scroll lock and escape key
   useEffect(() => {
     if (!isOpen) return;
 
     const previousOverflow = document.body.style.overflow;
+
     document.body.style.overflow = "hidden";
 
     closeButtonRef.current?.focus();
@@ -83,6 +90,7 @@ export default function NewsletterPopup() {
     };
   }, [isOpen]);
 
+  // Newsletter subscription
   const handleSubscribe = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
@@ -96,6 +104,7 @@ export default function NewsletterPopup() {
     }
 
     const subject = "Elightened Amino Research - Newsletter Subscription";
+
     const body = `Email: ${email.trim()}\n\nI agree to receive research updates and offers from Elightened Amino Research.`;
 
     window.location.href = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
@@ -105,17 +114,6 @@ export default function NewsletterPopup() {
 
   return (
     <>
-      {/* Floating Newsletter Button */}
-      <button
-        type="button"
-        onClick={openPopup}
-        aria-label="Open newsletter"
-        className="fixed bottom-5 left-5 z-50 flex size-13 items-center justify-center rounded-xl border border-secondary/50 bg-linear-to-br from-primary-light via-primary to-primary-dark text-white shadow-[0_5px_22px_rgba(2,28,48,0.25)] transition-all duration-300 hover:-translate-y-1 hover:border-secondary hover:shadow-[0_8px_28px_rgba(221,165,32,0.2)] sm:bottom-7 sm:left-7 max-lg:[body:has([data-sticky-cart=visible])_&]:bottom-[calc(96px+env(safe-area-inset-bottom))]"
-      >
-        <Mail size={22} strokeWidth={1.7} />
-        <span className="absolute right-0 top-0 size-3 rounded-full border-2 border-white bg-secondary" />
-      </button>
-
       {isOpen && (
         <div
           className="newsletter-overlay fixed inset-0 z-[9999] flex items-center justify-center overflow-y-auto bg-[#011321]/65 p-3 backdrop-blur-md sm:p-5"

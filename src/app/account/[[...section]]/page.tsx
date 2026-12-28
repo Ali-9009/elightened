@@ -2,8 +2,8 @@ import { Suspense } from "react";
 import AccountClient from "@/components/account/AccountClient";
 
 export const metadata = {
-  title: "My Account | Ascend Biologic",
-  description: "Manage your Ascend Biologic account.",
+  title: "My Account",
+  description: "Manage your account.",
 };
 
 export default async function AccountPage({ params }: { params: Promise<{ section?: string[] }> }) {

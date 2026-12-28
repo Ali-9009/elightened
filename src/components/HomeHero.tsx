@@ -23,18 +23,11 @@ let aosInitialized = false;
 
 // Stable positions and negative delays keep the rain in progress on first paint.
 const rainSpeed = 0.5;
-const goldRain = Array.from({ length: 156 }, (_, index) => {
-  const kind =
-    index % 10 === 0
-      ? "snow"
-      : index % 7 === 0
-        ? "glint"
-        : index % 4 === 0
-          ? "trail"
-          : "dust";
-  const baseDuration =
-    (kind === "snow" ? 12 : kind === "trail" ? 5 : 8) +
-    ((index * 23) % 51) / 10;
+const goldRain = Array.from({ length: 80 }, (_, index) => {
+  const kind = index % 10 === 0 ? "snow" : index % 7 === 0 ? "glint" : "dust";
+
+  const baseDuration = (kind === "snow" ? 12 : 8) + ((index * 23) % 51) / 10;
+
   const duration = baseDuration / rainSpeed;
 
   return {
@@ -255,7 +248,7 @@ export default function HomeHero({ children }: HomeHeroProps) {
             id="hero-heading"
             data-aos="fade-up"
             data-aos-delay="150"
-            className="font-heading text-[clamp(1.7rem,7.5vw,3.5rem)] leading-[1.15] font-extrabold tracking-[-0.045em] text-primary lg:text-[clamp(2.25rem,3.8vw,4rem)]"
+            className="font-heading text-[clamp(1.7rem,7.5vw,3.5rem)] leading-[1.05] font-extrabold tracking-[-0.045em] text-primary lg:text-[clamp(2.25rem,3.8vw,4rem)]"
           >
             <span className="block whitespace-nowrap">Defined by Science.</span>
 
@@ -268,7 +261,7 @@ export default function HomeHero({ children }: HomeHeroProps) {
           <p
             data-aos="fade-up"
             data-aos-delay="250"
-            className="mx-auto mt-5 max-w-[480px] text-md leading-relaxed md:text-xl lg:mx-0"
+            className="mx-auto mt-3 max-w-[480px] text-base leading-[1.5] md:text-xl lg:mx-0"
           >
             Premium research peptides with a commitment to quality,
             transparency, and scientific discovery.

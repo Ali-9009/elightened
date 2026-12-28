@@ -10,7 +10,11 @@ export function generateStaticParams() {
     }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = await params;
 
   const product = products.find(
@@ -19,19 +23,25 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
   if (!product) {
     return {
-      title: "Product Not Found | Ascend Biologic",
+      title: "Product Not Found | Elightened Amino Research",
+      description:
+        "The requested research peptide is currently unavailable. Explore our collection of laboratory research compounds.",
     };
   }
 
   return {
-    title: `${product.name} | Ascend Biologic`,
+    title: `${product.name} | Elightened Amino Research`,
     description:
       product.description ||
-      `${product.name} — For laboratory research use only.`,
+      `Explore ${product.name} from Elightened Amino Research. View product specifications, available vial strengths, and laboratory documentation. For research use only.`,
   };
 }
 
-export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function ProductPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
   const { slug } = await params;
 
   const product = products.find(

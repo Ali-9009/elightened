@@ -1,20 +1,93 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
-import { Clock3, MapPin, Navigation, RotateCcw } from "lucide-react";
+
+import { Plane } from "lucide-react";
 import usa from "@/data/us-map-data.json";
 
-const hub = { x: 115.5, y: 314.8 };
+/* ==========================================
+   DISPATCH ORIGIN — GALLATIN, TENNESSEE
+========================================== */
+
+const hub = {
+  x: 619,
+  y: 317,
+};
+
+/* ==========================================
+   SHIPPING DESTINATIONS
+========================================== */
 
 const destinations = [
-  { name: "Seattle", x: 124.3, y: 51.6 },
-  { name: "Denver", x: 328.9, y: 240.9 },
-  { name: "Minneapolis", x: 546, y: 163 },
-  { name: "Chicago", x: 575.2, y: 201.2 },
-  { name: "Nashville", x: 614, y: 321 },
-  { name: "New York", x: 768.3, y: 192.4 },
-];
+  {
+    name: "Seattle",
+    x: 124.3,
+    y: 51.6,
+    curve: -145,
+    align: "start",
+  },
+  {
+    name: "Los Angeles",
+    x: 115.5,
+    y: 314.8,
+    curve: -100,
+    align: "start",
+  },
+  {
+    name: "Denver",
+    x: 328.9,
+    y: 240.9,
+    curve: -65,
+    align: "start",
+  },
+  {
+    name: "Chicago",
+    x: 575.2,
+    y: 201.2,
+    curve: -24,
+    align: "start",
+  },
+  {
+    name: "Austin",
+    x: 405,
+    y: 451,
+    curve: -35,
+    align: "start",
+  },
+  {
+    name: "Atlanta",
+    x: 646,
+    y: 359,
+    curve: -12,
+    align: "start",
+  },
+  {
+    name: "Miami",
+    x: 723,
+    y: 511,
+    curve: 38,
+    align: "start",
+  },
+  {
+    name: "New York",
+    x: 768.3,
+    y: 192.4,
+    curve: 35,
+    align: "end",
+  },
+  {
+    name: "Boston",
+    x: 796,
+    y: 162,
+    curve: 48,
+    align: "end",
+  },
+] as const;
+
+/* ==========================================
+   STATE NAMES
+========================================== */
 
 const stateNames: Record<string, string> = {
   AL: "Alabama",
@@ -70,37 +143,58 @@ const stateNames: Record<string, string> = {
   DC: "District of Columbia",
 };
 
+/* ==========================================
+   SHIPPING COVERAGE
+========================================== */
+
 export default function USShippingCoverage() {
   const [activeState, setActiveState] = useState<string | null>(null);
   const [hoveredState, setHoveredState] = useState<string | null>(null);
   const [activeCity, setActiveCity] = useState<string | null>(null);
   const [hoveredCity, setHoveredCity] = useState<string | null>(null);
+  const [inView, setInView] = useState(false);
 
-  const selectedCity = hoveredCity ?? (hoveredState ? null : activeCity);
-  const selectedState = selectedCity ? null : (hoveredState ?? activeState);
+  const sectionRef = useRef<HTMLElement>(null);
+  const motionLayerRef = useRef<SVGSVGElement>(null);
+
+  // Run the route animations only while the map is on screen.
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(Boolean(entry?.isIntersecting)),
+      { rootMargin: "100px 0px" }
+    );
+
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const layer = motionLayerRef.current;
+    if (!layer) return;
+
+    if (inView) layer.unpauseAnimations();
+    else layer.pauseAnimations();
+  }, [inView]);
+
+  const selectedState = hoveredState || activeState;
+  const selectedCity = hoveredCity || (hoveredState ? null : activeCity);
+
   const location =
-    selectedCity ||
-    (selectedState ? stateNames[selectedState] || selectedState : null);
-  const stateCount = new Set(
-    usa.states
-      .filter((state) => stateNames[state.id] && state.id !== "DC")
-      .map((state) => state.id)
-  ).size;
-
-  const reset = () => {
-    setActiveState(null);
-    setHoveredState(null);
-    setActiveCity(null);
-    setHoveredCity(null);
-  };
+    hoveredCity ||
+    (hoveredState
+      ? stateNames[hoveredState]
+      : activeCity || (activeState ? stateNames[activeState] : undefined));
 
   const selectState = (id: string) => {
-    setActiveState(id);
+    setActiveState((previous) => (previous === id ? null : id));
     setActiveCity(null);
   };
 
   const selectCity = (name: string) => {
-    setActiveCity(name);
+    setActiveCity((previous) => (previous === name ? null : name));
     setActiveState(null);
   };
 
@@ -113,278 +207,657 @@ export default function USShippingCoverage() {
 
   return (
     <section
+      ref={sectionRef}
       aria-labelledby="shipping-coverage-title"
-      className="bg-background px-4 py-10 font-sans text-primary sm:px-6 md:py-14 lg:px-8"
+      className={`relative isolate overflow-hidden bg-transparent px-4 py-10 sm:px-6 lg:px-8 ${inView ? "" : "map-paused"}`}
     >
-      <div
-        data-aos="fade-up"
-        className="mx-auto grid max-w-7xl overflow-hidden rounded-3xl border border-border bg-surface lg:grid-cols-[minmax(340px,0.85fr)_minmax(0,1.65fr)]"
-      >
-        <div className="flex min-w-0 flex-col justify-center bg-linear-to-br from-primary-light via-primary to-primary-dark px-5 py-6 text-background sm:px-8 sm:py-8 xl:px-10">
-          <header>
-            <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.14em] text-background/80 uppercase">
-              <Navigation size={16} strokeWidth={1.8} aria-hidden="true" />
-              US shipping
-            </div>
-            <h2
-              id="shipping-coverage-title"
-              className="mt-3 font-heading text-[28px] font-bold leading-tight tracking-[-0.04em] text-background xl:text-[34px]"
-            >
-              Shipping coverage
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-background/75">
-              Select a state or city to explore the map.
-            </p>
-          </header>
+      <div className="mx-auto max-w-7xl">
+        {/* ==========================================
+          SECTION HEADER
+      ========================================== */}
 
-          <div className="relative my-5 grid grid-cols-[32px_minmax(0,1fr)] items-center gap-x-3 gap-y-5 border-y border-background/15 py-5 lg:my-7 lg:gap-y-7 lg:py-7">
-            <span
-              aria-hidden="true"
-              className="absolute inset-y-10 left-[15px] border-l border-dashed border-silver lg:inset-y-12"
-            />
-            <span
-              aria-hidden="true"
-              className="relative grid size-8 place-items-center rounded-full border border-background/40 bg-dark-surface"
-            >
-              <span className="size-2.5 rounded-sm bg-background" />
-            </span>
-            <div>
-              <p className="text-xs font-medium text-background/70">
-                Ships from
-              </p>
-              <p className="mt-0.5 font-heading text-base font-bold">
-                Los Angeles, CA
-              </p>
-            </div>
+        <header className="mx-auto mb-8 max-w-3xl text-center sm:mb-10">
+          <h2
+            id="shipping-coverage-title"
+            data-aos="fade-up"
+            className="section-heading tracking-[-0.055em] text-[#011321]!"
+          >
+            Shipping <span className="text-secondary-dark">Nationwide.</span>
+          </h2>
 
-            <span className="relative grid size-8 place-items-center rounded-full bg-background text-primary">
-              <MapPin size={17} strokeWidth={2} aria-hidden="true" />
-            </span>
-            <div className="min-w-0">
-              <p className="text-xs font-medium text-background/70">
-                Destination
-              </p>
-              <p
-                aria-live="polite"
-                aria-atomic="true"
-                className="mt-0.5 font-heading text-base font-bold"
-              >
-                {location || "Select on the map"}
-              </p>
-            </div>
-          </div>
+          <p
+            data-aos="fade-up"
+            data-aos-delay="100"
+            className="mx-auto mt-3 max-w-xl font-sans text-base leading-relaxed tracking-[-0.015em] text-muted md:text-xl"
+          >
+            Explore our delivery network across the United States.
+          </p>
+        </header>
 
-          <div className="flex items-start gap-2.5 text-sm leading-relaxed text-background/80">
-            <Clock3
-              size={17}
-              strokeWidth={1.8}
-              aria-hidden="true"
-              className="mt-0.5 shrink-0"
-            />
-            <p>Delivery estimates appear at checkout.</p>
-          </div>
-        </div>
+        {/* ==========================================
+          MAIN SHIPPING PANEL
+      ========================================== */}
 
-        <div className="relative isolate flex min-w-0 flex-col justify-center bg-linear-to-b from-background to-surface">
+        <div
+          data-aos="fade-up"
+          data-aos-delay="150"
+          className="relative isolate overflow-hidden rounded-[24px] border border-[#E2E6E9] bg-[#FDFAF2] p-4 shadow-[0_12px_40px_rgba(15,23,42,0.05)] sm:rounded-[32px] sm:p-6 lg:p-8"
+        >
+          {/* Light Monochrome Background */}
+
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(var(--color-silver)_0.8px,transparent_1px)] bg-size-[20px_20px] opacity-25"
+            className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(135deg,#FFFFFF_0%,#FDFAF2_48%,#FBF4E2_100%)]"
           />
-          <div className="flex items-center justify-between gap-2 px-4 pt-4 sm:px-6 sm:pt-5">
-            <div className="flex items-baseline gap-2">
-              <strong className="font-heading text-2xl font-extrabold tracking-tight text-primary tabular-nums">
-                {stateCount}
-              </strong>
-              <span className="text-sm font-medium text-primary-light">
-                states shown
-              </span>
-            </div>
-            <button
-              type="button"
-              onClick={reset}
-              className="inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border border-border bg-background px-3 text-xs font-bold text-primary transition-colors hover:border-primary hover:bg-primary hover:text-background focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-            >
-              <RotateCcw size={14} strokeWidth={1.8} aria-hidden="true" />
-              Reset map
-            </button>
-          </div>
 
-          <div className="mx-auto w-full max-w-[760px] px-1 py-3 sm:px-5">
-            <svg
-              viewBox="0 0 900 540"
-              role="group"
-              aria-label="Illustrative United States shipping map"
-              className="block h-auto w-full"
-            >
-              <path d={usa.outline} fill="var(--color-border)" />
-              {usa.states.map((state) => {
-                const selected = selectedState === state.id;
-                const name =
-                  stateNames[state.id] ||
-                  (state as { name?: string }).name ||
-                  state.id;
-                return (
-                  <path
-                    key={state.id}
-                    d={state.d}
-                    role="button"
-                    tabIndex={0}
-                    aria-label={`Select ${name}`}
-                    aria-pressed={activeState === state.id}
-                    fill={
-                      selected
-                        ? "var(--color-primary-light)"
-                        : "var(--color-border)"
-                    }
-                    stroke="var(--color-background)"
-                    strokeWidth={1.6}
-                    strokeLinejoin="round"
-                    className="cursor-pointer outline-none transition-colors duration-200 focus-visible:stroke-primary-dark focus-visible:stroke-[4]"
-                    onMouseEnter={() => setHoveredState(state.id)}
-                    onMouseLeave={() => setHoveredState(null)}
-                    onFocus={() => setHoveredState(state.id)}
-                    onBlur={() => setHoveredState(null)}
-                    onClick={() => selectState(state.id)}
-                    onKeyDown={(event) =>
-                      handleKey(event, () => selectState(state.id))
-                    }
+          {/* Top Right Blue Glow */}
+
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-[35%] -right-[10%] -z-10 h-[95%] w-[65%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(248,223,121,0.17)_0%,transparent_72%)]"
+          />
+
+          {/* Bottom Left Blue Glow */}
+
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-[45%] -left-[15%] -z-10 h-full w-[70%] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(221,165,32,0.09)_0%,transparent_72%)]"
+          />
+
+          {/* Soft Center Highlight */}
+
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_48%_45%,rgba(255,255,255,0.65)_0%,transparent_65%)]"
+          />
+
+          {/* ==========================================
+            MAP AND SHIPPING CARD
+        ========================================== */}
+
+          <div className="relative grid items-center gap-5 lg:grid-cols-[minmax(0,1fr)_235px] xl:grid-cols-[minmax(0,1fr)_255px]">
+            {/* Interactive Map */}
+
+            <div className="relative min-w-0">
+              <svg
+                viewBox="0 0 900 540"
+                role="group"
+                aria-label="United States shipping routes from Gallatin, Tennessee"
+                className="block h-auto w-full overflow-visible"
+              >
+                {/* ==========================================
+                  MAP DEFINITIONS
+              ========================================== */}
+
+                <defs>
+                  {/* Blue Dotted Pattern */}
+
+                  <pattern
+                    id="pep-map-dots"
+                    width="6"
+                    height="6"
+                    patternUnits="userSpaceOnUse"
                   >
-                    <title>{name}</title>
-                  </path>
-                );
-              })}
+                    <circle cx="3" cy="3" r="1.3" fill="#A3ADB5" />
+                  </pattern>
 
-              {/* Draw the routes below all city markers and labels. */}
-              {destinations.map((city) => {
-                const active = selectedCity === city.name;
-                const midX = (hub.x + city.x) / 2;
-                const midY = (hub.y + city.y) / 2;
-                const lift = Math.min(
-                  104,
-                  Math.abs(city.x - hub.x) * 0.22,
-                  midY * 0.8
-                );
+                  {/* Hovered State Pattern */}
 
-                return (
-                  <path
-                    key={city.name}
-                    d={`M ${hub.x} ${hub.y} Q ${midX} ${midY - lift} ${city.x} ${city.y}`}
-                    fill="none"
-                    stroke={
-                      active
-                        ? "var(--color-primary-dark)"
-                        : "var(--color-primary-light)"
-                    }
-                    strokeWidth={active ? 3.4 : 1.65}
-                    strokeDasharray={active ? undefined : "4 6"}
-                    strokeLinecap="round"
-                    opacity={active ? 0.95 : selectedCity ? 0.18 : 0.65}
-                    className="pointer-events-none"
-                  />
-                );
-              })}
-
-              {destinations.map((city) => {
-                const active = selectedCity === city.name;
-                return (
-                  <g
-                    key={city.name}
-                    role="button"
-                    tabIndex={0}
-                    aria-label={`Highlight route to ${city.name}`}
-                    aria-pressed={activeCity === city.name}
-                    className="group cursor-pointer outline-none"
-                    onMouseEnter={() => setHoveredCity(city.name)}
-                    onMouseLeave={() => setHoveredCity(null)}
-                    onFocus={() => setHoveredCity(city.name)}
-                    onBlur={() => setHoveredCity(null)}
-                    onClick={() => selectCity(city.name)}
-                    onKeyDown={(event) =>
-                      handleKey(event, () => selectCity(city.name))
-                    }
+                  <pattern
+                    id="pep-map-selected"
+                    width="6"
+                    height="6"
+                    patternUnits="userSpaceOnUse"
                   >
-                    <circle cx={city.x} cy={city.y} r="19" fill="transparent" />
-                    <circle
-                      cx={city.x}
-                      cy={city.y}
-                      r={active ? 8 : 5}
-                      fill="var(--color-primary)"
-                      stroke="var(--color-background)"
-                      strokeWidth="2"
-                      className="group-focus-visible:stroke-primary-dark group-focus-visible:stroke-[4]"
-                    />
-                    <text
-                      x={city.x}
-                      y={city.y - 14}
-                      textAnchor="middle"
-                      fontSize="15"
-                      fontWeight="600"
-                      fill="var(--color-primary-dark)"
-                      stroke="var(--color-background)"
-                      strokeWidth="3"
-                      paintOrder="stroke"
-                      className="pointer-events-none font-sans"
+                    <rect width="6" height="6" fill="#FBF4E2" />
+
+                    <circle cx="3" cy="3" r="1.55" fill="#B88112" />
+                  </pattern>
+
+                  {/* Tennessee Midnight Navy Gradient */}
+
+                  <linearGradient
+                    id="pep-map-tennessee"
+                    x1="0%"
+                    y1="0%"
+                    x2="100%"
+                    y2="100%"
+                  >
+                    <stop offset="0%" stopColor="#163B52" />
+                    <stop offset="48%" stopColor="#163B52" />
+                    <stop offset="100%" stopColor="#011321" />
+                  </linearGradient>
+                </defs>
+
+                {/* ==========================================
+                  COUNTRY OUTLINE
+              ========================================== */}
+
+                <path
+                  d={usa.outline}
+                  fill="#FFFFFF"
+                  fillOpacity="0.75"
+                  stroke="#FFFFFF"
+                  strokeWidth="1.5"
+                  className="pointer-events-none"
+                />
+
+                {/* ==========================================
+                  INTERACTIVE DOTTED STATES
+              ========================================== */}
+
+                {usa.states.map((state) => {
+                  const isHub = state.id === "TN";
+
+                  const selected = selectedState === state.id && !selectedCity;
+
+                  const name =
+                    stateNames[state.id] ||
+                    (state as { name?: string }).name ||
+                    state.id;
+
+                  return (
+                    <path
+                      key={state.id}
+                      d={state.d}
+                      role="button"
+                      tabIndex={0}
+                      aria-label={`Select ${name}`}
+                      aria-pressed={activeState === state.id}
+                      fill={
+                        isHub
+                          ? "url(#pep-map-tennessee)"
+                          : selected
+                            ? "url(#pep-map-selected)"
+                            : "url(#pep-map-dots)"
+                      }
+                      stroke="#FFFFFF"
+                      strokeWidth={isHub ? 2 : 1.5}
+                      strokeLinejoin="round"
+                      pointerEvents="all"
+                      className="cursor-pointer outline-none transition-opacity duration-300 hover:opacity-95 focus-visible:stroke-[#163B52] focus-visible:stroke-[3px]"
+                      onMouseEnter={() => setHoveredState(state.id)}
+                      onMouseLeave={() => setHoveredState(null)}
+                      onFocus={() => setHoveredState(state.id)}
+                      onBlur={() => setHoveredState(null)}
+                      onClick={() => selectState(state.id)}
+                      onKeyDown={(event) =>
+                        handleKey(event, () => selectState(state.id))
+                      }
                     >
-                      {city.name}
-                    </text>
-                  </g>
-                );
-              })}
+                      <title>{name}</title>
+                    </path>
+                  );
+                })}
+              </svg>
 
-              {/* Los Angeles hub */}
-              <g className="pointer-events-none">
-                <circle
-                  cx={hub.x}
-                  cy={hub.y}
-                  r="12"
-                  fill="var(--color-primary)"
-                  opacity="0.15"
-                />
-                <circle
-                  cx={hub.x}
-                  cy={hub.y}
-                  r="6"
-                  fill="var(--color-primary-dark)"
-                  stroke="var(--color-background)"
-                  strokeWidth="2.5"
-                />
-                <rect
-                  x={hub.x - 62}
-                  y={hub.y + 13}
-                  width="124"
-                  height="38"
-                  rx="9"
-                  fill="var(--color-primary-dark)"
-                />
-                <text
-                  x={hub.x}
-                  y={hub.y + 29}
-                  textAnchor="middle"
-                  fontSize="12"
-                  fontWeight="700"
-                  fill="var(--color-background)"
-                >
-                  Los Angeles, CA
-                </text>
-                <text
-                  x={hub.x}
-                  y={hub.y + 41}
-                  textAnchor="middle"
-                  fontSize="9"
-                  fill="var(--color-background)"
-                  opacity="0.75"
-                >
-                  Dispatch Origin
-                </text>
-              </g>
-            </svg>
+              {/* ==========================================
+                MOTION LAYER
+            ========================================== */}
+
+              <svg
+                ref={motionLayerRef}
+                viewBox="0 0 900 540"
+                className="pointer-events-none absolute inset-0 block h-full w-full overflow-visible [will-change:transform]"
+              >
+                <defs>
+                  {/* Origin Marker Gradient */}
+
+                  <linearGradient
+                    id="pep-map-origin"
+                    x1="0%"
+                    y1="0%"
+                    x2="100%"
+                    y2="100%"
+                  >
+                    <stop offset="0%" stopColor="#DDA520" />
+                    <stop offset="100%" stopColor="#011321" />
+                  </linearGradient>
+                </defs>
+
+                {/* ==========================================
+                  ANIMATED SHIPPING ROUTES
+              ========================================== */}
+
+                {destinations.map((city, index) => {
+                  const active = selectedCity === city.name;
+
+                  const midX = (hub.x + city.x) / 2;
+                  const midY = (hub.y + city.y) / 2 + city.curve;
+
+                  const returning = index % 3 === 1;
+                  const from = returning ? city : hub;
+                  const to = returning ? hub : city;
+                  const duration = 6 + (index % 3) * 0.7;
+                  const timing = {
+                    dur: `${duration * 2.5}s`,
+                    begin: `-${duration * 2.5 * ((index * 0.382 + 0.12) % 1)}s`,
+                    repeatCount: "indefinite",
+                  };
+                  const route = `M ${from.x} ${from.y} Q ${midX} ${midY} ${to.x} ${to.y}`;
+
+                  return (
+                    <g
+                      key={`route-${city.name}`}
+                      aria-hidden="true"
+                      className="pointer-events-none"
+                    >
+                      {/* Route Background */}
+
+                      <path
+                        d={route}
+                        fill="none"
+                        stroke="#DDA520"
+                        strokeWidth={active ? 2 : 1}
+                        strokeLinecap="round"
+                        opacity={active ? 0.35 : 0.12}
+                      />
+
+                      {/* Moving Dashed Route */}
+
+                      <path
+                        d={route}
+                        fill="none"
+                        stroke={active ? "#011321" : "#B88112"}
+                        strokeWidth={active ? 2.5 : 1.45}
+                        strokeDasharray="4 6"
+                        strokeLinecap="round"
+                        opacity={active ? 1 : selectedCity ? 0.15 : 0.8}
+                        className="shipping-route transition-opacity duration-300"
+                        style={{
+                          animationDelay: `${index * -0.45}s`,
+                        }}
+                      />
+
+                      {/* Keep the plane centered on the curve and facing forward. */}
+                      <g
+                        opacity={selectedCity && !active ? 0.12 : 1}
+                        className="shipping-particle"
+                      >
+                        <g opacity="0">
+                          <animateMotion
+                            {...timing}
+                            path={route}
+                            rotate="auto"
+                            calcMode="linear"
+                            keyPoints="0;1;1"
+                            keyTimes={active ? "0;0.94;1" : "0;0.4;1"}
+                          />
+                          <animate
+                            {...timing}
+                            attributeName="opacity"
+                            values="0;1;1;0;0"
+                            keyTimes={
+                              active
+                                ? "0;0.06;0.88;0.94;1"
+                                : "0;0.03;0.37;0.4;1"
+                            }
+                          />
+                          <g
+                            transform={`rotate(45) scale(${active ? 1.05 : city.name === "Atlanta" ? 0.62 : 0.84})`}
+                          >
+                            <Plane
+                              x={-12}
+                              y={-12}
+                              size={24}
+                              strokeWidth={1.6}
+                              color={returning ? "#B88112" : "#021C30"}
+                              fill={returning ? "#DDA520" : "#021C30"}
+                              style={{ filter: "drop-shadow(0 1px 1px white)" }}
+                              aria-hidden="true"
+                            />
+                          </g>
+                        </g>
+                      </g>
+                    </g>
+                  );
+                })}
+
+                {/* ==========================================
+                  DESTINATION CITY MARKERS
+              ========================================== */}
+
+                {destinations.map((city) => {
+                  const active = selectedCity === city.name;
+
+                  return (
+                    <g
+                      key={city.name}
+                      role="button"
+                      tabIndex={0}
+                      aria-label={`Highlight route to ${city.name}`}
+                      aria-pressed={activeCity === city.name}
+                      pointerEvents="all"
+                      className="group cursor-pointer outline-none"
+                      onMouseEnter={() => setHoveredCity(city.name)}
+                      onMouseLeave={() => setHoveredCity(null)}
+                      onFocus={() => setHoveredCity(city.name)}
+                      onBlur={() => setHoveredCity(null)}
+                      onClick={() => selectCity(city.name)}
+                      onKeyDown={(event) =>
+                        handleKey(event, () => selectCity(city.name))
+                      }
+                    >
+                      {/* Touch Area */}
+
+                      <circle
+                        cx={city.x}
+                        cy={city.y}
+                        r="18"
+                        fill="transparent"
+                      />
+
+                      {/* Active Marker Glow */}
+
+                      <circle
+                        cx={city.x}
+                        cy={city.y}
+                        r={active ? 12 : 7}
+                        fill="#DDA520"
+                        opacity={active ? 0.28 : 0.08}
+                        className="pointer-events-none transition-all duration-300"
+                      />
+
+                      {/* City Marker */}
+
+                      <circle
+                        cx={city.x}
+                        cy={city.y}
+                        r={active ? 5 : 3.5}
+                        fill={active ? "#163B52" : "#FFFFFF"}
+                        stroke="#163B52"
+                        strokeWidth="1.7"
+                        className="transition-all duration-300 group-focus-visible:stroke-[#011321]"
+                      />
+
+                      {/* City Name */}
+
+                      <text
+                        x={city.align === "end" ? city.x - 8 : city.x + 8}
+                        y={city.y + 4}
+                        textAnchor={city.align}
+                        fontSize="12.5"
+                        fontWeight="700"
+                        fill={active ? "#163B52" : "#021C30"}
+                        stroke="#FFFFFF"
+                        strokeWidth="3.5"
+                        paintOrder="stroke"
+                        className="pointer-events-none font-sans max-sm:text-[17px]"
+                      >
+                        {city.name}
+                      </text>
+                    </g>
+                  );
+                })}
+
+                {/* ==========================================
+                  GALLATIN — DISPATCH ORIGIN
+              ========================================== */}
+
+                <g className="pointer-events-none">
+                  {/* Outer Pulse */}
+
+                  <circle
+                    cx={hub.x}
+                    cy={hub.y}
+                    r="15"
+                    fill="#B88112"
+                    opacity="0.3"
+                    className="shipping-hub-pulse"
+                  />
+
+                  {/* Inner Glow */}
+
+                  <circle
+                    cx={hub.x}
+                    cy={hub.y}
+                    r="11"
+                    fill="#F8DF79"
+                    opacity="0.35"
+                  />
+
+                  {/* Hub Pin */}
+
+                  <circle
+                    cx={hub.x}
+                    cy={hub.y}
+                    r="7.5"
+                    fill="url(#pep-map-origin)"
+                    stroke="#FFFFFF"
+                    strokeWidth="2.8"
+                  />
+
+                  {/* Origin Label Shadow */}
+
+                  <rect
+                    x={hub.x - 150}
+                    y={hub.y + 17}
+                    width="139"
+                    height="45"
+                    rx="10"
+                    fill="#011321"
+                    opacity="0.10"
+                  />
+
+                  {/* Origin Label Background */}
+
+                  <rect
+                    x={hub.x - 150}
+                    y={hub.y + 13}
+                    width="139"
+                    height="45"
+                    rx="9"
+                    fill="#021C30"
+                    stroke="#1D3B50"
+                    strokeWidth="1"
+                  />
+
+                  {/* Origin Name */}
+
+                  <text
+                    x={hub.x - 138}
+                    y={hub.y + 31}
+                    fontSize="12.5"
+                    fontWeight="800"
+                    fill="#FFFFFF"
+                    className="font-heading"
+                  >
+                    Gallatin, TN origin
+                  </text>
+
+                  {/* Dispatch Text */}
+
+                  <text
+                    x={hub.x - 138}
+                    y={hub.y + 47}
+                    fontSize="11.5"
+                    fontWeight="600"
+                    fill="#F8DF79"
+                    className="font-sans"
+                  >
+                    Same day dispatch
+                  </text>
+                </g>
+              </svg>
+            </div>
+
+            {/* ==========================================
+              SHIPPING INFORMATION
+          ========================================== */}
+
+            <aside
+              aria-label="Shipping information"
+              className="relative isolate min-w-0 overflow-hidden rounded-[22px] border border-[#E2E6E9] bg-[linear-gradient(125deg,#FFFFFF_0%,#FDFAF2_45%,#FBF4E2_100%)] p-5 shadow-[0_18px_45px_rgba(2,28,48,0.07),inset_0_1px_1px_rgba(255,255,255,0.06)] sm:p-6 lg:p-5 xl:p-6"
+            >
+              {/* Subtle Blue Glow */}
+
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -top-24 -right-20 -z-10 size-[260px] rounded-full bg-[radial-gradient(circle,rgba(248,223,121,0.25)_0%,transparent_70%)]"
+              />
+
+              {/* Top Accent */}
+
+              <div
+                aria-hidden="true"
+                className="absolute inset-x-0 top-0 h-[3px] bg-linear-to-r from-[#B88112] via-[#DDA520] to-[#B88112]"
+              />
+
+              {/* Shipping Offer */}
+
+              <p className="font-sans text-[11px] leading-[1.5] font-bold tracking-[0.12em] text-[#163B52] uppercase">
+                Free 2-Day Shipping Over $200
+              </p>
+
+              {/* Dispatch Time */}
+
+              <div className="mt-3 flex items-end gap-2">
+                <span className="font-heading text-[58px] leading-none font-extrabold tracking-[-0.075em] text-primary xl:text-[64px]">
+                  24
+                </span>
+
+                <span className="bg-linear-to-br from-[#163B52] to-[#DDA520] bg-clip-text pb-1.5 font-heading text-[17px] font-bold tracking-[-0.035em] text-transparent">
+                  hrs
+                </span>
+              </div>
+
+              {/* Dynamic Shipping Location */}
+
+              <div className="mt-4" aria-live="polite">
+                <h3 className="font-heading text-[17px] leading-[1.45] font-bold tracking-[-0.035em] text-[#021C30] xl:text-[19px]">
+                  {location
+                    ? `Shipping to ${location}`
+                    : "Shipped from Nashville, TN"}
+                </h3>
+
+                <p className="mt-3 font-sans text-[13px] leading-[1.75] font-medium text-[#163B52]">
+                  {location
+                    ? `Orders to ${location} are dispatched from Gallatin, TN.`
+                    : "Hover over or tap a state to see how orders reach it from Gallatin, TN."}
+                </p>
+              </div>
+
+              {/* Divider */}
+
+              <div className="my-5 h-px bg-linear-to-r from-[#DDA520]/35 via-[#DDA520]/20 to-transparent" />
+
+              {/* Shipping Service Details */}
+
+              <div className="space-y-3.5">
+                <div className="flex items-center justify-between gap-3">
+                  <span className="font-sans text-xs font-medium text-[#64717D]">
+                    Service
+                  </span>
+
+                  <span className="text-right font-sans text-xs font-bold text-[#021C30]">
+                    Free 2-day over $200
+                  </span>
+                </div>
+
+                <div className="flex items-center justify-between gap-3">
+                  <span className="font-sans text-xs font-medium text-[#64717D]">
+                    Origin
+                  </span>
+
+                  <span className="text-right font-sans text-xs font-bold text-[#021C30]">
+                    Gallatin, TN
+                  </span>
+                </div>
+              </div>
+            </aside>
           </div>
-          <p className="px-4 pb-4 text-center text-[11px] leading-relaxed text-primary-light sm:px-6 sm:pb-5 sm:text-xs">
-            Routes are illustrative. Actual routes and availability vary by
-            carrier.
-          </p>
+
+          {/* ==========================================
+            BOTTOM SHIPPING LEGEND
+        ========================================== */}
+
+          <footer className="mt-5 flex flex-wrap items-center gap-3 sm:gap-5 lg:mt-3">
+            <p className="font-sans text-[11px] font-bold tracking-[0.13em] text-[#64717D] uppercase">
+              Delivery from Gallatin, TN
+            </p>
+
+            <div className="flex flex-wrap items-center gap-2.5">
+              {/* Same Day Dispatch */}
+
+              <div className="inline-flex items-center gap-2 rounded-xl border border-[#E2E6E9] bg-white/85 px-3.5 py-2.5 shadow-[0_3px_10px_rgba(15,23,42,0.04)]">
+                <span className="size-2.5 shrink-0 rounded-[3px] bg-linear-to-br from-[#163B52] to-[#011321]" />
+
+                <span className="font-sans text-[11px] font-bold whitespace-nowrap text-[#021C30] sm:text-xs">
+                  Same day dispatch
+                </span>
+              </div>
+
+              {/* Delivery Time */}
+
+              <div className="inline-flex items-center gap-2 rounded-xl border border-[#E2E6E9] bg-white/85 px-3.5 py-2.5 shadow-[0_3px_10px_rgba(15,23,42,0.04)]">
+                <span className="size-2.5 shrink-0 rounded-[3px] border border-[#DDA520] bg-[#FBF4E2]" />
+
+                <span className="font-sans text-[11px] font-bold whitespace-nowrap text-[#021C30] sm:text-xs">
+                  2–3 business days
+                </span>
+              </div>
+            </div>
+          </footer>
         </div>
       </div>
+
+      {/* ==========================================
+        SHIPPING ROUTE ANIMATIONS
+    ========================================== */}
+
+      <style jsx>{`
+        .shipping-route {
+          animation: shippingRoute 3s linear infinite;
+        }
+
+        @keyframes shippingRoute {
+          from {
+            stroke-dashoffset: 40;
+          }
+
+          to {
+            stroke-dashoffset: 0;
+          }
+        }
+
+        .shipping-hub-pulse {
+          transform-box: fill-box;
+          transform-origin: center;
+          animation: shippingHubPulse 2.5s ease-out infinite;
+        }
+
+        @keyframes shippingHubPulse {
+          0% {
+            transform: scale(0.65);
+            opacity: 0.45;
+          }
+
+          75% {
+            opacity: 0.08;
+          }
+
+          100% {
+            transform: scale(1.8);
+            opacity: 0;
+          }
+        }
+
+        .map-paused .shipping-route,
+        .map-paused .shipping-hub-pulse {
+          animation-play-state: paused;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .shipping-route,
+          .shipping-hub-pulse {
+            animation: none;
+          }
+
+          .shipping-particle {
+            display: none;
+          }
+        }
+      `}</style>
     </section>
   );
 }

@@ -1,6 +1,6 @@
 // Temporary development prices for UI testing; replace with verified prices before production.
 // =====================================
-// ASCEND BIOLOGIC PRODUCT DATA
+// ELIGHTENED PRODUCT DATA
 // =====================================
 
 // Helper to generate product variants

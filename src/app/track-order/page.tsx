@@ -201,10 +201,10 @@ function TrackingPhone({
 
         <header className="hero-glass relative isolate border-b border-primary/15 px-5  py-5">
           <div className="flex items-center justify-between gap-3">
-            <Link href="/" aria-label="Pursuit Biolabs homepage">
+            <Link href="/" aria-label="elightened homepage">
               <Image
                 src="/assets-e/elightened.png"
-                alt="Pursuit Biolabs"
+                alt="elightened"
                 width={130}
                 height={80}
                 className="h-auto w-20 object-contain"

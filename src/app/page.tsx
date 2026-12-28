@@ -9,7 +9,6 @@ import HowItWork from "@/components/HowItWork";
 import ProductGrid from "@/components/ProductGrid";
 import USShippingCoverage from "@/components/shipping/USShippingCoverage";
 import WhyChooseUs from "@/components/WhyChooseUs";
-import ProductVerification from "@/components/ProductVerification";
 import LaboratoryTransparency from "@/components/LaboratoryTransparency";
 import BenefitsMarquee from "@/components/BenefitsMarquee";
 import HomeHero from "@/components/HomeHero";
@@ -19,6 +18,7 @@ import {
   FlaskConical,
   FileCheck2,
 } from "lucide-react";
+import SameDayDispatch from "@/components/SameDayDispatch";
 
 const heroFeatures = [
   {
@@ -173,7 +173,7 @@ export default function HomePage() {
 
       <HowItWork />
 
-      <ProductVerification />
+      <SameDayDispatch />
 
       <USShippingCoverage />
 

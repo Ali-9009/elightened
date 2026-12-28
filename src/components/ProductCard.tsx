@@ -236,22 +236,25 @@ function ProductCardBody({ product, onQuickView }: ProductCardProps) {
                     ? "Unavailable"
                     : "Add to Cart"
               }
-              className="group/cart inline-flex h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl bg-linear-to-br from-primary-light via-primary to-primary-dark px-2 text-background transition-colors enabled:hover:brightness-125 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:bg-none disabled:bg-border disabled:text-primary-light @[245px]:px-3.5"
+              className="btn-primary group/cart h-11! min-w-11! shrink-0 cursor-pointer gap-2! rounded-xl! px-2! shadow-sm! disabled:cursor-not-allowed disabled:bg-none! disabled:bg-border! disabled:text-primary-light! disabled:opacity-60! disabled:before:hidden disabled:after:hidden @[245px]:px-3.5!"
             >
+              {/* Cart Icon */}
               {adding ? (
                 <LoaderCircle
                   strokeWidth={2}
-                  className="size-[18px] animate-spin motion-reduce:animate-none sm:size-5"
+                  className="size-[18px] shrink-0 animate-spin motion-reduce:animate-none sm:size-5"
                   aria-hidden="true"
                 />
               ) : (
                 <ShoppingCart
                   strokeWidth={1.9}
-                  className="size-[18px] transition-transform duration-300 motion-safe:group-hover/cart:scale-110 sm:size-5"
+                  className="size-[18px] shrink-0 transition-transform duration-500 ease-out motion-safe:group-enabled/cart:group-hover/cart:-translate-y-0.5 motion-safe:group-enabled/cart:group-hover/cart:-rotate-6 motion-safe:group-enabled/cart:group-hover/cart:scale-110 sm:size-5"
                   aria-hidden="true"
                 />
               )}
-              <span className="hidden text-md font-semibold @[245px]:inline">
+
+              {/* Button Text */}
+              <span className="hidden font-heading text-[15px] font-bold tracking-tight whitespace-nowrap @[245px]:inline">
                 {adding ? "Adding…" : canAdd ? "Add to cart" : "Unavailable"}
               </span>
             </button>

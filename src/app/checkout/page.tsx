@@ -1,7 +1,7 @@
 import CheckoutClient from "./CheckoutClient";
 
 export const metadata = {
-  title: "Checkout | Pursuit Biolabs",
+  title: "Checkout",
   description: "Review your research cart and enter delivery details.",
 };
 

@@ -14,11 +14,13 @@ export default function PageHero({
   highlight,
   description,
   breadcrumb,
+  isPolicy = false,
 }: {
   title: string;
   highlight?: string;
   description?: string;
   breadcrumb?: string;
+  isPolicy?: boolean;
 }) {
   return (
     <header className="relative isolate w-full overflow-hidden border-b border-secondary/40 bg-linear-to-br from-primary-dark via-primary to-primary-light">
@@ -69,7 +71,13 @@ export default function PageHero({
       </div>
 
       {/* Page Content */}
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-5 py-9 sm:px-6 sm:py-11 lg:px-0 lg:py-14">
+      <div
+        className={`relative z-10 mx-auto w-full py-9 sm:py-11 lg:py-14 ${
+          isPolicy
+            ? "max-w-[76rem] px-4 sm:px-6 lg:px-8"
+            : "max-w-7xl px-5 sm:px-6 lg:px-0"
+        }`}
+      >
         {breadcrumb && (
           <nav
             aria-label="Breadcrumb"
